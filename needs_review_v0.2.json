@@ -1,0 +1,1419 @@
+[
+{
+"id": "cells-6",
+"set": "cells",
+"q": "Protists are grouped by how they obtain nutrients. Which set of three groups is c",
+"c": [
+"Land, air, and water protists",
+"Producer-only, parasite-only, and mineral-like",
+"Bacteria-like, virus-like, and plant-like",
+"Animal-like, plant-like, and fungus- likeY"
+],
+"a": null,
+"cut": true
+},
+{
+"id": "cells-16",
+"set": "cells",
+"q": "After an amoeba engulfs a food particle with its pseudopodia, what forms arour",
+"c": [
+"A new nucleus",
+"A contractile vacuole",
+"A food vacuole where enzymes digest itv",
+"A cyst wall"
+],
+"a": null,
+"cut": true
+},
+{
+"id": "cells-18",
+"set": "cells",
+"q": "How does a paramecium move?",
+"c": [
+"By shell contraction",
+"With pseudopodia",
+"By beating ciliaY",
+"By whipping a long flagellum"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "cells-69",
+"set": "cells",
+"q": "The shell of a diatom is made of:",
+"c": [
+"Calcium phosphate only",
+"Silica",
+"Cellulose only",
+"Chitin"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "cells-92",
+"set": "cells",
+"q": "Which labelled bacterial structures are short hair-like projections used for attac conjugation?",
+"c": [
+"Ribosomes",
+"Plasmids",
+"Flagella",
+"PiliV\u00a5"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "cells-103",
+"set": "cells",
+"q": "A biological particle that lacks metabolism and most other life properties is a:",
+"c": [
+"Bacterium",
+"Archaeon",
+"Protist",
+"Virus\u00a5"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "cells-115",
+"set": "cells",
+"q": "The nucleocapsid of SARS-CoV-2 surrounds and protects its:",
+"c": [
+"RNAV",
+"DNA",
+"Plasmids",
+"Ribosomes"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "cells-118",
+"set": "cells",
+"q": "Which virus causes AIDS?",
+"c": [
+"Bacteriophage",
+"HIVY",
+"Adenovirus",
+"Viroid"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "cells-121",
+"set": "cells",
+"q": "Label the paramecium diagram: which label points to the many short hair-like covering the cell surface?",
+"c": [
+"Pseudopodia",
+"Pili",
+"CiliaY",
+"Flagellum"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "cells-135",
+"set": "cells",
+"q": "Label the bacterial cell diagram: which label points to the rigid layer made of that gives shape and protection?",
+"c": [
+"Cell membrane",
+"Cytoplasm",
+"Capsule",
+"Cell wallV"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "cells-142",
+"set": "cells",
+"q": "Label the bacterial cell diagram: which labels point to the short hair-like proje: attachment and conjugation?",
+"c": [
+"Plasmids",
+"Flagella",
+"Ribosomes",
+"PiliV\u00a5"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "cells-149",
+"set": "cells",
+"q": "Label the virus diagram: which label points to the genetic material inside the c virus drawn with a double helix?",
+"c": [
+"Capsid",
+"Envelope",
+"DNAY",
+"RNA"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "cells-150",
+"set": "cells",
+"q": "Label the virus diagram: which label points to the single-stranded genetic mat the capsid of a coronavirus?",
+"c": [
+"Glycoprotein",
+"Plasmid",
+"RNAV",
+"DNA"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "cells-161",
+"set": "cells",
+"q": "Pseudopodia are best described as:",
+"c": [
+"Permanent whip-like tails",
+"Short-lived extensions of the cytoplasm used for movement and eatingY",
+"Hard silica shells",
+"Hair-like organelles covering the cell"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "cells-203",
+"set": "cells",
+"q": "The four protozoans Trichomonas, Trypanosoma, Giardia and Leishmania all m",
+"c": [
+"FlagellaV",
+"Spores",
+"Pseudopodia",
+"Cilia"
+],
+"a": null,
+"cut": true
+},
+{
+"id": "intro-15",
+"set": "intro",
+"q": "How many choices does each step in a dichotomous key typically have?",
+"c": [
+"Three",
+"One",
+"Four",
+"TwoY"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "intro-29",
+"set": "intro",
+"q": "Which Domain contains humans, plants, fungi, and protists?",
+"c": [
+"EukaryaY",
+"Monera",
+"Archaea",
+"Bacteria"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "intro-34",
+"set": "intro",
+"q": "What is the main purpose of Cellular Respiration?",
+"c": [
+"To destroy waste products",
+"To build proteins",
+"To create glucose using sunlight",
+"To break down glucose and store energy in ATP\u00a5"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "animalia-13",
+"set": "animalia",
+"q": "The heart is best classified at which level of biological organization?",
+"c": [
+"Tissue",
+"Organism",
+"Organ\u00a5",
+"Organ system"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "animalia-19",
+"set": "animalia",
+"q": "Approximately what proportion of known animal species are invertebrates?",
+"c": [
+"More than 95 percent",
+"Fewer than 5 percent",
+"About 25 percent",
+"About 50 percent"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "animalia-22",
+"set": "animalia",
+"q": "Which of the following organisms displays radial symmetry?",
+"c": [
+"Grasshopper",
+"Human",
+"Sea starY",
+"Earthworm"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "animalia-34",
+"set": "animalia",
+"q": "Which phylum includes the sponges?",
+"c": [
+"PoriferaVY",
+"Annelida",
+"Cnidaria",
+"Mollusca"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "animalia-39",
+"set": "animalia",
+"q": "In a sponge, which structures allow water to enter the body?",
+"c": [
+"OstiaY",
+"Spiracles",
+"Anus",
+"Osculum"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "animalia-42",
+"set": "animalia",
+"q": "Which of the following is an example of phylum Porifera?",
+"c": [
+"Sycon\u00a5",
+"Aurelia",
+"Planaria",
+"Hydra"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "animalia-43",
+"set": "animalia",
+"q": "Which phylum includes jellyfish and corals?",
+"c": [
+"Porifera",
+"Nematoda",
+"Echinodermata",
+"CnidariaY"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "animalia-86",
+"set": "animalia",
+"q": "In the mnemonic 'Please Come Play Next Autumn Mr. Arthur Edward Cross', wt first 'Come' represent?",
+"c": [
+"Chordata",
+"Crustacea",
+"Cephalopoda",
+"CnidariaY"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "animalia-92",
+"set": "animalia",
+"q": "Which phylum is characterized by pore-bearing bodies and sessile adults?",
+"c": [
+"Echinodermata",
+"Cnidaria",
+"PoriferaY",
+"Mollusca"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "animalia-93",
+"set": "animalia",
+"q": "Which phylum is characterized by cnidocytes and radial symmetry?",
+"c": [
+"CnidariaV\u00a5",
+"Annelida",
+"Porifera",
+"Platyhelminthes"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "animalia-101",
+"set": "animalia",
+"q": "How many embryonic tissue layers do triploblastic animals form?",
+"c": [
+"One",
+"Four",
+"Two",
+"Three\u00a5"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "animalia-104",
+"set": "animalia",
+"q": "Which of the following phyla is NOT triploblastic?",
+"c": [
+"CnidariaY",
+"Arthropoda",
+"Chordata",
+"Annelida"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "fungi-51",
+"set": "fungi",
+"q": "The cell walls of hyphae are made of:",
+"c": [
+"Peptidoglycan",
+"Silica",
+"Cellulose",
+"ChitinY"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "fungi-53",
+"set": "fungi",
+"q": "Septa contain large pores. What does this allow?",
+"c": [
+"Seeds to form",
+"Photosynthesis",
+"Spores to escape",
+"Cytoplasm to flow continuously end toendY"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "fungi-87",
+"set": "fungi",
+"q": "Fusing two different haploid mycelia creates a cell with two nuclei. This is caller",
+"c": [
+"A zygote",
+"A septum",
+"A dikaryotic cellY",
+"A spore"
+],
+"a": null,
+"cut": true
+},
+{
+"id": "fungi-88",
+"set": "fungi",
+"q": "The word root \u2018di-' in 'dikaryotic' means:",
+"c": [
+"One",
+"TwoY",
+"Water",
+"Sac"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "fungi-117",
+"set": "fungi",
+"q": "In what year did Fleming discover penicillin?",
+"c": [
+"1928V",
+"1958",
+"1828",
+"1998"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "fungi-144",
+"set": "fungi",
+"q": "What asexual process involves one cell dividing directly into two?",
+"c": [
+"Fragmentation",
+"FissionY",
+"Budding",
+"Karyogamy"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "plantae-15",
+"set": "plantae",
+"q": "Which of these is NOT a bryophyte?",
+"c": [
+"Hornwort",
+"Liverwort",
+"Fern\u00a5",
+"Moss"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "plantae-25",
+"set": "plantae",
+"q": "Which molecule strengthens the walls of xylem?",
+"c": [
+"LigninY\u00a5",
+"Chitin",
+"Cellulose only",
+"Glucose"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "plantae-40",
+"set": "plantae",
+"q": "Which of these is a gymnosperm?",
+"c": [
+"Corn",
+"Pine treeY",
+"Rose bush",
+"Sunflower"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "plantae-47",
+"set": "plantae",
+"q": "How many cotyledons does a monocot seed have?",
+"c": [
+"One\u00a5",
+"Two",
+"Three",
+"None"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "plantae-48",
+"set": "plantae",
+"q": "How many cotyledons does a dicot seed have?",
+"c": [
+"Three",
+"TwoY",
+"None",
+"One"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "plantae-54",
+"set": "plantae",
+"q": "How is vascular tissue arranged in a dicot stem?",
+"c": [
+"Inaring\u00a5",
+"There is none",
+"Scattered throughout",
+"Only in the centre as a dot"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "plantae-64",
+"set": "plantae",
+"q": "Which of these is a monocot?",
+"c": [
+"Rose",
+"Oak",
+"Corn\u00a5",
+"Bean"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "plantae-69",
+"set": "plantae",
+"q": "What are the male parts of a flower called together?",
+"c": [
+"Ovule",
+"Sepal",
+"PistiVcarpel",
+"Stamen\u00a5"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "plantae-98",
+"set": "plantae",
+"q": "Asexual reproduction in plants involves how many parents?",
+"c": [
+"OneY",
+"Three",
+"Two",
+"None"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "plantae-114",
+"set": "plantae",
+"q": "In grafting, the stem or bud piece that is attached is called the what?",
+"c": [
+"Tuber",
+"Rootstock",
+"Anther",
+"Scion\u00a5"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "plantae-123",
+"set": "plantae",
+"q": "Which part of a flower is MALE?",
+"c": [
+"Ovule",
+"Pistil",
+"Ovary",
+"Stamen\u00a5"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "plantae-124",
+"set": "plantae",
+"q": "Which part of a flower is FEMALE?",
+"c": [
+"Anther",
+"PistilY",
+"Stamen",
+"Filament"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "plantae-134",
+"set": "plantae",
+"q": "What is the female sex cell (gamete) in a flowering plant?",
+"c": [
+"Sperm",
+"Pollen grain",
+"Egg\u00a5",
+"Tube nucleus"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "plantae-140",
+"set": "plantae",
+"q": "Is the pollen tube a male or female structure?",
+"c": [
+"Female (9), it grows from the ovary",
+"Female (9), it is part of the style",
+"Neither, it is a petal",
+"Male (3), it grows from the pollen grainY"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "plantae-148",
+"set": "plantae",
+"q": "How many sperm are needed to fully fertilize one ovule (double fertilization)?",
+"c": [
+"",
+"2: one for the egg, one for the polar nuclei",
+"1 only",
+"3"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "protozoans-9",
+"set": "protozoans",
+"q": "Paramecium image: What is structure 10?",
+"c": [
+"Flagella",
+"Trichocysts",
+"CiliaY",
+"Pseudopods"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "mitosis-3",
+"set": "mitosis",
+"q": "What is the order of the interphase stages?",
+"c": [
+"G1,S,G2V",
+"G2, S, G1",
+"G1, G2,S",
+"S, G1, G2"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "mitosis-18",
+"set": "mitosis",
+"q": "A human cell in anaphase of mitosis has how many chromosomes (each separat counts)?",
+"c": [
+"46",
+"184",
+"23",
+"92V\u00a5"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "mitosis-23",
+"set": "mitosis",
+"q": "What are the diploid and haploid numbers in humans?",
+"c": [
+"2n = 46,n=23V",
+"2n = 23,n= 46",
+"2n=92,n= 46",
+"2n = 46,n= 46"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "mitosis-28",
+"set": "mitosis",
+"q": "Homologous chromosomes are...",
+"c": [
+"Two chromosomes from the same parent",
+"A pair (one from each parent) with the same genes at the same loci\u00a5",
+"Identical copies made by DNA replication",
+"Two sister chromatids"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "mitosis-37",
+"set": "mitosis",
+"q": "In which phase do synapsis and crossing over occur?",
+"c": [
+"Prophase |W",
+"Metaphase II",
+"Telophase II",
+"Anaphase |"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "mitosis-52",
+"set": "mitosis",
+"q": "A cell with 2n = 12 undergoes meiosis. How many chromosomes are in each ga",
+"c": [
+"6V",
+"12",
+"24",
+"3"
+],
+"a": null,
+"cut": true
+},
+{
+"id": "mitosis-53",
+"set": "mitosis",
+"q": "A cell has 2n = 4. Ignoring crossing over, how many different chromosome comt its gametes have?",
+"c": [
+"16",
+"4Vv",
+"2",
+"8"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "mendel-7",
+"set": "mendel",
+"q": "Which is an example of a GENOTYPE?",
+"c": [
+"Tt\u00a5",
+"Purple flowers",
+"Tall",
+"Wrinkled seeds"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "mendel-9",
+"set": "mendel",
+"q": "Which genotype is HETEROZYGOUS?",
+"c": [
+"Rr\u00a5",
+"Both RR and rr",
+"RR",
+"rr"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "mendel-10",
+"set": "mendel",
+"q": "Which genotype is HOMOZYGOUS RECESSIVE?",
+"c": [
+"",
+"",
+"Yy or",
+"yy\u00a5"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "mendel-23",
+"set": "mendel",
+"q": "By the Law of Segregation, a parent with genotype Tt produces which gametes",
+"c": [
+"TandtY\u00a5",
+"Tt only",
+"T only",
+"TT and tt"
+],
+"a": null,
+"cut": true
+},
+{
+"id": "mendel-29",
+"set": "mendel",
+"q": "Tall (T) is completely dominant over short (t); autosomal. Tt x Tt gives which PI ratio?",
+"c": [
+"3 tall: 1 shortY",
+"All tall",
+"1 tall: 2 medium: 1 short",
+"1 tall: 1 short"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "mendel-30",
+"set": "mendel",
+"q": "Tall (T) is completely dominant over short (t); autosomal. Tt x Tt: what is the GE ratio?",
+"c": [
+"27T:2tt",
+"1TT:2Tt:1tty",
+"1 Tt: 1tt",
+"377: 1tt"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "mendel-32",
+"set": "mendel",
+"q": "Cystic fibrosis is autosomal recessive (f = CF, F = normal; complete dominance). (Ff x Ff): chance of a child with CF?",
+"c": [
+"25%*Y",
+"50%",
+"75%",
+"0%"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "mendel-41",
+"set": "mendel",
+"q": "Tall (T) > short (t); smooth (A) > wrinkled (a); unlinked, complete dominance. Tt what % of offspring are tall?",
+"c": [
+"75%Y",
+"100%",
+"25%",
+"50%"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "mendel-46",
+"set": "mendel",
+"q": "Purple (P) is completely dominant over white (p); autosomal. A purple plant is t with a white plant and about half the offspring are white. The unknown is...",
+"c": [
+"PP",
+"pp",
+"Cannot be determined",
+"Pp\u00a5"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "mendel-47",
+"set": "mendel",
+"q": "Purple (P) > white (1p); complete dominance. A purple plant x white plant gives offspring. The purple parent is most likely...",
+"c": [
+"pp",
+"Pp or pp",
+"PP\u00a5",
+"Pp"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "mendel-48",
+"set": "mendel",
+"q": "Test cross TtAa x ttaa (T tall > t short; A smooth > a wrinkled; unlinked). What ratio results?",
+"c": [
+"9:3:3:1",
+"3:1",
+"1:1",
+"1:1:1:1V"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "nonmendel-3",
+"set": "nonmendel",
+"q": "Snapdragon colour shows incomplete dominance (CR = red, CW = white). A CRCW",
+"c": [
+"Red with white spots",
+"Red",
+"White",
+"Pink\u00a5"
+],
+"a": null,
+"cut": true
+},
+{
+"id": "nonmendel-5",
+"set": "nonmendel",
+"q": "Snapdragons: incomplete dominance (CR red, CW white). CRCW x CRCW gives wha ratio?",
+"c": [
+"All pink",
+"1 red: 1 white",
+"Lred: 2 pink: 1 whiteY",
+"3 red: 1 white"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "nonmendel-6",
+"set": "nonmendel",
+"q": "Snapdragons: incomplete dominance (CR red, CW white). Pink x white: what % of white?",
+"c": [
+"25%",
+"0%",
+"100%",
+"50%\u2122Y"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "nonmendel-20",
+"set": "nonmendel",
+"q": "Which ABO alleles show codominance?",
+"c": [
+"Aand IBY",
+"IA andi",
+"IB andi",
+"i andi"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "nonmendel-24",
+"set": "nonmendel",
+"q": "Which is the ONLY genotype for blood type AB?",
+"c": [
+"ABBY",
+"[i",
+"AIA",
+"|i"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "nonmendel-27",
+"set": "nonmendel",
+"q": "Type AB blood has which antibodies in the plasma?",
+"c": [
+"None\u00a5",
+"Anti-A",
+"Anti-A and Anti-B",
+"Anti-B"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "nonmendel-28",
+"set": "nonmendel",
+"q": "Which blood type is the universal red blood cell DONOR?",
+"c": [
+"Type B",
+"TypeOV",
+"Type AB",
+"Type A"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "nonmendel-29",
+"set": "nonmendel",
+"q": "Which blood type is the universal RECIPIENT?",
+"c": [
+"Type B",
+"Type O",
+"Type ABY",
+"Type A"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "nonmendel-30",
+"set": "nonmendel",
+"q": "Type B can receive red blood cells from...",
+"c": [
+"Type AB only",
+"Type A and Type B",
+"Type B and Type OV",
+"Type B only"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "nonmendel-33",
+"set": "nonmendel",
+"q": "ABO blood type (IA, IB codominant; both dominant to i). IAIB x ii gives...",
+"c": [
+"100% type AB",
+"50% type A, 50% type BY",
+"50% AB, 50% O",
+"25% each A, B, AB, O"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "nonmendel-35",
+"set": "nonmendel",
+"q": "ABO blood type: IAi x IAi. What % of children have type O blood?",
+"c": [
+"25%V",
+"75%",
+"50%",
+"0%"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "nonmendel-38",
+"set": "nonmendel",
+"q": "Two type AB parents (IAIB x IAIB) can NOT have a child with which blood type?",
+"c": [
+"Type A",
+"TypeOV\u00a5",
+"Type B",
+"Type AB"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "nonmendel-44",
+"set": "nonmendel",
+"q": "Hemophilia: X-linked recessive (XH normal, X affected). XHXh x XHY. What is the affected DAUGHTER?",
+"c": [
+"25%",
+"50%",
+"100%",
+"0O%Y"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "nonmendel-49",
+"set": "nonmendel",
+"q": "A male with hemophilia (X\"Y) makes which gametes?",
+"c": [
+"Xhand",
+"X? only",
+"X4Xh and",
+"Y only"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "nonmendel-52",
+"set": "nonmendel",
+"q": "Tall (T) > short (t); smooth (A) > wrinkled (a); autosomal, unlinked, complete dc x TtAa gives tall smooth : tall wrinkled : short smooth : short wrinkled =",
+"c": [
+"9:3:3:1v",
+"1:1:1:1",
+"12:4:0:0",
+"3:1:3:1"
+],
+"a": null,
+"cut": true
+},
+{
+"id": "mutations-6",
+"set": "mutations",
+"q": "How many hydrogen bonds join a G-C pair?",
+"c": [
+"3 (stronger than A-T)",
+"1",
+"2",
+""
+],
+"a": null,
+"cut": false
+},
+{
+"id": "mutations-8",
+"set": "mutations",
+"q": "A DNA molecule is 20% adenine. What % is cytosine?",
+"c": [
+"30%#Y",
+"60%",
+"20%",
+"40%"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "mutations-23",
+"set": "mutations",
+"q": "Chromosome ABCDEF becomes ABEF. This is a...",
+"c": [
+"Translocation",
+"Inversion",
+"DeletionY",
+"Duplication"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "mutations-32",
+"set": "mutations",
+"q": "In chromosome notation (e.g., 22q11), the letter 'q' refers to the...",
+"c": [
+"Long arm\u00a5",
+"Centromere",
+"Tip (telomere)",
+"Short arm"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "mutations-49",
+"set": "mutations",
+"q": "Klinefelter syndrome has the karyotype...",
+"c": [
+"47,XYY (male)",
+"47,XXY (male)",
+"45,X (female)",
+"47,XX,+21 (female)"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "mutations-52",
+"set": "mutations",
+"q": "A karyotype reads 45,X. This individual has...",
+"c": [
+"Klinefelter syndrome",
+"Jacob's syndrome",
+"Down syndrome",
+"Turner syndrome (female, monosomy xX)\u00a5v"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "mutations-61",
+"set": "mutations",
+"q": "Why are white blood cells (not red blood cells) used for a karyotype?",
+"c": [
+"Red blood cells are haploid",
+"Mature red blood cells have no nucleus, sono DNAY",
+"Red blood cells clot too quickly",
+"White blood cells have more chromosomes"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "mutations-66",
+"set": "mutations",
+"q": "Which of these is a change in chromosome NUMBER (not structure)?",
+"c": [
+"Deletion",
+"Translocation",
+"Inversion",
+"Trisomy 21V"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "overview-6",
+"set": "overview",
+"q": "In pea plants, tall (T) is completely dominant over short (t); autosomal gene. TT : F1?",
+"c": [
+"100% Tt, all tallY",
+"100% TT, all tall",
+"50% tall, 50% short",
+"100% Tt, all medium height"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "overview-16",
+"set": "overview",
+"q": "Hemophilia: X-linked recessive (XH normal, X4 affected). XHXh x XHY. What is the affected SON among ALL children?",
+"c": [
+"0%",
+"50%",
+"B%Y",
+"75%"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "overview-22",
+"set": "overview",
+"q": "A cell with 2n = 8 undergoes meiosis. How many tetrads form in prophase I?",
+"c": [
+"4Vv",
+"2",
+"16",
+"8"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "overview-24",
+"set": "overview",
+"q": "How many hydrogen bonds join a G-C pair?",
+"c": [
+"2",
+"",
+"3 (stronger than A-T)",
+"1"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "overview-29",
+"set": "overview",
+"q": "A cell has 2n = 4. Ignoring crossing over, how many different chromosome comt its gametes have?",
+"c": [
+"16",
+"4Vv",
+"8",
+"2"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "overview-35",
+"set": "overview",
+"q": "Which is an example of a GENOTYPE?",
+"c": [
+"Wrinkled seeds",
+"Tt\u00a5",
+"Purple flowers",
+"Tall"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "overview-36",
+"set": "overview",
+"q": "Test cross TtAa x ttaa (T tall > t short; A smooth > a wrinkled; unlinked). What ratio results?",
+"c": [
+"1:1:1:1V",
+"3:1",
+"9:3:3:1",
+"1:1"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "overview-37",
+"set": "overview",
+"q": "Type AB blood has which antibodies in the plasma?",
+"c": [
+"Anti-B",
+"Anti-A",
+"Anti-A and Anti-B",
+"None\u00a5v"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "overview-39",
+"set": "overview",
+"q": "Which genotype is HOMOZYGOUS RECESSIVE?",
+"c": [
+"Yy or",
+"",
+"",
+"yy\u00a5"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "overview-43",
+"set": "overview",
+"q": "Two type AB parents (IAIB x IAIB) can NOT have a child with which blood type?",
+"c": [
+"Type A",
+"Type B",
+"TypeOV",
+"Type AB"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "overview-50",
+"set": "overview",
+"q": "Tall (T) > short (t); smooth (A) > wrinkled (a); unlinked, complete dominance. Tt what fraction are short AND wrinkled?",
+"c": [
+"1/16\u00a5V",
+"9/16",
+"1/4",
+"3/16"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "overview-55",
+"set": "overview",
+"q": "Purple (P) > white (p); complete dominance. A purple plant x white plant gives offspring. The purple parent is most likely...",
+"c": [
+"pp",
+"PPY\u00a5",
+"Pp or pp",
+"Pp"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "overview-72",
+"set": "overview",
+"q": "In chromosome notation (e.g., 22q11), the letter 'q' refers to the...",
+"c": [
+"Centromere",
+"Tip (telomere)",
+"Short arm",
+"Long armV"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "overview-73",
+"set": "overview",
+"q": "Which blood type is the universal red blood cell DONOR?",
+"c": [
+"TypeA",
+"Type OV",
+"Type AB",
+"Type B"
+],
+"a": null,
+"cut": false
+},
+{
+"id": "overview-78",
+"set": "overview",
+"q": "Tall (T) > short (t); smooth (A) > wrinkled (a); autosomal, unlinked, complete dc x TtAa gives tall smooth : tall wrinkled : short smooth : short wrinkled =",
+"c": [
+"9:3:3:1v",
+"1:1:1:1",
+"12:4:0:0",
+"3:1:3:1"
+],
+"a": null,
+"cut": true
+},
+{
+"id": "overview-80",
+"set": "overview",
+"q": "In which phase do synapsis and crossing over occur?",
+"c": [
+"Metaphase Il",
+"Prophase |\u00a5",
+"Anaphase |",
+"Telophase Il"
+],
+"a": null,
+"cut": false
+}
+]

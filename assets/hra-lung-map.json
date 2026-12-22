@@ -1,0 +1,142 @@
+{
+  "mapping": {
+    "VH_M_hilum_L": "leftHilum",
+    "VH_M_hilum_upper_L": "leftHilum",
+    "VH_M_left_lingula_superior_bronchopulmonary_segment": "leftUpper",
+    "VH_M_left_posterior_bronchopulmonary_segment": "leftUpper",
+    "VH_M_left_anterior_bronchopulmonary_segment": "leftUpper",
+    "VH_M_left_apical_bronchopulmonary_segment": "leftUpper",
+    "VH_M_left_lingula_inferior_bronchopulmonary_segment": "leftUpper",
+    "VH_M_hilum_lower_L": "leftHilum",
+    "VH_M_left_anterior_basal_bronchopulmonary_segment": "leftLower",
+    "VH_M_left_lateral_basal_bronchopulmonary_segment": "leftLower",
+    "VH_M_left_medial_basal_bronchopulmonary_segment": "leftLower",
+    "VH_M_left_posetrior_basal_bronchopulmonary_segment": "leftLower",
+    "VH_M_left_superior_bronchopulmonary_segment": "leftLower",
+    "VH_M_hilum_R": "rightHilum",
+    "VH_M_right_lateral_bronchopulmonary_segment": "rightMiddle",
+    "VH_M_right_medial_bronchopulmonary_segment": "rightMiddle",
+    "VH_M_hilum_middle_R": "rightHilum",
+    "VH_M_hilum_lower_R": "rightHilum",
+    "VH_M_right_anterior_basal_bronchopulmonary_segment": "rightLower",
+    "VH_M_right_lateral_basal_bronchopulmonary_segment": "rightLower",
+    "VH_M_right_medial_basal_bronchopulmonary_segment": "rightLower",
+    "VH_M_right_posterior_basal_bronchopulmonary_segment": "rightLower",
+    "VH_M_right_superior_bronchopulmonary_segment": "rightLower",
+    "VH_M_right_apical_bronchopulmonary_segment": "rightUpper",
+    "VH_M_right_posterior_bronchopulmonary_segment": "rightUpper",
+    "VH_M_right_anterior_bronchopulmonary_segment": "rightUpper",
+    "VH_M_hilum_upper_R": "rightHilum",
+    "VH_M_cartilage_of_the_lobar_bronchus_L": "leftCartilage",
+    "VH_M_cartilage_of_the_tertiary_bronchus_L": "leftCartilage",
+    "VH_M_left_superior_lobar_bronchus": "leftLobar",
+    "VH_M_left_inferior_lobar_bronchus": "leftLobar",
+    "VH_M_left_superior_bronchus": "leftSegmental",
+    "VH_M_left_posterior_basal_bronchus": "leftSegmental",
+    "VH_M_left_medial_basal_bronchus": "leftSegmental",
+    "VH_M_left_apical_bronchus": "leftSegmental",
+    "VH_M_left_anterior_bronchus": "leftSegmental",
+    "VH_M_left_lingular_bronchus": "leftSegmental",
+    "VH_M_left_lingula_superior_bronchus": "leftSegmental",
+    "VH_M_left_lingula_inferior_bronchus": "leftSegmental",
+    "VH_M_left_lateral_basal_bronchus": "leftSegmental",
+    "VH_M_left_anterior_basal_bronchus": "leftSegmental",
+    "VH_M_cartilage_of_the_lobar_bronchus_R": "rightCartilage",
+    "VH_M_cartilage_of_the_tertiary_bronchus_R": "rightCartilage",
+    "VH_M_right_intermediate_bronchus": "rightLobar",
+    "VH_M_right_middle_lobar_bronchus": "rightLobar",
+    "VH_M_right_superior_lobar_bronchus": "rightLobar",
+    "VH_M_right_anterior_bronchus": "rightSegmental",
+    "VH_M_right_lateral_basal_bronchus": "rightSegmental",
+    "VH_M_right_lateral_bronchus": "rightSegmental",
+    "VH_M_right_lower_lobar_bronchus": "rightSegmental",
+    "VH_M_right_medial_basal_bronchus": "rightSegmental",
+    "VH_M_right_medial_bronchus": "rightSegmental",
+    "VH_M_right_posterior_basal": "rightSegmental",
+    "VH_M_right_posterior_bronchus": "rightSegmental",
+    "VH_M_right_superior_bronchus": "rightSegmental",
+    "VH_M_right_apical_bronchus": "rightSegmental",
+    "VH_M_right_anterior_basal_bronchus": "rightSegmental",
+    "VH_M_bronchus": "rightSegmental"
+  },
+  "groups": {
+    "leftUpper": [
+      "Left upper lobe",
+      "Upper lobe of the left lung, including the lingular segments.",
+      1,
+      "#c28a9f"
+    ],
+    "leftLower": [
+      "Left lower lobe",
+      "Lower lobe of the left lung.",
+      1,
+      "#dfacb1"
+    ],
+    "rightUpper": [
+      "Right upper lobe",
+      "Superior lobe of the right lung.",
+      1,
+      "#be8491"
+    ],
+    "rightMiddle": [
+      "Right middle lobe",
+      "Lobe between the right superior and inferior lobes.",
+      1,
+      "#ce9b91"
+    ],
+    "rightLower": [
+      "Right lower lobe",
+      "Inferior lobe of the right lung.",
+      1,
+      "#e1bcb6"
+    ],
+    "leftHilum": [
+      "Left lung hilum",
+      "Region where airway, vessels, nerves and lymphatics enter or leave the lung.",
+      0,
+      "#b58b9c"
+    ],
+    "rightHilum": [
+      "Right lung hilum",
+      "Region where airway, vessels, nerves and lymphatics enter or leave the lung.",
+      0,
+      "#b58b9c"
+    ],
+    "leftLobar": [
+      "Left lobar bronchi",
+      "Secondary bronchi carrying air toward the left lung lobes.",
+      0,
+      "#e2c5a1"
+    ],
+    "rightLobar": [
+      "Right lobar bronchi",
+      "Secondary bronchi carrying air toward the right lung lobes.",
+      0,
+      "#dfbf97"
+    ],
+    "leftSegmental": [
+      "Left segmental bronchi",
+      "Airway branches supplying bronchopulmonary segments on the left.",
+      0,
+      "#a5d5bd"
+    ],
+    "rightSegmental": [
+      "Right segmental bronchi",
+      "Airway branches supplying bronchopulmonary segments on the right.",
+      0,
+      "#a5d5bd"
+    ],
+    "leftCartilage": [
+      "Left bronchial cartilage",
+      "Cartilage supporting larger intrapulmonary airways on the left.",
+      0,
+      "#90b4c5"
+    ],
+    "rightCartilage": [
+      "Right bronchial cartilage",
+      "Cartilage supporting larger intrapulmonary airways on the right.",
+      0,
+      "#90b4c5"
+    ]
+  }
+}

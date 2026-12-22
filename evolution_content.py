@@ -1,0 +1,85 @@
+"""Original SBI3U evolution questions, aligned to Ontario Strand C; OpenStax Biology 2e Ch 18–19."""
+import json
+def build():
+ a=[]
+ for row in DATA.strip().splitlines():
+  if row.startswith('#'):
+   section=row[1:].strip();continue
+  q,answer,w1,w2,w3,ex=row.split('|')
+  a.append(dict(id=f'evo-{len(a)+1}',set=section,q=q,c=[answer,w1,w2,w3],a=0,cut=False,ex=ex,source='OpenStax Biology 2e, chapters 18–19; Ontario SBI3U Strand C'))
+ return a
+DATA="""
+#evidence
+What changes when a population evolves?|Allele frequencies across generations|The DNA of every individual at once|Only the size of the habitat|Only the number of species|Evolution is heritable change in a population over generations.
+Which evidence is most direct for the existence of organisms in past geological periods?|Fossils|Weather data|Modern food webs|Current population size|Fossils preserve remains or traces of earlier life.
+Why do homologous forelimbs support common ancestry?|They share a structural pattern even when functions differ|They always perform the same task|They contain no inherited structure|They are always identical in size|A shared anatomical plan can be inherited from a common ancestor.
+Which example illustrates analogous structures?|Insect wings and bird wings|Human arm and whale flipper|Cat forelimb and bat forelimb|Human arm and chimpanzee arm|Flight structures evolved separately in insects and birds.
+Which approach can test relatedness using molecular evidence?|Compare homologous DNA sequences|Compare only animal size|Count legs alone|Compare geographic distance alone|Shared sequence changes can help infer evolutionary relationships.
+What is a vestigial structure?|A reduced feature inherited from an ancestor|A feature not made of cells|A new mutation in every individual|A feature with necessarily no function|Vestigial features may retain functions but are reduced relative to ancestral structures.
+What does biogeography investigate?|Geographic distributions of organisms|The rates of mitosis in cells|The mass of individual bones|The composition of blood|Species distributions help infer dispersal, isolation and evolutionary history.
+Which evidence best places a fossil in relative geological order?|Its position in undisturbed sedimentary layers|Its present colour|Its current mass|Its proximity to a river|In undisturbed strata, deeper layers are generally older.
+What does radiometric dating use?|Decay of radioactive isotopes|Body mass|Population density|Number of teeth|Known isotope decay rates estimate ages of suitable geological materials.
+On a cladogram, what does a node generally represent?|A common ancestral lineage splitting|An individual organism growing|A species becoming more advanced|An extinction necessarily|Branches illustrate inferred relationships, not a ladder of progress.
+Two taxa share a more recent common ancestor than either does with a third. What are they?|More closely related to one another|Necessarily identical species|Always physically larger|No longer related to the third|Relatedness is determined by branching history.
+What did Lyell's geological work contribute to evolutionary thought?|Long timescales and ongoing geological processes|The discovery of DNA base pairing|The mechanism of chromosome crossing over|A proof that species never change|Deep time made gradual biological change plausible.
+What did Malthus emphasize that influenced Darwin?|Populations may grow faster than available resources|All traits are inherited through use|Organisms have identical reproductive success|Earth is only a few generations old|Resource limitation helps explain competition.
+Which explanation did Lamarck historically propose?|Inheritance of acquired characteristics through use and disuse|Random allele sampling alone|Modern DNA sequencing|Chromosomal nondisjunction|His proposal was historically important but is not the general mechanism accepted today.
+Which researchers independently developed the idea of natural selection?|Charles Darwin and Alfred Russel Wallace|Gregor Mendel and James Watson|Louis Pasteur and Robert Hooke|Thomas Malthus and Niles Eldredge|Darwin and Wallace independently formulated natural selection.
+What do Gould and Eldredge's punctuated equilibrium ideas emphasize?|Long periods of relative stability interrupted by comparatively rapid evolutionary change|Evolution always stops permanently|Every lineage changes at a fixed rate|Species never diverge|The fossil record can show differing tempos of change.
+#selection
+What three conditions are needed for natural selection to change a population?|Heritable variation and differences in reproductive success|Identical individuals and no reproduction|Intentional mutations in every organism|Unlimited resources and no inheritance|Heritable differences in reproductive success change trait and allele frequencies.
+In evolutionary biology what does fitness measure?|Relative reproductive contribution to the next generation|Muscle strength alone|Length of life alone|Speed alone|Fitness depends on reproductive success in a given environment.
+Does a beneficial mutation arise because an organism needs it?|No; mutation is not directed toward an organism's needs|Yes; each organism chooses mutations|Yes; only useful mutations occur|Yes; all environmental changes create the same allele|Selection acts on variation; mutation is not foresighted.
+In a polluted habitat dark moths leave more offspring than light moths. What is expected?|Dark coloration may become more common if heritable|All light moths instantly turn dark|Dark moths stop reproducing|Allele frequencies cannot change|Directional selection can increase a heritable favored trait.
+What is stabilizing selection?|Intermediate phenotypes have greater reproductive success|One extreme is consistently favored|Both extremes are favored over intermediates|All phenotypes have equal fitness|Selection can reduce variation around an intermediate optimum.
+What is disruptive selection?|Both phenotype extremes have higher fitness than intermediates|Only intermediate phenotypes reproduce|All individuals become hybrids|Mutation ceases|Disruptive selection can favor contrasting phenotypes.
+How does directional selection affect a trait distribution?|It shifts toward a favored end of the range|It always narrows around the mean|It makes all organisms identical immediately|It removes all alleles|When one end has higher fitness, its frequency can rise.
+What does sexual selection favor?|Traits that increase mating success|Only traits that increase lifespan|All neutral alleles equally|Only traits that improve digestion|Mating advantages can affect reproduction even with survival costs.
+What is artificial selection?|Humans choose individuals to breed for desired traits|An environment chooses mutations deliberately|Allele frequencies never change|A process restricted to fossils|Selective breeding alters inherited trait frequencies.
+Why can antibiotic resistance increase across bacterial generations?|Resistant variants survive exposure and leave descendants|Every bacterium consciously learns resistance|Antibiotics create useful mutations on command|Bacteria stop inheriting genes|Selection favors pre-existing or newly arising heritable resistance.
+What is an adaptation?|A heritable feature that improves fitness in a particular context|Any temporary change within an individual|A guaranteed improvement in every environment|A characteristic that cannot be inherited|An adaptation is relative to a particular environment.
+What is acclimatization?|A physiological adjustment within an individual's lifetime|A species splitting into two species|A population's inherited allele-frequency shift|Gene flow between populations|Acclimatization is not itself population evolution.
+Which change does not by itself demonstrate evolution?|A single plant growing taller in brighter light|An allele becoming more frequent over generations|Heritable resistance spreading through bacteria|A population diverging genetically from another|An individual's plastic response may occur without inherited frequency change.
+Why may a once beneficial trait become disadvantageous?|The environment and selection pressures can change|The genetic code stops working|Organisms can no longer reproduce|All mutations become harmful|Fitness is context dependent.
+#population
+What is an allele frequency?|Proportion of gene copies represented by a particular allele|Number of cells in an organism|Number of different species in a habitat|Percentage of organisms that are necessarily homozygous|Allele frequency counts copies rather than individuals.
+In 50 diploid individuals there are 30 copies of allele A. What is its frequency?|0.30|0.60|0.15|0.50|There are 100 copies in total, so 30/100 = 0.30.
+A population has 20 AA, 20 Aa and 10 aa individuals. What is the frequency of A?|0.60|0.40|0.80|0.20|Count 40 copies from AA plus 20 from Aa; divide by 100.
+What is genetic drift?|Random change in allele frequencies due to sampling|Selection for the most adaptive trait every time|Deliberate mutation|Movement of chromosomes during mitosis|Chance sampling can change frequencies independently of fitness.
+Where is genetic drift often strongest?|Small populations|Infinitely large populations|Populations with no genes|All populations equally|Sampling error is relatively larger in small populations.
+A flood randomly kills most individuals. The survivors have different allele frequencies. What is this?|Population bottleneck|Sexual selection|Artificial selection|Convergent evolution|A random reduction can change the gene pool.
+A few birds colonize an island with a subset of the source population's alleles. What is this?|Founder effect|Stabilizing selection|Acclimatization|Sympatric speciation necessarily|The founders may not represent the source gene pool.
+What is gene flow?|Movement of alleles between populations through reproduction or gametes|The flow of blood between organs|An individual gaining new organs|Random loss of chromosomes in all cells|Migration followed by reproduction can transfer alleles.
+What ultimately creates new alleles?|Mutation|Natural selection alone|Genetic drift alone|Random mating alone|Mutation changes genetic sequence; recombination rearranges existing variation.
+How does crossing over affect variation?|It recombines existing alleles into new combinations|It always generates a new gene|It eliminates all genetic differences|It doubles chromosome number permanently|Crossing over exchanges homologous chromosome segments.
+Which condition is part of Hardy-Weinberg equilibrium?|No selection, mutation, migration or drift and random mating|Strong selection and tiny population|Only asexual reproduction|Continuous migration|It is a simplified null model for allele and genotype frequencies.
+If p=0.7 and q=0.3 under Hardy-Weinberg equilibrium, what is 2pq?|0.42|0.49|0.09|1.00|The predicted heterozygote frequency is 2 × 0.7 × 0.3.
+If recessive phenotype frequency is 0.16 and Hardy-Weinberg assumptions hold, what is q?|0.40|0.16|0.84|0.80|q is the square root of q².
+#speciation
+What is reproductive isolation?|Barriers limiting gene flow between populations|Every individual living alone|A temporary change in weather|The absence of all mutations|Isolation can allow lineages to diverge.
+What is allopatric speciation?|Divergence following geographic separation|Divergence without any physical separation by definition|A single organism changing its appearance|A population changing size only|Geographic separation reduces gene flow.
+What is sympatric speciation?|Divergence within the same geographic area|Only speciation on distant islands|Extinction of all populations|All animals migrating together|Reproductive isolation can arise without physical separation.
+Which example is temporal isolation?|Two related populations breed in different seasons|Hybrids survive but are sterile|A mountain separates populations|An embryo fails after fertilization|Different mating times are a prezygotic barrier.
+Which is behavioral isolation?|Different courtship signals prevent mating|A male hybrid is sterile|A river blocks all movement|A zygote dies|Different courtship behavior can prevent reproduction.
+Which is a postzygotic barrier?|Hybrid sterility|Different mating seasons|Different mating signals|Incompatible mating structures|Postzygotic barriers operate after fertilization.
+What is adaptive radiation?|One ancestral lineage diversifies into multiple ecological forms|All organisms become the same species|A sudden rise in temperature|An organism grows during life|Different ecological opportunities can promote diversification.
+What does convergent evolution produce?|Similar adaptations in independently evolving lineages|Identical DNA in all species|A single species without variation|Only fossils of extinct animals|Similar selective pressures can yield similar features independently.
+What is coevolution?|Reciprocal evolutionary change in interacting lineages|Any two individuals growing together|The end of natural selection|An individual changing its genes by choice|Each lineage can act as a selective pressure on the other.
+Why can rapid environmental change contribute to extinction?|Populations may lack suitable variation or time to adapt|All species can adapt instantly|Every environmental change increases fitness|Extinction only occurs if reproduction stops worldwide|Adaptation is not guaranteed.
+#evolution_inquiry
+In a simulated selection study, which variable should be changed to test camouflage?|Background colour|Both background and population size simultaneously|All conditions each trial|No condition|Manipulating one variable helps isolate its effect.
+Why repeat a genetic-drift simulation with identical settings?|Chance outcomes vary among runs|The first outcome determines every future result|Repeats remove all randomness|Repeats create useful mutations|Replicates reveal the distribution of possible outcomes.
+Why use a larger sample when estimating allele frequencies?|It generally reduces sampling error|It guarantees all alleles are equally frequent|It eliminates inherited variation|It creates reproductive isolation|A larger representative sample usually improves precision.
+A trait frequency rises from 20% to 60%. What is the change in percentage points?|40|60|3|20|Subtract the two percentages: 60 − 20 = 40 points.
+Which comparison best tests whether a selective pressure causes frequency change?|Matched populations with and without the pressure|Different species in unrelated habitats|Only one individual before and after exercise|Two unrelated measurements|A control helps isolate the effect of the pressure.
+What is one limitation of a simple simulation of evolution?|It may omit migration, mutation or real ecological interactions|All simulated results prove what will happen in nature|Models never contain assumptions|Models replace all experimental evidence|Models simplify biology and must be interpreted within their assumptions.
+What should a researcher report if repeated trials produce different results?|The range or distribution and experimental conditions|Only the preferred result|No results at all|An identical invented result for each trial|Reporting variation supports sound inference.
+#evolution_society
+How can selective breeding affect a crop population?|Desired traits may become common but genetic diversity can decline|It guarantees resistance to every disease|It makes mutation impossible|It creates a new kingdom immediately|Selection can concentrate alleles and reduce diversity.
+Why can genetic diversity help conservation?|It provides variation that may allow populations to respond to change|It guarantees every individual survives|It prevents all competition|It makes all populations identical|Diversity can improve population resilience without guaranteeing survival.
+Why can fragmented habitat affect evolutionary processes?|It can restrict gene flow and reduce population size|It guarantees greater migration|It stops all mutations|It changes all species into one|Isolation and small populations can increase drift and inbreeding.
+Which action helps maintain potential gene flow between wildlife populations?|Connecting fragmented habitats with suitable corridors|Removing all corridors|Separating every breeding individual|Making populations smaller|Connectivity may allow migration and breeding.
+Why is evidence-based management important when addressing resistant pests?|Selection pressures can change the composition of pest populations|Pests stop evolving if people ignore them|Every pesticide always eliminates all variants|Resistance cannot be inherited|Management should account for population-level evolution.
+What is one ethical consideration of selective breeding in animals?|Animal welfare alongside desired traits|Only the colour of advertising|The assumption all traits have no health implications|Ignoring heritable health issues|Breeding decisions can affect health and welfare.
+"""
+if __name__=='__main__': print(len(build()))

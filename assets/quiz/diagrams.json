@@ -1,0 +1,536 @@
+{
+  "paramecium": {
+    "file": "paramecium.png",
+    "kind": "Diagram",
+    "credit": "Original BioQuest study diagram \u2022 simplified, not to scale",
+    "points": {
+      "cv": [
+        [
+          24.67,
+          46.25
+        ],
+        [
+          76.11,
+          43.39
+        ]
+      ],
+      "micro": [
+        [
+          50.0,
+          37.5
+        ]
+      ],
+      "macro": [
+        [
+          46.78,
+          45.36
+        ]
+      ],
+      "tricho": [
+        [
+          46.22,
+          26.96
+        ]
+      ],
+      "oral": [
+        [
+          69.67,
+          61.07
+        ]
+      ],
+      "gullet": [
+        [
+          56.56,
+          51.25
+        ]
+      ],
+      "food": [
+        [
+          31.67,
+          57.14
+        ]
+      ],
+      "anal": [
+        [
+          36.89,
+          68.21
+        ]
+      ],
+      "cilia": [
+        [
+          43.33,
+          21.25
+        ]
+      ],
+      "pellicle": [
+        [
+          40.56,
+          73.93
+        ]
+      ]
+    }
+  },
+  "bacterium": {
+    "file": "bacterium.png",
+    "kind": "Diagram",
+    "credit": "Original BioQuest study diagram \u2022 simplified, not to scale",
+    "points": {
+      "capsule": [
+        [
+          47.44,
+          25.71
+        ]
+      ],
+      "wall": [
+        [
+          47.44,
+          29.64
+        ]
+      ],
+      "membrane": [
+        [
+          47.44,
+          32.32
+        ]
+      ],
+      "cytoplasm": [
+        [
+          63.33,
+          45.54
+        ]
+      ],
+      "nucleoid": [
+        [
+          44.44,
+          46.43
+        ]
+      ],
+      "plasmid": [
+        [
+          28.89,
+          41.96
+        ]
+      ],
+      "ribo": [
+        [
+          66.33,
+          59.82
+        ]
+      ],
+      "flagellum": [
+        [
+          90.0,
+          46.43
+        ]
+      ],
+      "pili": [
+        [
+          54.44,
+          20.0
+        ]
+      ]
+    }
+  },
+  "amoeba": {
+    "file": "amoeba.png",
+    "kind": "Diagram",
+    "credit": "Original BioQuest study diagram \u2022 simplified, not to scale",
+    "points": {
+      "pseudo": [
+        [
+          83.44,
+          51.43
+        ]
+      ],
+      "food": [
+        [
+          62.78,
+          59.82
+        ]
+      ],
+      "nucleus": [
+        [
+          46.11,
+          49.11
+        ]
+      ],
+      "cv": [
+        [
+          34.44,
+          39.29
+        ]
+      ]
+    }
+  },
+  "euglena": {
+    "file": "euglena.png",
+    "kind": "Diagram",
+    "credit": "Original BioQuest study diagram \u2022 simplified, not to scale",
+    "points": {
+      "eyespot": [
+        [
+          66.67,
+          45.89
+        ]
+      ],
+      "flagellum": [
+        [
+          88.89,
+          48.21
+        ]
+      ],
+      "chl": [
+        [
+          37.56,
+          44.11
+        ]
+      ]
+    }
+  },
+  "virus": {
+    "file": "virus.png",
+    "kind": "Diagram",
+    "credit": "Original BioQuest study diagram \u2022 simplified, not to scale",
+    "points": {
+      "envelope": [
+        [
+          50.0,
+          19.64
+        ]
+      ],
+      "capsid": [
+        [
+          56.89,
+          30.54
+        ]
+      ],
+      "spike": [
+        [
+          72.22,
+          50.0
+        ]
+      ],
+      "rna": [
+        [
+          49.78,
+          50.0
+        ]
+      ]
+    }
+  },
+  "phage": {
+    "file": "phage.png",
+    "kind": "Diagram",
+    "credit": "Original BioQuest study diagram \u2022 simplified, not to scale",
+    "points": {
+      "head": [
+        [
+          50.0,
+          11.43
+        ]
+      ]
+    }
+  },
+  "gram": {
+    "file": "gram.png",
+    "kind": "Diagram",
+    "credit": "Original BioQuest study diagram \u2022 simplified, not to scale",
+    "points": {
+      "positive": [
+        [
+          27.78,
+          42.86
+        ]
+      ],
+      "negative": [
+        [
+          72.22,
+          50.0
+        ]
+      ],
+      "pg": [
+        [
+          27.78,
+          42.86
+        ]
+      ],
+      "outer": [
+        [
+          71.67,
+          42.86
+        ]
+      ]
+    }
+  },
+  "cycles": {
+    "file": "cycles.png",
+    "kind": "Diagram",
+    "credit": "Original BioQuest study diagram \u2022 simplified, not to scale",
+    "points": {
+      "lytic": [
+        [
+          94.44,
+          16.96
+        ]
+      ],
+      "lysogenic": [
+        [
+          52.11,
+          71.43
+        ]
+      ]
+    }
+  },
+  "mushroom": {
+    "file": "mushroom.png",
+    "kind": "Diagram",
+    "credit": "Original BioQuest study diagram \u2022 simplified, not to scale",
+    "points": {
+      "cap": [
+        [
+          50.0,
+          25.0
+        ]
+      ],
+      "gills": [
+        [
+          64.56,
+          47.32
+        ]
+      ],
+      "hyphae": [
+        [
+          35.44,
+          88.39
+        ]
+      ]
+    }
+  },
+  "trich": {
+    "file": "trich.png",
+    "kind": "Diagram",
+    "credit": "Original BioQuest study diagram \u2022 simplified, not to scale",
+    "points": {}
+  },
+  "giardia": {
+    "file": "giardia.png",
+    "kind": "Diagram",
+    "credit": "Original BioQuest study diagram \u2022 simplified, not to scale",
+    "points": {}
+  },
+  "leish": {
+    "file": "leish.png",
+    "kind": "Diagram",
+    "credit": "Original BioQuest study diagram \u2022 simplified, not to scale",
+    "points": {}
+  },
+  "tryp": {
+    "file": "tryp.png",
+    "kind": "Diagram",
+    "credit": "Original BioQuest study diagram \u2022 simplified, not to scale",
+    "points": {}
+  },
+  "respiratory": {
+    "file": "respiratory.png",
+    "kind": "Diagram",
+    "credit": "Original BioQuest study diagram \u2022 simplified, not to scale",
+    "points": {
+      "trachea": [
+        [
+          50.0,
+          22.32
+        ]
+      ],
+      "bronchus": [
+        [
+          58.33,
+          50.18
+        ]
+      ],
+      "lung": [
+        [
+          35.56,
+          37.5
+        ]
+      ],
+      "diaphragm": [
+        [
+          50.0,
+          65.18
+        ]
+      ],
+      "bronchiole": [
+        [
+          67.78,
+          46.79
+        ]
+      ]
+    }
+  },
+  "alveoli": {
+    "file": "alveoli.png",
+    "kind": "Diagram",
+    "credit": "Original BioQuest study diagram \u2022 simplified, not to scale",
+    "points": {
+      "alveoli": [
+        [
+          48.33,
+          39.29
+        ]
+      ],
+      "capillary": [
+        [
+          62.22,
+          65.18
+        ]
+      ],
+      "oxygen": [
+        [
+          44.22,
+          62.5
+        ]
+      ],
+      "carbon": [
+        [
+          36.56,
+          66.07
+        ]
+      ]
+    }
+  },
+  "digestive": {
+    "file": "digestive.png",
+    "kind": "Diagram",
+    "credit": "Original BioQuest study diagram \u2022 simplified, not to scale",
+    "points": {
+      "esophagus": [
+        [
+          50.0,
+          17.86
+        ]
+      ],
+      "stomach": [
+        [
+          57.11,
+          39.64
+        ]
+      ],
+      "liver": [
+        [
+          27.78,
+          34.82
+        ]
+      ],
+      "gallbladder": [
+        [
+          37.78,
+          45.0
+        ]
+      ],
+      "pancreas": [
+        [
+          55.56,
+          54.64
+        ]
+      ],
+      "small": [
+        [
+          49.0,
+          71.61
+        ]
+      ],
+      "large": [
+        [
+          67.78,
+          72.68
+        ]
+      ],
+      "rectum": [
+        [
+          57.22,
+          91.96
+        ]
+      ]
+    }
+  },
+  "villus": {
+    "file": "villus.png",
+    "kind": "Diagram",
+    "credit": "Original BioQuest study diagram \u2022 simplified, not to scale",
+    "points": {
+      "lacteal": [
+        [
+          50.0,
+          51.79
+        ]
+      ],
+      "capillary": [
+        [
+          42.78,
+          55.36
+        ]
+      ],
+      "epithelium": [
+        [
+          37.11,
+          44.29
+        ]
+      ]
+    }
+  },
+  "circulation": {
+    "file": "circulation.png",
+    "kind": "Diagram",
+    "credit": "Original BioQuest study diagram \u2022 simplified, not to scale",
+    "points": {
+      "ra": [
+        [
+          40.56,
+          43.75
+        ]
+      ],
+      "rv": [
+        [
+          40.56,
+          63.39
+        ]
+      ],
+      "la": [
+        [
+          59.44,
+          43.75
+        ]
+      ],
+      "lv": [
+        [
+          59.44,
+          63.39
+        ]
+      ],
+      "pulmonary_artery": [
+        [
+          40.56,
+          24.11
+        ]
+      ],
+      "pulmonary_vein": [
+        [
+          59.44,
+          24.11
+        ]
+      ],
+      "aorta": [
+        [
+          59.44,
+          78.57
+        ]
+      ],
+      "vena": [
+        [
+          40.56,
+          78.57
+        ]
+      ]
+    }
+  }
+}

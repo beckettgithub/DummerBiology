@@ -1,0 +1,62 @@
+{
+  "grampos_micro": {
+    "file": "grampos_micro.jpg",
+    "kind": "Micrograph",
+    "credit": "CDC \u2022 CDC Public Health Image Library (public domain)",
+    "url": "https://wwwn.cdc.gov/phil/Details.aspx?pid=25652"
+  },
+  "trich_micro": {
+    "file": "trich_micro.jpg",
+    "kind": "Micrograph",
+    "credit": "CDC \u2022 CDC Public Health Image Library (public domain)",
+    "url": "https://wwwn.cdc.gov/phil/Details.aspx?pid=5237"
+  },
+  "giardia_micro": {
+    "file": "giardia_micro.jpg",
+    "kind": "Micrograph",
+    "credit": "CDC / DPDx \u2013 Melanie Moser \u2022 CDC Public Health Image Library (public domain)",
+    "url": "https://wwwn.cdc.gov/phil/Details.aspx?pid=7833"
+  },
+  "giardia_micro2": {
+    "file": "giardia_micro2.jpg",
+    "kind": "Micrograph",
+    "credit": "CDC / Dr. Mae Melvin \u2022 CDC Public Health Image Library (public domain)",
+    "url": "https://wwwn.cdc.gov/phil/Details.aspx?pid=3743"
+  },
+  "leish_micro": {
+    "file": "leish_micro.jpg",
+    "kind": "Micrograph",
+    "credit": "CDC / Dr. L.L.A. Moore, Jr. \u2022 CDC Public Health Image Library (public domain)",
+    "url": "https://wwwn.cdc.gov/phil/Details.aspx?pid=594"
+  },
+  "leish_micro2": {
+    "file": "leish_micro2.jpg",
+    "kind": "Micrograph",
+    "credit": "CDC / Dr. Mae Melvin \u2022 CDC Public Health Image Library (public domain)",
+    "url": "https://wwwn.cdc.gov/phil/Details.aspx?pid=11067"
+  },
+  "tryp_micro": {
+    "file": "tryp_micro.jpg",
+    "kind": "Micrograph",
+    "credit": "CDC / Myron G. Schultz \u2022 CDC Public Health Image Library (public domain)",
+    "url": "https://wwwn.cdc.gov/phil/Details.aspx?pid=17559"
+  },
+  "tryp_micro2": {
+    "file": "tryp_micro2.jpg",
+    "kind": "Micrograph",
+    "credit": "CDC / Dr. David Perera \u2022 CDC Public Health Image Library (public domain)",
+    "url": "https://wwwn.cdc.gov/phil/Details.aspx?pid=21105"
+  },
+  "virus_micro": {
+    "file": "virus_micro.jpg",
+    "kind": "Micrograph",
+    "credit": "CDC / Cynthia Goldsmith and Terrence Tumpey \u2022 CDC Public Health Image Library (public domain)",
+    "url": "https://wwwn.cdc.gov/phil/Details.aspx?pid=8996"
+  },
+  "gramneg_micro": {
+    "file": "gramneg_micro.jpg",
+    "kind": "Micrograph",
+    "credit": "CDC / Dr. W.A. Clark \u2022 CDC Public Health Image Library (public domain)",
+    "url": "https://wwwn.cdc.gov/phil/Details.aspx?pid=1250"
+  }
+}

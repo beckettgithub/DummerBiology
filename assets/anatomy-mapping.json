@@ -1,0 +1,149 @@
+[
+  {
+    "key": "urinary",
+    "name": "Urinary organs",
+    "type": "Urinary system",
+    "parts": {
+      "leftKidney": [
+        "Left kidney",
+        "Filters blood and produces urine.",
+        0
+      ],
+      "rightKidney": [
+        "Right kidney",
+        "Filters blood and produces urine.",
+        0
+      ],
+      "leftUreter": [
+        "Left ureter",
+        "Carries urine from left kidney to bladder.",
+        0
+      ],
+      "rightUreter": [
+        "Right ureter",
+        "Carries urine from right kidney to bladder.",
+        0
+      ],
+      "bladder": [
+        "Urinary bladder",
+        "Stores urine before excretion.",
+        0
+      ]
+    },
+    "elements": {
+      "leftKidney": [
+        "FJ3145"
+      ],
+      "rightKidney": [
+        "FJ3147"
+      ],
+      "leftUreter": [
+        "FJ3144"
+      ],
+      "rightUreter": [
+        "FJ3146"
+      ],
+      "bladder": [
+        "FJ3149"
+      ]
+    }
+  },
+  {
+    "key": "gut",
+    "name": "Digestive tract (selected organs)",
+    "type": "Digestive system",
+    "parts": {
+      "esophagus": [
+        "Esophagus",
+        "Moves swallowed material to the stomach.",
+        0
+      ],
+      "stomach": [
+        "Stomach",
+        "Mixes food with acid and enzymes.",
+        0
+      ],
+      "duodenum": [
+        "Duodenum",
+        "Receives acidic chyme, bile and pancreatic secretions.",
+        0
+      ],
+      "gallbladder": [
+        "Gallbladder",
+        "Stores and concentrates bile.",
+        0
+      ],
+      "ascending": [
+        "Ascending colon",
+        "Carries intestinal contents upward on the right.",
+        0
+      ],
+      "transverse": [
+        "Transverse colon",
+        "Carries contents across the abdomen.",
+        0
+      ],
+      "descending": [
+        "Descending colon",
+        "Carries contents down the left side.",
+        0
+      ]
+    },
+    "elements": {
+      "esophagus": [
+        "FJ2563"
+      ],
+      "stomach": [
+        "FJ2564"
+      ],
+      "duodenum": [
+        "FJ2573"
+      ],
+      "gallbladder": [
+        "FJ2817"
+      ],
+      "ascending": [
+        "FJ2566"
+      ],
+      "transverse": [
+        "FJ2572"
+      ],
+      "descending": [
+        "FJ2567"
+      ]
+    }
+  },
+  {
+    "key": "airway",
+    "name": "Trachea & main bronchi",
+    "type": "Respiratory system",
+    "parts": {
+      "trachea": [
+        "Trachea",
+        "Conducts air between larynx and main bronchi.",
+        0
+      ],
+      "rightBronchus": [
+        "Right main bronchus",
+        "Conducts air to the right lung.",
+        0
+      ],
+      "leftBronchus": [
+        "Left main bronchus",
+        "Conducts air to the left lung.",
+        0
+      ]
+    },
+    "elements": {
+      "trachea": [
+        "FJ2541"
+      ],
+      "rightBronchus": [
+        "FJ2539"
+      ],
+      "leftBronchus": [
+        "FJ2450"
+      ]
+    }
+  }
+]

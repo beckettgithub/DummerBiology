@@ -1,0 +1,115 @@
+{
+  "rightAtriumWall": {
+    "label": "Right atrial wall",
+    "definition": "Muscular wall surrounding the right atrial chamber.",
+    "bodyparts3d_elements": [
+      "FJ2439"
+    ],
+    "color": "#9c9bc6",
+    "outer_layer": true
+  },
+  "leftAtriumWall": {
+    "label": "Left atrial wall",
+    "definition": "Muscular wall surrounding the left atrial chamber.",
+    "bodyparts3d_elements": [
+      "FJ2438"
+    ],
+    "color": "#d4959a",
+    "outer_layer": true
+  },
+  "rightVentricleWall": {
+    "label": "Right ventricular wall",
+    "definition": "Muscle contracts to drive blood toward the pulmonary trunk.",
+    "bodyparts3d_elements": [
+      "FJ2419",
+      "FJ2430",
+      "FJ2437"
+    ],
+    "color": "#8d94bc",
+    "outer_layer": true
+  },
+  "leftVentricleWall": {
+    "label": "Left ventricular wall",
+    "definition": "Muscle contracts to drive blood into the aorta.",
+    "bodyparts3d_elements": [
+      "FJ2418",
+      "FJ2429",
+      "FJ2432"
+    ],
+    "color": "#d27e89",
+    "outer_layer": true
+  },
+  "rightAtrium": {
+    "label": "Right atrial cavity",
+    "definition": "Receives oxygen-poor blood from the systemic veins.",
+    "bodyparts3d_elements": [
+      "FJ2424"
+    ],
+    "color": "#447bb6",
+    "outer_layer": false
+  },
+  "leftAtrium": {
+    "label": "Left atrial cavity",
+    "definition": "Receives oxygen-rich blood returning from the lungs through pulmonary veins.",
+    "bodyparts3d_elements": [
+      "FJ2425"
+    ],
+    "color": "#ef899b",
+    "outer_layer": false
+  },
+  "rightVentricle": {
+    "label": "Right ventricular cavity",
+    "definition": "Contains blood that will be pumped toward the lungs.",
+    "bodyparts3d_elements": [
+      "FJ2423"
+    ],
+    "color": "#365f9e",
+    "outer_layer": false
+  },
+  "leftVentricle": {
+    "label": "Left ventricular cavity",
+    "definition": "Contains blood that will be pumped into systemic circulation.",
+    "bodyparts3d_elements": [
+      "FJ2422"
+    ],
+    "color": "#cf4e60",
+    "outer_layer": false
+  },
+  "aorta": {
+    "label": "Ascending aorta and arch",
+    "definition": "Carry oxygen-rich blood from the left ventricle toward systemic arteries.",
+    "bodyparts3d_elements": [
+      "FJ3413",
+      "FJ3411"
+    ],
+    "color": "#bb4657",
+    "outer_layer": false
+  },
+  "pulmonaryTrunk": {
+    "label": "Pulmonary trunk",
+    "definition": "Carries oxygen-poor blood from the right ventricle toward the pulmonary arteries.",
+    "bodyparts3d_elements": [
+      "FJ2966"
+    ],
+    "color": "#507cb9",
+    "outer_layer": false
+  },
+  "superiorVenaCava": {
+    "label": "Superior vena cava",
+    "definition": "Returns blood from the upper body to the right atrium.",
+    "bodyparts3d_elements": [
+      "FJ3645"
+    ],
+    "color": "#587da0",
+    "outer_layer": false
+  },
+  "inferiorVenaCava": {
+    "label": "Inferior vena cava (upper segment)",
+    "definition": "Returns blood from the lower body to the right atrium. Only the upper segment is shown.",
+    "bodyparts3d_elements": [
+      "FJ3441"
+    ],
+    "color": "#527697",
+    "outer_layer": false
+  }
+}
