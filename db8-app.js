@@ -1,0 +1,93 @@
+const U={bio:'Biodiversity',gen:'Genetics',ani:'Animal systems',pla:'Plant systems',evo:'Evolution'};
+const SEC=[['bio','intro','Intro, taxonomy and viruses','Levels of biodiversity, species concepts, taxonomy ranks and viruses.'],
+['bio','bacteria','Bacteria','Prokaryotes: no nucleus, peptidoglycan cell walls, and how they differ from viruses.'],
+['bio','archaea','Archaea','Prokaryotes common in extreme environments, with no peptidoglycan.'],
+['bio','protists','Protists','Mostly single-celled eukaryotes that are not animals, plants or fungi.'],
+['bio','protozoans','Protozoans','Paramecium organelles, and the flagellates Trichomonas, Trypanosoma, Giardia and Leishmania.'],
+['bio','fungi','Kingdom Fungi','Chitin walls, absorptive nutrition, spores, three phyla named by fruiting-body shape, lichens.'],
+['bio','plantae','Kingdom Plantae','Bryophytes vs tracheophytes, gymnosperms vs angiosperms, monocots vs dicots.'],
+['bio','animalia','Kingdom Animalia','Heterotrophic eukaryotes without cell walls; common phyla and body plans.'],
+['gen','mitosis','Mitosis and meiosis','Growth and repair vs gamete formation, and chromosome number.'],
+['gen','mendel','Heredity and Mendelian genetics','Alleles, dominance, genotype vs phenotype, Punnett squares.'],
+['gen','nonmendel','Non-Mendelian genetics','Incomplete dominance, codominance, blood types, sex-linked traits.'],
+['gen','mutations','DNA mutations and karyotypes','Nucleotides, mutations, nondisjunction and reading karyotypes.'],
+['gen','overview','Genetics overview','Mixed review of the whole genetics unit.'],
+['pla','plantsys','Plant structure and reproduction','Xylem and phloem, flower parts, pollination, double fertilization, seeds, fruit.'],
+['ani','organization','Organization & homeostasis','Cells, tissue types, organs, systems and homeostatic regulation.'],
+['ani','respiratory','Respiratory system','Airways, ventilation, lung volumes, alveoli and gas transport.'],
+['ani','circulatory','Circulatory system','Heart, valves, blood, vessels, cardiac cycle and pressure.'],
+['ani','digestive','Digestive system','Organ anatomy, enzymes, absorption, accessory organs and regulation.'],
+['ani','integration','Systems & investigations','Interactions, simulated data, variables, measurement and anatomy inquiry.'],
+['evo','evidence','Evidence & history','Fossils, comparative anatomy, molecular evidence and scientists.'],
+['evo','selection','Natural & artificial selection','Fitness, variation, selection patterns and adaptation.'],
+['evo','population','Population genetics','Allele frequencies, drift, gene flow and Hardy–Weinberg extension.'],
+['evo','speciation','Speciation & biodiversity','Reproductive isolation, speciation, extinction and radiation.'],
+['evo','evolution_inquiry','Investigations','Data interpretation and analysis of simulated selection.'],
+['evo','evolution_society','Society & conservation','Conservation, breeding and responsible decisions.'],
+['ani','disorders_technology','Disorders & medical technology','Respiratory, circulatory and digestive disorders; diagnostic tools, Canadian contributions and societal needs.']];
+const PS=/xylem|phloem|flower|pollen|stamen|pistil|anther|stigma|ovary|ovule|fruit|pollinat|fertiliz|graft|runner|cutting|stomata|sepal|petal|carpel|filament|germinat/i;
+BANK.forEach(q=>{q.s=q.set;const t=q.q+' '+q.c.join(' ');
+ if(q.set==='plantae'&&PS.test(t))q.s='plantsys';
+ if(q.set==='cells')q.s=/archae|halophil|methanogen|thermophil/i.test(t)?'archaea':/protist|protozo|amoeb|alga|euglena|parameci|plasmod|cilia|pseudopod/i.test(t)?'protists':'bacteria';
+ q.u=SEC.find(x=>x[1]===q.s)[0]});
+const $=document.getElementById('app');let S={v:'c3d'};
+let miss={};try{miss=JSON.parse(localStorage.getItem('bq')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('bq',JSON.stringify(miss))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const cnt=f=>BANK.filter(f).length;
+function go(o){if(S.v==='c3d'&&typeof rememberCatalog==='function')rememberCatalog();if(typeof stopSpeech==='function')stopSpeech();if(S.v==='finalrun'&&o.v!=='finalrun'&&typeof cleanupMixedModel==='function')cleanupMixedModel();if(S.v==='mixed'&&o.v!=='mixed'&&typeof cleanupMixedModel==='function')cleanupMixedModel();if(S.v==='c3d'&&o.v!=='c3d'&&typeof C!=='undefined'&&C.quiz){restoreIdentifyMaterials();C.quiz=false;resetModelState()}S=o;draw()}
+function draw(){({home,unit,run:runq,done,c3d,mastery:masteryPage,evolab:evoPage,exam:examPage,mixed:mixedPage,mixedresult:mixedResults,study:planPage,worksheets:worksheetsPage,videos:videoPage,worksheet:worksheetPage,finalsetup:finalSetup,finalrun:finalPage,finalresult:finalResults}[S.v])()}
+let theme='light';try{theme=localStorage.getItem('bq-theme')||'light'}catch(e){}
+document.documentElement.dataset.theme=theme;
+function updateThemeButton(){const b=document.getElementById('themeBtn');if(b){b.textContent=theme==='dark'?'☀ Light mode':'◐ Dark mode';b.setAttribute('aria-pressed',String(theme==='dark'))}}
+function toggleTheme(){theme=theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;try{localStorage.setItem('bq-theme',theme)}catch(e){}updateThemeButton()}
+function shell(active){
+ const nav=[['home','Overview'],['c3d','3D Atlas'],['unit','Practice'],['exam','Exam'],['worksheets','Diagrams'],['videos','Videos'],['study','Study plan'],['mastery','Progress']];
+ $.innerHTML='<header class="nav"><div class="brand"><span class="brand-mark" aria-hidden="true">D</span><span>Dummer <small>Biology</small></span></div><nav class="nav-links" aria-label="Main navigation">'+nav.map(([v,n])=>`<button class="${active===v?'active':''}" onclick="go({v:'${v}'${v==='unit'?",u:'bio'":''}})">${n}</button>`).join('')+'</nav><span class="course">Ontario Biology · SBI3U</span>'+clockWidget()+'<button id="themeBtn" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">◐ Dark mode</button><button class="prefs" onclick="settingsPanel()">⚙ Settings</button></header>';updateThemeButton();renderClock();
+}
+function head(t,back){shell(S.v==='run'||S.v==='done'?'unit':S.v==='worksheet'?'worksheets':S.v.startsWith('final')?'exam':S.v);$.insertAdjacentHTML('beforeend',`<div class="page"><div class="top"><h1>${t}</h1>${back?`<button onclick="go({v:'home'})">Overview</button>`:''}</div></div>`);}
+// Existing screens append via $.innerHTML; redirect their content to the page using a wrapper.
+function home(){shell('home');
+ $.insertAdjacentHTML('beforeend',`<div class="page"><div class="hero"><div><h1>Biology, from the inside out.</h1><p>Explore structures in three dimensions, then practise with quizzes and flashcards from your course.</p></div><button onclick="go({v:'c3d'})">Open 3D atlas →</button></div>
+ <div class="section-title"><h2>Course units</h2><span class="m">${BANK.length} bank questions</span></div><div class="grid">${Object.keys(U).map((k,i)=>`<div class="card"><span class="unit-icon">${['Diversity of life','Inheritance','Human biology','Botany','Evolutionary biology'][i]}</span><h2>${U[k]}</h2><p class="m">${cnt(q=>q.u===k)?cnt(q=>q.u===k)+' questions':'Questions in development'}</p><button class="p" onclick="go({v:'unit',u:'${k}'})">Open unit</button></div>`).join('')}</div>
+ <div class="section-title"><h2>Study tools</h2></div><div class="grid"><div class="card"><h2>Exam review</h2><p class="m">Mix written, visual, flashcard and 3D questions.</p><button class="p" onclick="go({v:'exam'})">Build exam</button></div><div class="card"><h2>Study planner</h2><p class="m">Prioritize your study time and launch timed review blocks.</p><button class="p" onclick="go({v:'study'})">Make a plan</button></div><div class="card"><h2>Interactive 3D atlas</h2><p class="m">Inspect, isolate and identify individual structures.</p><button onclick="go({v:'c3d'})">Explore models</button></div><div class="card"><h2>Visual practice</h2><p class="m">${cnt(q=>q.visuals?.length)} image-based questions with diagrams and genuine microscopy.</p><button onclick="go({v:'unit',u:'bio',onlyV:true})">Practise images</button></div><div class="card"><h2>Missed questions</h2><p class="m">${Object.keys(miss).length} saved locally. Use the Missed only filter in any unit.</p><button onclick="go({v:'unit',u:'bio',onlyM:true})">Review</button></div><div class="card"><h2>Spaced repetition</h2><p class="m">${dueCount(BANK.concat(RECALL).map(qkey))} questions due today.</p><button onclick="go({v:'mastery'})">View progress</button></div><div class="card"><h2>Evolution inquiry</h2><p class="m">Compare selection and genetic drift in a live population model.</p><button onclick="go({v:'evolab'})">Open simulation</button></div></div></div>`);
+ $.querySelector('.page').insertAdjacentHTML('beforeend','<div class="grid"><div class="card"><h2>Simulated final</h2><p class="m">Timed full-course examination with delayed marking.</p><button class="p" onclick="go({v:\'finalsetup\'})">Final examination</button></div><div class="card"><h2>Video lessons</h2><p class="m">Curated biology lessons and a watched checklist.</p><button onclick="go({v:\'videos\'})">Browse videos</button></div><div class="card"><h2>Diagram completion</h2><p class="m">Fill in life cycles, cell stages and DNA sequences.</p><button onclick="go({v:\'worksheets\'})">Open worksheets</button></div></div>');
+
+}
+
+function unit(){head(U[S.u],1);const ss=SEC.filter(x=>x[0]===S.u);
+ $.querySelector('.page').insertAdjacentHTML('beforeend','<div class="unit-tabs">'+Object.keys(U).map(k=>'<button class="'+(k===S.u?'p':'')+'" onclick="go({v:\'unit\',u:\''+k+'\'})">'+U[k]+'</button>').join('')+'</div>');
+ if(WORKSHEETS.some(w=>w.u===S.u))$.querySelector('.page').insertAdjacentHTML('beforeend','<div class="card"><h2>Diagram completion</h2><p class="m">Type missing terms and complete diagrams.</p><button onclick="go({v:\'worksheets\',u:S.u})">Open worksheets</button></div>');
+ if(S.u==='evo')$.querySelector('.page').insertAdjacentHTML('beforeend','<div class="card"><h2>Evolution simulation</h2><p class="m">Investigate selection, chance and allele frequencies.</p><button onclick="go({v:\'evolab\'})">Open investigation</button></div>');
+ const keys=BANK.concat(RECALL).filter(q=>q.u===S.u).map(qkey),due=dueCount(keys);$.querySelector('.page').insertAdjacentHTML('beforeend','<div class="card mastery-unit"><span><b>'+masteredCount(keys)+' / '+keys.length+' mastered</b><br><span class="m">'+due+' due for review</span></span><button '+(!due?'disabled':'')+' onclick="startDueQuestions(S.u)">Review due</button></div>');
+ $.querySelector('.page').insertAdjacentHTML('beforeend', '<div class="card"><h2>Video lessons</h2><button onclick="go({v:\'videos\',u:S.u})">Watch unit lessons</button></div>');
+ const m=S.mode||'quiz',count=f=>(m==='quiz'?BANK:RECALL).filter(f).length;
+ $.querySelector('.page').insertAdjacentHTML('beforeend',`<div class="card"><div class="study-actions">${[['quiz','Quiz'],['card','Flashcards'],['typed','Type answers'],['lesson','Lessons']].map(([k,label])=>`<button class="${m===k?'p':''}" onclick="recallMode('${k}')">${label}</button>`).join('')}</div><p class="m">${m==='quiz'?'Multiple choice and image identification.':m==='card'?'Recall the missing term, then flip the card.':m==='lesson'?'Work through each topic in order. Open a hint if needed.':'Type the missing term without a word bank.'}</p><label><input type="checkbox" id="onlyM" ${S.onlyM?'checked':''}> Missed only</label> <label ${m!=='quiz'?'hidden':''}><input type="checkbox" id="onlyV" ${S.onlyV?'checked':''}> Image questions only</label></div>`);
+ $.querySelector(".page").innerHTML+=`<div class="card"><h2>Full unit</h2>${count(q=>q.u===S.u)?`<button class="p" onclick="start(null)">Study all ${count(q=>q.u===S.u)}</button>`:`<p class="m">No questions yet. Explore the 3D atlas while this unit is being built.</p>`}</div>`;
+ ss.forEach(x=>{const n=count(q=>q.s===x[1]);$.querySelector(".page").innerHTML+=`<div class="card"><h2>${x[2]} <span class="b">${n}</span></h2><p class="m">${x[3]}</p>${n?`<button class="p" onclick="start('${x[1]}')">Study</button>`:'<span class="m">Content in progress.</span>'}</div>`})}
+function start(sec){if(S.mode&&S.mode!=="quiz"){S.onlyM=document.getElementById("onlyM").checked;return startRecall(sec)}let d=BANK.filter(q=>sec?q.s===sec:q.u===S.u);if(document.getElementById('onlyM')?.checked)d=d.filter(q=>miss[q.id]);if(document.getElementById('onlyV')?.checked)d=d.filter(q=>q.visuals?.length);
+ if(!d.length){$.querySelector(".page").innerHTML+='<p class="card">No questions here yet.</p>';return}
+ go({v:'run',u:S.u,mode:S.mode||'quiz',onlyV:document.getElementById('onlyV')?.checked,onlyM:document.getElementById('onlyM')?.checked,deck:shuf(d),i:0,ok:0,bad:[]})}
+function visualHTML(q){
+ if(!q.visuals?.length)return '';
+ return '<div class="visual-deck '+(q.visuals.length>1?'paired':'')+'">'+q.visuals.map(v=>{
+ const a=QUIZ_ASSETS[v.asset],pts=v.target?a.points[v.target]:[];
+ return `<figure class="quiz-figure"><div class="image-wrap"><img src="${a.src}" alt="${a.kind==='Diagram'?'Study diagram':'Original microscopy image'}" draggable="false">${pts.map(([x,y])=>`<span class="visual-target" style="left:${x}%;top:${y}%" aria-hidden="true"></span>`).join('')}</div><figcaption>${a.kind}${v.target?' · Identify the highlighted feature':''}</figcaption></figure>`;
+ }).join('')+'</div>';
+}
+function imageCredits(q){if(!q.visuals?.length)return '';return '<details class="image-credit"><summary>Image sources & credits</summary>'+q.visuals.map(v=>{const a=QUIZ_ASSETS[v.asset];return '<p>'+esc(a.credit)+(a.url?' · <a href="'+a.url+'" target="_blank" rel="noopener">Source</a>':'')+'</p>'}).join('')+'</details>'}
+function runq(){const q=S.deck[S.i];head(`${S.i+1} / ${S.deck.length}`);
+ $.querySelector('.top').innerHTML+=`<button onclick="go({v:'unit',u:S.u,mode:S.mode,onlyV:S.onlyV,onlyM:S.onlyM})">Exit</button>`;
+ if(['typed','lesson'].includes(S.mode)||q.id.startsWith('recall-')&&S.mode!=='card')return typedPage(q);
+ const cut=q.cut?'<span class="b">question text may be cut off</span>':'';
+ const image=visualHTML(q);
+ if(S.mode==='card'){$.querySelector(".page").innerHTML+=`<div class="card flashcard">${image}<div class="fc" id="fc" tabindex="0" onclick="flip()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flip()}">${esc(q.q)}</div>${cut}<div id="fb"></div></div>`;S.f=0}
+ else{S.o=shuf([0,1,2,3]);$.querySelector(".page").innerHTML+=`<div class="card question-card">${image}<div class="question-body"><p><b>${esc(q.q)}</b> ${cut}</p>${S.o.map(k=>`<button class="c" data-answer="${k}" onclick="pick(${k},this)">${esc(q.c[k])}</button>`).join('')}<div id="fb"></div></div></div>`}}
+function flip(){const q=S.deck[S.i];S.f=!S.f;document.getElementById("fc").innerHTML=S.f?`<div><span class="m">Answer</span><br><b>${esc(q.c[q.a])}</b>${q.ex?`<p class="m">${esc(q.ex)}</p>`:''}</div>`:esc(q.q);
+ document.getElementById("fb").innerHTML=S.f?'<button class="p" onclick="mark(1)">Knew it</button> <button onclick="mark(0)">Missed it</button>'+imageCredits(q):''}
+function pick(k,el){const q=S.deck[S.i];if(S.done)return;S.done=1;document.querySelectorAll('.c').forEach(b=>b.disabled=true);
+ el.classList.add(k===q.a?'ok':'no');if(k!==q.a)document.querySelector('.c[data-answer="'+q.a+'"]')?.classList.add('ok');
+ document.getElementById("fb").innerHTML=`<p>${k===q.a?'Correct.':'Not quite. Correct answer: <b>'+esc(q.c[q.a])+'</b>'}</p><p class="m">${esc(q.ex||SEC.find(x=>x[1]===q.s)[3])}</p>${imageCredits(q)}${q.reference?'<p class="m"><a href="'+q.reference+'" target="_blank" rel="noopener">Topic reading</a></p>':''}<button class="p" onclick="mark(${k===q.a?1:0})">Next</button>`}
+function mark(r){S.done=0;const q=S.deck[S.i];writeMastery(qkey(q),!!r);if(r){S.ok++;delete miss[q.id]}else{S.bad.push(q);miss[q.id]=1}save();S.i++;S.i>=S.deck.length?go({...S,v:'done'}):runq()}
+function done(){head('Finished');$.querySelector(".page").innerHTML+=`<div class="card"><h2>${S.ok} / ${S.deck.length}</h2><button class="p" onclick="go({v:'unit',u:S.u,mode:S.mode,onlyV:S.onlyV,onlyM:S.onlyM})">Back to unit</button></div>`+S.bad.map(q=>`<div class="card"><b>${esc(q.q)}</b><p class="m">Answer: ${esc(q.c[q.a])}</p></div>`).join('')}

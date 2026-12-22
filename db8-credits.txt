@@ -1,0 +1,143 @@
+Heart meshes: BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
+License: https://creativecommons.org/licenses/by/4.0/
+Official license: https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+Source: PART-OF BodyParts3D v4.0 OBJ archive (2026-11-27 update)
+https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/partof_BP3D_4.0_obj_99.zip
+Element mapping: https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/partof_element_parts.txt
+
+BioQuest selected specific element meshes, combined parts of the same structure,
+rotated coordinates to glTF Y-up, exported GLB, added illustrative colors and original
+study descriptions. The model is an educational subset, not a full heart dissection.
+See heart-mapping.json for individual element IDs. This derivative GLB and its embedded
+bytes are CC BY 4.0. No MedQuest or Edform artwork/assets are included.
+
+Dummer Biology v0.4 — additional BodyParts3D subsets.
+Same license and source as heart above. The selected element IDs and
+labels are recorded in anatomy-mapping.json. OBJ converted to glTF Y-up,
+selected, grouped and recolored; all derivative asset geometries CC BY 4.0.
+
+Human Reference Atlas / HuBMAP — "3D Reference Organ for Lung, Male", v1.3.
+Creators: Kristen Browne and Heidi Schlehlein; project lead Katy Börner.
+Source: https://cdn.humanatlas.io/digital-objects/ref-organ/lung-male/v1.3/assets/3d-vh-m-lung.glb
+NIH 3D catalogue: https://3d.nih.gov/entries/21008
+HRA catalogue and licensing: https://humanatlas.io/3d-reference-library
+License: https://creativecommons.org/licenses/by/4.0/
+Original source geometry bundled unchanged as hra-lung.glb. Dummer Biology
+normalizes model size, recolors materials and groups the 58 mesh parts into 13
+study structures at runtime. See original crosswalk and upstream README.
+No source creator endorsement is implied.
+
+Educational reference reading:
+https://openstax.org/details/books/biology-2e
+https://openstax.org/details/books/anatomy-and-physiology-2e
+https://openstax.org/books/anatomy-and-physiology-2e/pages/25-4-microscopic-anatomy-of-the-kidney
+https://openstax.org/books/biology-2e/pages/18-1-understanding-evolution
+https://openstax.org/books/biology-2e/pages/19-1-population-evolution
+CDC PHIL micrograph records are listed in quiz/micrographs.json.
+
+v0.6 completion illustrations (NOT generative AI imagery)
+Original PNG images are included in assets/worksheets and embedded in
+worksheet_assets.js. Text labels are covered in the interface using numbered
+HTML masks, and the original art is otherwise preserved. Diagrams may be
+rasterized from their source SVG; source SVGs are also included where used.
+Question prompts and answer keys are newly written and not taken from the
+books. All adaptations retain applicable original licenses.
+
+OpenStax Biology 2e (current published edition):
+https://openstax.org/books/biology-2e/pages/preface
+CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/
+Noncommercial distribution, attribution, share-alike apply to these assets
+and their adaptations. No OpenStax endorsement is implied.
+- Zygomycete, ascomycete, basidiomycete cycles (rhizopus.png, ascomycete.png,
+  basidiomycete.png), figures 24.12, 24.14, 24.17:
+  https://openstax.org/books/biology-2e/pages/24-2-classifications-of-fungi
+- Moss (moss.png), fig. 25.14, modification of work by Mariana Ruiz Villareal:
+  https://openstax.org/books/biology-2e/pages/25-3-bryophytes
+- Fern (fern.png), fig. 25.24, fern photo modified from Cory Zanker and
+  gametophyte photo modified from Vlmastra/Wikimedia Commons:
+  https://openstax.org/books/biology-2e/pages/25-4-seedless-vascular-plants
+- Angiosperm (angiosperm.png), fig. 26.15, modification of work by Mariana Ruiz Villareal:
+  https://openstax.org/books/biology-2e/pages/26-3-angiosperms
+
+Ciarachristina (2014), Paramecium Anatomy.svg, CC BY-SA 3.0:
+https://commons.wikimedia.org/wiki/File:Paramecium_Anatomy.svg
+https://creativecommons.org/licenses/by-sa/3.0/
+Ali Zifan (2016), Mitosis Stages – Numerical version.svg, CC BY-SA 4.0:
+https://commons.wikimedia.org/wiki/File:Mitosis_Stages_-_Numerical_version.svg
+Ali Zifan (2016), Meiosis Stages – Numerical Version.svg, CC BY-SA 4.0:
+https://commons.wikimedia.org/wiki/File:Meiosis_Stages_-_Numerical_Version.svg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Cell-division 3D geometry is original schematic teaching geometry based on
+the biological concepts described in OpenStax Biology 2e §§10.2 and 11.1.
+https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle
+https://openstax.org/books/biology-2e/pages/11-1-the-process-of-meiosis
+It depicts 2n=4, not a species-specific reconstruction.
+
+Dummer Biology v0.7 · Atlas
+BodyParts3D © The Database Center for Life Science, CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/isa_BP3D_4.0_obj_99.zip
+https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/isa_element_parts.txt
+Meshes selected from the IS-A atlas, simplified, quantized, aligned, grouped
+by source names and recoloured. Source element IDs appear alongside each
+mesh in bones-v7.js, muscles-v7.js and gut-v7.js. These are separate atlas
+views. The source has gaps in facial, abdominal and other muscle coverage.
+Human Reference Atlas / HuBMAP CC BY 4.0, selected and recoloured surfaces.
+Knee (male right v1.2) Kristen Browne https://doi.org/10.48539/HBM984.JRHT.838
+Knee (female right v1.2) Kristen Browne & Heidi Schlehlein https://doi.org/10.48539/HBM962.GJQT.954
+Lungs (female v1.3) Kristen Browne & Heidi Schlehlein https://doi.org/10.48539/HBM794.PKQV.978
+Both lung meshes simplified, with regenerated normals. Male lung credits above.
+Source GLBs at https://cdn.humanatlas.io/digital-objects/ref-organ/
+knee-male-right/v1.2/assets/3d-vh-m-knee-r.glb
+knee-female-right/v1.2/assets/3d-vh-f-knee-r.glb
+lung-female/v1.3/assets/3d-vh-f-lung.glb
+Digestive anatomy plate and masked quiz adaptation from OpenStax Anatomy
+and Physiology 2e, section 23.1, CC BY-NC-SA 4.0
+https://openstax.org/books/anatomy-and-physiology-2e/pages/23-1-overview-of-the-digestive-system
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+Noncommercial educational use. See original publisher for license details.
+
+Dummer Biology v0.8 — Human Reference Atlas reference-organ library.
+All 87 male/female reference-organ entries in the published catalogue retrieved
+2026-12-22, excluding non-model crosswalk datasets and historical versions.
+Each model's creator(s), version, DOI citation, original GLB and crosswalk URL
+are recorded in hra8-catalog.json and the runtime hra8-manifest.js. Source
+catalogue: https://humanatlas.io/3d-reference-library
+https://cdn.humanatlas.io/digital-objects/ref-organ/
+Licenses: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/.
+Derived meshes were transformed into matching scene coordinates, decimated,
+quantized, grouped by crosswalk names and recoloured for study. Surface colors
+are illustrative, not original specimen colors. Some labels lack ontology
+crosswalk mappings; these are excluded from typed reference identification.
+The united sets do not provide every structure of the human body. Layer grouping
+is based on the source organ crosswalk and descriptive mesh names, not a
+clinical classification. BodyParts3D detail views remain separate.
+
+Original vessel wall and capillary bed schematics: reference reading
+https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels
+Illustrative geometry, not a specimen scan or to scale. 
+Video lessons are links to original public YouTube pages by Amoeba Sisters
+and Crash Course; no video files, transcripts or thumbnails are copied.
+
+The MIT License
+
+Copyright © 2010-2022 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
