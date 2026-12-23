@@ -3,7 +3,7 @@
 const recallSource=`
 @intro
 The smallest unit of biological classification in the standard school hierarchy is the [species].
-The two words in a scientific species name are the genus and the [specific epithet].
+The two parts of a scientific name are commonly taught as the genus and the [species|specific epithet|species epithet|specific name].
 The three domains are Bacteria, Archaea and [Eukarya|Eukaryota].
 A branching diagram showing hypotheses about evolutionary relationships is a [phylogenetic tree|cladogram].
 The protein coat enclosing a virus's genome is its [capsid].
@@ -154,7 +154,7 @@ const RECALL=[];let recallSection;
 for(const line of recallSource.trim().split('\n')){
  if(line.startsWith('@')){recallSection=line.slice(1);continue}
  const [slot,terms]=line.match(/\[([^\]]+)\]/),c=terms.split('|'),s=recallSection,u=SEC.find(x=>x[1]===s)[0];
- RECALL.push({s,u,c,a:0,id:'recall-'+s+'-'+RECALL.filter(x=>x.s===s).length,q:line.replace(slot,'_____'),ex:line.replace(slot,c[0])})
+ RECALL.push({s,u,c,a:0,id:'recall-'+s+'-'+RECALL.filter(x=>x.s===s).length,q:line.replace(slot,'_____'),ex:s==='intro'&&c[0]==='species'&&c.includes('specific epithet')?'Genus and species (school terminology). Technically the second word is the specific epithet; together with the genus it forms the species name.':line.replace(slot,c[0])})
 }
 function recallMode(mode){S.mode=mode;S.onlyV=false;S.onlyM=false;unit()}
 function startRecall(sec){const mode=S.mode;let deck=RECALL.filter(x=>sec?x.s===sec:x.u===S.u);if(S.onlyM)deck=deck.filter(x=>miss[x.id]);if(!deck.length)return alert('No matching prompts.');go({v:'run',mode,u:S.u,deck:mode==='lesson'?deck:shuf(deck),i:0,ok:0,bad:[]})}
@@ -162,4 +162,4 @@ function typedPage(q){
  const lesson=S.mode==='lesson',section=SEC.find(x=>x[1]===q.s);
  $.querySelector('.page').insertAdjacentHTML('beforeend',`<div class="card mixed-prompt"><p class="m">${esc(section[2])} · ${lesson?'Guided lesson':'Type your answer'}</p>${lesson?'<p>'+esc(section[3])+'</p>':''}<h2>${esc(q.q)}</h2><form onsubmit="event.preventDefault();checkRecall(false)"><input id="recallInput" aria-label="Missing term" autocomplete="off" spellcheck="false" placeholder="Missing term"><button class="p">Check answer</button></form><button onclick="checkRecall(true)">Skip</button>${lesson?'<details><summary>Hint</summary>Starts with '+esc(q.c[0][0])+' · '+q.c[0].split(' ').length+' word(s)</details>':''}<div id="fb"></div></div>`)
 }
-function checkRecall(skip){if(S.done)return;const q=S.deck[S.i],el=document.getElementById('recallInput');if(!skip&&!el.value.trim())return el.focus();S.done=1;const ok=!skip&&q.c.some(a=>normAnswer(a)===normAnswer(el.value));el.disabled=true;document.getElementById('fb').innerHTML='<div class="id-result '+(ok?'correct':'incorrect')+'"><b>'+(ok?'Correct':'Review')+'</b><p>'+esc(q.ex)+'</p></div><button class="p" onclick="mark('+Number(ok)+')">Next</button>'}
+function checkRecall(skip){if(S.done)return;const q=S.deck[S.i],el=document.getElementById('recallInput');if(!skip&&!el.value.trim())return el.focus();S.done=1;const result=skip?{ok:false}:gradeTyped(el.value,q.c),ok=result.ok;el.disabled=true;document.getElementById('fb').innerHTML='<div class="id-result '+(ok?'correct':'incorrect')+'"><b>'+(ok?(result.typo?'Correct — minor typo accepted':'Correct'):'Review')+'</b><p>'+esc(q.ex)+'</p></div><button class="p" onclick="mark('+Number(ok)+')">Next</button>'}

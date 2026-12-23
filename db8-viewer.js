@@ -1,7 +1,7 @@
 let R,CAM,CTL,SC,CUR,run=0,lastModel=-1,hemi,keyLight,fillLight;
 const C={m:0,quiz:false,cut:false,hidden:new Set(),isolated:null,spread:0,sc:0,n:0,tg:null,sel:null,focus:false,feedback:'',modelQuery:'',partQuery:'',sectionAxis:'none',sectionValue:100};
 const builtInCount=MODS.length;
-C.catalogOpen=new Set(['course','hra','hra-Whole body','hra-Circulatory']);C.catalogScroll=0;C.pairChoice={};
+C.catalogOpen=new Set(['course','hra','hra-Whole body','hra-Circulatory']);C.catalogScroll=0;C.pairChoice={};C.pan=false;
 const labels=['Ciliate protist','Flagellate protist','Amoeboid protist','Prokaryote','Virus','Virus'];
 const glyphs=['◉','⌁','✳︎','◈','✺','◇'];
 function current(){return MODS[C.m]}
@@ -21,8 +21,39 @@ function mkModel(M){
  return {g,mats,centers};
 }
 function disposeCurrent(){if(!CUR)return;SC.remove(CUR.g);const geos=new Set(),mats=new Set();CUR.g.traverse(o=>{if(o.isMesh){geos.add(o.geometry);(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>mats.add(m))}});geos.forEach(g=>g.dispose());mats.forEach(m=>m.dispose());CUR=null}
-function buildRenderer(){R=new T.WebGLRenderer({antialias:true,alpha:true});window.dbRenderer=R;R.setPixelRatio(renderScale());R.outputEncoding=T.sRGBEncoding;R.clippingPlanes=[];CAM=new T.PerspectiveCamera(42,1,.012,120);CTL=new T.OrbitControls(CAM,R.domElement);CTL.enableDamping=true;CTL.addEventListener('change',requestFrame);window.addEventListener('resize',requestFrame);new ResizeObserver(requestFrame).observe(R.domElement);CTL.minDistance=.2;CTL.maxDistance=40;SC=new T.Scene();hemi=new T.HemisphereLight(0xe8f2ff,0x9daabc,.85);SC.add(hemi);keyLight=new T.DirectionalLight(0xfff3e4,.8);keyLight.position.set(5,8,7);SC.add(keyLight);fillLight=new T.DirectionalLight(0x85b9ff,.45);fillLight.position.set(-6,1,-5);SC.add(fillLight);applyLighting()}
-function resetCamera(){if(!CUR)return;const box=new T.Box3().setFromObject(CUR.g),center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3()),stage=document.getElementById('st'),aspect=stage.clientWidth/Math.max(1,stage.clientHeight),tan=Math.tan(T.MathUtils.degToRad(CAM.fov/2)),distance=Math.max(size.y/(2*tan),size.x/(2*tan*Math.min(1,aspect)))*1.16+size.z*.4;CTL.target.copy(center);CAM.position.copy(center).add(new T.Vector3(0,distance*.14,Math.max(3,distance)));CTL.update()}
+function buildRenderer(){R=new T.WebGLRenderer({antialias:true,alpha:true});window.dbRenderer=R;R.setPixelRatio(renderScale());R.outputEncoding=T.sRGBEncoding;R.clippingPlanes=[];CAM=new T.PerspectiveCamera(42,1,.012,120);CTL=new T.OrbitControls(CAM,R.domElement);CTL.enableDamping=true;CTL.addEventListener('change',requestFrame);window.addEventListener('resize',requestFrame);new ResizeObserver(requestFrame).observe(R.domElement);CTL.minDistance=.2;CTL.maxDistance=40;CTL.enablePan=true;CTL.screenSpacePanning=true;CTL.mouseButtons.MIDDLE=T.MOUSE.PAN;CTL.mouseButtons.RIGHT=T.MOUSE.PAN;CTL.touches.TWO=T.TOUCH.DOLLY_PAN;SC=new T.Scene();hemi=new T.HemisphereLight(0xe8f2ff,0x9daabc,.85);SC.add(hemi);keyLight=new T.DirectionalLight(0xfff3e4,.8);keyLight.position.set(5,8,7);SC.add(keyLight);fillLight=new T.DirectionalLight(0x85b9ff,.45);fillLight.position.set(-6,1,-5);SC.add(fillLight);applyLighting()}
+function resetCamera(){if(!CUR)return;CTL.minDistance=.2;CAM.near=.012;CAM.updateProjectionMatrix();const box=new T.Box3().setFromObject(CUR.g),center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3()),stage=document.getElementById('st'),aspect=stage.clientWidth/Math.max(1,stage.clientHeight),tan=Math.tan(T.MathUtils.degToRad(CAM.fov/2)),distance=Math.max(size.y/(2*tan),size.x/(2*tan*Math.min(1,aspect)))*1.16+size.z*.4;CTL.target.copy(center);CAM.position.copy(center).add(new T.Vector3(0,distance*.14,Math.max(3,distance)));CTL.update()}
+// Frame the actual highlighted geometry, not the bounding box of the entire body.
+function frameIdentifyTarget(id=C.tg){
+ if(!CUR||!CTL||!CAM||!id)return;
+ CUR.g.updateMatrixWorld(true);const box=new T.Box3();
+ for(const mesh of CUR.g.children)if(mesh.userData.part===id)box.expandByObject(mesh);
+ if(box.isEmpty())return;
+ const stage=document.getElementById('st'),aspect=Math.max(.15,(stage?.clientWidth||1)/Math.max(1,stage?.clientHeight||1));
+ const sphere=box.getBoundingSphere(new T.Sphere()),radius=Math.max(.0005,sphere.radius);
+ // Fit a bounding sphere for both orientations, leaving room to orbit.
+ const halfV=T.MathUtils.degToRad(CAM.fov/2),halfH=Math.atan(Math.tan(halfV)*aspect);
+ const distance=Math.max(.009,radius/Math.sin(Math.min(halfV,halfH))*1.24);
+ const direction=CAM.position.clone().sub(CTL.target);if(direction.lengthSq()<1e-12)direction.set(0,.14,1);direction.normalize();
+ CTL.minDistance=Math.max(.001,Math.min(.2,radius*.18));CAM.near=Math.max(.0001,Math.min(.012,distance*.012));CAM.aspect=aspect;CAM.updateProjectionMatrix();
+ const damp=CTL.enableDamping;CTL.enableDamping=false;CTL.update();CTL.target.copy(sphere.center);CAM.position.copy(sphere.center).addScaledVector(direction,distance);CTL.update();CTL.enableDamping=damp;requestFrame()
+}
+function setPanMode(on){
+ C.pan=!!on;if(!CTL)return;
+ CTL.mouseButtons.LEFT=C.pan?T.MOUSE.PAN:T.MOUSE.ROTATE;CTL.touches.ONE=C.pan?T.TOUCH.PAN:T.TOUCH.ROTATE;
+ R.domElement.style.cursor=C.pan?'grab':'';
+ const b=document.getElementById('atlasPan');if(b){b.setAttribute('aria-pressed',String(C.pan));b.textContent=C.pan?'✋ Pan on':'✋ Pan'}
+ const hint=document.getElementById('cameraHint');if(hint)hint.textContent=C.pan?'Drag to pan · Scroll or pinch to zoom':'Drag to orbit · Right/middle drag or two fingers to pan · Pinch or scroll to zoom';
+}
+function setupCameraToolbar(){
+ const top=document.querySelector('#st')?.parentElement?.querySelector('.stage-top');if(!top)return;if(top.querySelector('.camera-toolbar')){setPanMode(C.pan);return}
+ const tools=document.createElement('div');tools.className='camera-toolbar';
+ for(const b of [...top.querySelectorAll('button')])tools.appendChild(b);
+ if(C.quiz){const focus=document.createElement('button');focus.type='button';focus.textContent='◎ Frame target';focus.title='Zoom back to the highlighted structure';focus.onclick=()=>frameIdentifyTarget();tools.prepend(focus);const reset=tools.querySelector('button[onclick="resetCamera()"]');if(reset)reset.textContent='Whole model'}
+ const pan=document.createElement('button');pan.id='atlasPan';pan.type='button';pan.title='Toggle drag-to-pan instead of orbiting';pan.onclick=()=>setPanMode(!C.pan);tools.appendChild(pan);top.appendChild(tools);
+ const stage=top.parentElement;let bottom=stage.querySelector('.stage-bottom');if(!bottom){bottom=document.createElement('div');bottom.className='stage-bottom';stage.appendChild(bottom)}
+ const spans=bottom.querySelectorAll('span');let hint=spans[spans.length-1];if(!hint||hint.id==='selectionChip'){hint=document.createElement('span');bottom.appendChild(hint)}hint.id='cameraHint';hint.style.marginLeft='auto';setPanMode(C.pan)
+}
 function resetModelState(){C.hidden.clear();C.isolated=null;C.cut=false;C.spread=0;C.sel=null;C.tg=null;C.sc=0;C.n=0;C.feedback='';C.partQuery='';C.sectionAxis='none';C.sectionValue=100;if(R)R.clippingPlanes=[]}
 function rememberCatalog(){const box=document.getElementById('catalogScroll');if(box&&box.clientHeight)C.catalogScroll=box.scrollTop}
 function switchModel(i){if(i===C.m)return;rememberCatalog();C.m=i;if(current().pair)C.pairChoice[current().pair]=i;resetModelState();c3d()}
@@ -72,8 +103,8 @@ function mountViewer(){
  try{if(!R)buildRenderer()}catch(e){document.getElementById('st').innerHTML='<p class="error">WebGL is unavailable on this browser or device.</p>';return}
  document.getElementById('st').appendChild(R.domElement);stageObserver?.disconnect();stageObserver=new ResizeObserver(requestFrame);stageObserver.observe(R.domElement.parentNode);
  if(lastModel!==C.m||!CUR){disposeCurrent();CUR=mkModel(M);SC.add(CUR.g);lastModel=C.m;resetCamera()}
- let dn;R.domElement.onpointerdown=e=>dn=[e.clientX,e.clientY];R.domElement.onpointerup=e=>{if(dn&&Math.hypot(e.clientX-dn[0],e.clientY-dn[1])<8)pickAt(e);dn=null};R.domElement.onpointercancel=()=>dn=null;
- R.domElement.dataset.w='';explode();applyVisibility();applySection();if(C.quiz){highlightTarget(C.tg);if(C.idIndex===0)resetCamera()}else {hi(C.sel);info()}requestFrame()
+ setupCameraToolbar();let dn;R.domElement.onpointerdown=e=>{dn=e.button===0&&!C.pan?[e.clientX,e.clientY]:null;if(C.pan)R.domElement.style.cursor='grabbing'};R.domElement.onpointerup=e=>{if(dn&&!C.pan&&Math.hypot(e.clientX-dn[0],e.clientY-dn[1])<8)pickAt(e);dn=null;if(C.pan)R.domElement.style.cursor='grab'};R.domElement.onpointercancel=()=>{dn=null;if(C.pan)R.domElement.style.cursor='grab'};
+ R.domElement.dataset.w='';explode();applyVisibility();applySection();if(C.quiz){highlightTarget(C.tg)}else {hi(C.sel);info()}requestFrame()
 }
 let redraw=true,lastPaint=0;
 function requestFrame(){redraw=true;if(!run&&R&&R.domElement.isConnected){run=1;requestAnimationFrame(loop)}}
@@ -106,7 +137,7 @@ function pickAt(e){if(!CUR||C.quiz)return;const b=R.domElement.getBoundingClient
 function choose(id){if(C.quiz)return;C.sel=id;hi(id);info()}
 function beginIdentify(onlyDue=false){const keys=current().referenceOnly?[...(current().refMapped||[])]:Object.keys(current().P);C.idDeck=onlyDue?keys.filter(k=>dueKey(partKey(current(),k))):shuf(keys);if(!C.idDeck.length){C.quiz=false;c3d();return}C.idDueOnly=onlyDue;C.idIndex=0;C.idCorrect=0;C.idResults=[];C.idAnswered=false;C.idComplete=false;C.tg=C.idDeck[0];identifyPage()}
 function highlightTarget(id){requestFrame();
- if(!CUR)return;const touched=new Set();
+ if(!CUR)return;const touched=new Set(),dense=CUR.g.children.length>100||current().bodyKind||current().refAsset?.key.startsWith('united-');
  CUR.g.children.forEach(m=>{let target=m.userData.part===id;m.visible=true;(Array.isArray(m.material)?m.material:[m.material]).forEach(mat=>{
  if(touched.has(mat))return;touched.add(mat);
  if(!mat.userData.idBase)mat.userData.idBase={color:mat.color?.clone(),emissive:mat.emissive?.clone(),opacity:mat.opacity,transparent:mat.transparent,depthWrite:mat.depthWrite};
@@ -118,14 +149,14 @@ function highlightTarget(id){requestFrame();
   else{if(mat.emissive)mat.emissive.set('#55421a');mat.opacity=1;mat.transparent=false;mat.depthWrite=true}
  }
  else if(target){if(mat.color)mat.color.set('#ffd24a');if(mat.emissive)mat.emissive.set('#745000');mat.opacity=1;mat.transparent=false;mat.depthWrite=true;}
- else{mat.opacity=.14;mat.transparent=true;mat.depthWrite=false;if(mat.color)mat.color.multiplyScalar(.78);}
+ else{mat.opacity=Math.min(b.opacity,dense ? .035 : .09);mat.transparent=true;mat.depthWrite=false;if(mat.color)mat.color.multiplyScalar(.78);}
  mat.needsUpdate=true;
- })});
+ })});frameIdentifyTarget(id)
 }
 function restoreIdentifyMaterials(){requestFrame();
  if(!CUR)return;CUR.g.children.forEach(m=>(Array.isArray(m.material)?m.material:[m.material]).forEach(mat=>{const b=mat.userData.idBase;if(!b)return;if(b.color&&mat.color)mat.color.copy(b.color);if(b.emissive&&mat.emissive)mat.emissive.copy(b.emissive);mat.opacity=b.opacity;mat.transparent=b.transparent;mat.depthWrite=b.depthWrite;mat.needsUpdate=true;delete mat.userData.idBase}))
 }
-function leaveIdentify(){restoreIdentifyMaterials();setMode(false)}
+function leaveIdentify(){restoreIdentifyMaterials();if(CUR)resetCamera();setMode(false)}
 function nativeFull(){if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});else document.documentElement.requestFullscreen?.().catch(()=>{})}
 function identifyPage(){
  const M=current(),total=C.idDeck.length;
@@ -135,19 +166,40 @@ function identifyPage(){
 function identifyPrompt(){
  const el=document.getElementById('idPanel'),M=current(),total=C.idDeck.length;
  if(C.idComplete){el.innerHTML=`<div class="id-summary"><span class="m">Session complete</span><h1>${C.idCorrect} / ${total}</h1><p>Review the structures you missed, or try a new session.</p><div class="id-missed">${C.idResults.filter(r=>!r.ok).map(r=>`<p><b>${esc(M.P[r.id][0])}</b><br><span class="m">${esc(M.P[r.id][1])}</span></p>`).join('')||'<p>All structures correct.</p>'}</div><button class="p" onclick="beginIdentify()">Try again</button> <button onclick="leaveIdentify()">Back to atlas</button></div>`;return}
- el.innerHTML=`<div class="id-question"><div class="id-counter"><span>Structure ${C.idIndex+1} of ${total}</span><span>${C.idCorrect} correct</span></div><h1>Name the highlighted structure.</h1><p class="m">Rotate the model to examine it. Type its anatomical or biological name.</p><form id="idForm" onsubmit="event.preventDefault();submitTyped(false)"><label for="idAnswer">Your answer</label><input id="idAnswer" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Enter structure name" required value=""><div class="id-actions"><button type="submit" class="p" id="idSubmit">Check answer</button><button type="button" id="idSkip" onclick="submitTyped(true)">Skip</button></div></form><div id="idFeedback" role="status" aria-live="polite"></div></div>`;
+ el.innerHTML=`<div class="id-question"><div class="id-counter"><span>Structure ${C.idIndex+1} of ${total}</span><span>${C.idCorrect} correct</span></div><h1>Name the highlighted structure.</h1><p class="m">The target is automatically framed. Pan, orbit or zoom to inspect it, then type its name.</p><form id="idForm" onsubmit="event.preventDefault();submitTyped(false)"><label for="idAnswer">Your answer</label><input id="idAnswer" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Enter structure name" required value=""><div class="id-actions"><button type="submit" class="p" id="idSubmit">Check answer</button><button type="button" id="idSkip" onclick="submitTyped(true)">Skip</button></div></form>${flagButton()}<div id="idFeedback" role="status" aria-live="polite"></div></div>`;
 }
 const aliases={
  'macronucleus':['macro nucleus'],'micronucleus':['micro nucleus'],'contractile vacuoles':['contractile vacuole'],'food vacuoles':['food vacuole'],'pseudopodia':['pseudopodium','false feet'],'capsid (head)':['capsid','head','viral head'],'spike proteins':['glycoproteins','glycoprotein spikes','spikes'],'rna genome':['rna','viral rna','ribonucleic acid'],'dna genome':['dna','viral dna','deoxyribonucleic acid'],'tail fibres':['tail fibers','tail fibre','tail fiber'],'base plate':['baseplate'],'pili':['pilus','fimbriae'],'cell membrane':['plasma membrane'],'peptidoglycan cell wall':['cell wall','peptidoglycan layer'],'gullet':['cytopharynx'],'anal pore':['cytoproct'],'oral groove':['oral channel'],'cellular reservoir':['reservoir'],'contractile sheath':['tail sheath'],'tail tube':['central tube','tail core'],'chloroplasts':['chloroplast'],'ribosomes':['ribosome'],'mitochondria':['mitochondrion'],'plasmids':['plasmid'],'right atrial cavity':['right atrium','right atrial chamber'],'left atrial cavity':['left atrium','left atrial chamber'],'right ventricular cavity':['right ventricle','right ventricular chamber'],'left ventricular cavity':['left ventricle','left ventricular chamber'],'ascending aorta and arch':['aorta','aortic arch','ascending aorta'],'inferior vena cava (upper segment)':['inferior vena cava','ivc'],'superior vena cava':['svc'],'pulmonary trunk':['main pulmonary artery','pulmonary artery'],'oesophagus':['esophagus'],'anal pore':['cytoproct'],'main bronchi':['bronchus','bronchi','main bronchus'],'bronchioles':['bronchiole'],'alveoli':['alveolus'],'tracheal cartilage rings':['cartilage rings','tracheal rings'],'paramylon granules':['paramylon'],'tail pins':['short tail pins'],'short tail pins':['tail pins'],'cellular reservoir':['reservoir']
 };
 function normAnswer(s){return s.toLowerCase().replace(/[’']/g,'').normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,' ').trim().replace(/\s+/g,' ').replace(/^the /,'')}
-function acceptsAnswer(input,label){let n=normAnswer(input),l=normAnswer(label);const all=[label,...(aliases[label.toLowerCase()]||[]),...(aliases[l]||[])];if(/^(prophase|metaphase|anaphase|telophase) i{1,2}$/.test(l))all.push(l.replace(/ ii$/,' 2').replace(/ i$/,' 1'));return all.some(a=>{let x=normAnswer(a);return x===n||x.replace(/s$/,'')===n.replace(/s$/,'')})}
+function answerAlternatives(label){const l=normAnswer(label),all=[label,...(aliases[label.toLowerCase()]||[]),...(aliases[l]||[])];if(/^(prophase|metaphase|anaphase|telophase) i{1,2}$/.test(l))all.push(l.replace(/ ii$/,' 2').replace(/ i$/,' 1'));return all}
+function oneMinorEdit(a,b){
+ if(a===b||Math.min(a.length,b.length)<5||Math.abs(a.length-b.length)>1)return false;
+ // Do not forgive changed digits, stages, side, or short molecular abbreviations.
+ const markers=s=>s.match(/\b(?:left|right|rna|dna|atp|adp|i|ii|iii|iv|v|[0-9]+)\b/g)?.join('|')||'';
+ if(markers(a)!==markers(b))return false;
+ if(a.length===b.length){let i=0;while(i<a.length&&a[i]===b[i])i++;if(i===a.length)return false;return a.slice(i+1)===b.slice(i+1)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2))}
+ if(a.length>b.length)[a,b]=[b,a];let i=0;while(i<a.length&&a[i]===b[i])i++;return a.slice(i)===b.slice(i+1)
+}
+let knownTypedTerms;
+function knownTerm(n){
+ if(!knownTypedTerms){knownTypedTerms=new Set();for(const q of BANK.concat(RECALL))for(const x of q.c)knownTypedTerms.add(normAnswer(x));for(const w of WORKSHEETS)for(const f of w.fields)for(const x of [f.a,...f.alt])knownTypedTerms.add(normAnswer(x));for(const m of MODS)for(const p of Object.values(m.P))knownTypedTerms.add(normAnswer(p[0]))}
+ return knownTypedTerms.has(n)||Object.values(current()?.P||{}).some(p=>normAnswer(p[0])===n)
+}
+function gradeTyped(input,labels){
+ const n=normAnswer(String(input||'')),all=labels.flatMap(answerAlternatives).map(x=>normAnswer(x));if(!n)return {ok:false,typo:false};
+ if(all.some(x=>x===n||x.replace(/s$/,'')===n.replace(/s$/,'')))return {ok:true,typo:false};
+ // A different known course term is not a spelling mistake.
+ if(n.length<5||n.length>180||knownTerm(n)||['ileum','ilium','mitosis','meiosis','eukaryote','prokaryote'].includes(n))return {ok:false,typo:false};
+ const typo=all.some(x=>oneMinorEdit(n,x));return {ok:typo,typo}
+}
+function acceptsAnswer(input,label){return gradeTyped(input,[label]).ok}
 function submitTyped(skipped){
  if(C.idAnswered||C.idComplete)return;const field=document.getElementById('idAnswer'),value=field.value.trim();if(!skipped&&!value){field.focus();return}
- const part=current().P[C.tg],ok=!skipped&&acceptsAnswer(value,part[0]);C.idAnswered=true;C.idCorrect+=ok?1:0;C.idResults.push({id:C.tg,ok});if(!current().referenceOnly&&(!current().imported||current().curated))writeMastery(partKey(current(),C.tg),ok);field.disabled=true;document.getElementById('idSubmit').disabled=true;document.getElementById('idSkip').disabled=true;
- document.getElementById('idFeedback').innerHTML=`<div class="id-result ${ok?'correct':'incorrect'}"><strong>${ok?'Correct':skipped?'Skipped':'Not quite'}</strong><h3>${esc(part[0])}</h3><p>${esc(part[1])}</p></div><button class="p id-next" onclick="nextTyped()">${C.idIndex+1===C.idDeck.length?'See results':'Next structure →'}</button>`;
+ const part=current().P[C.tg],result=skipped?{ok:false}:gradeTyped(value,[part[0]]),ok=result.ok;C.idAnswered=true;C.idCorrect+=ok?1:0;C.idResults.push({id:C.tg,ok});if(!current().referenceOnly&&(!current().imported||current().curated))writeMastery(partKey(current(),C.tg),ok);field.disabled=true;document.getElementById('idSubmit').disabled=true;document.getElementById('idSkip').disabled=true;
+ document.getElementById('idFeedback').innerHTML=`<div class="id-result ${ok?'correct':'incorrect'}"><strong>${ok?(result.typo?'Correct — minor typo accepted':'Correct'):skipped?'Skipped':'Not quite'}</strong><h3>${esc(part[0])}</h3><p>${esc(part[1])}</p></div><button class="p id-next" onclick="nextTyped()">${C.idIndex+1===C.idDeck.length?'See results':'Next structure →'}</button>`;
 }
-function nextTyped(){if(!C.idAnswered)return;C.idIndex++;C.idAnswered=false;document.querySelector('.id-progress>div').style.width=(C.idIndex/C.idDeck.length*100)+'%';if(C.idIndex>=C.idDeck.length){C.idComplete=true;restoreIdentifyMaterials();hi(null);identifyPrompt();return}C.tg=C.idDeck[C.idIndex];highlightTarget(C.tg);identifyPrompt()}
+function nextTyped(){if(!C.idAnswered)return;C.idIndex++;C.idAnswered=false;document.querySelector('.id-progress>div').style.width=(C.idIndex/C.idDeck.length*100)+'%';if(C.idIndex>=C.idDeck.length){C.idComplete=true;restoreIdentifyMaterials();resetCamera();hi(null);identifyPrompt();return}C.tg=C.idDeck[C.idIndex];highlightTarget(C.tg);identifyPrompt()}
 function parts(){const P=current().P,q=C.partQuery.toLowerCase().trim(),ks=Object.keys(P).filter(k=>P[k][0].toLowerCase().includes(q));document.getElementById('parts').innerHTML=ks.length?ks.map(k=>{const mat=CUR?.mats[k],hex=mat?.color?'#'+mat.color.getHexString():'#90a4b8';return `<div class="part-row ${C.sel===k?'active':''} ${visible(k)?'':'hidden'}"><button class="part-name" onclick="choose('${k}')"><span class="color-dot" style="background:${hex}"></span>${esc(P[k][0])}${!current().referenceOnly&&(!current().imported||current().curated)&&mastery[partKey(current(),k)]?'<small class="part-status">'+masteryStatus(partKey(current(),k))+'</small>':''}</button><button class="eye" aria-label="${visible(k)?'Hide':'Show'} ${escAttr(P[k][0])}" onclick="togglePart('${k}')">${visible(k)?'Hide':'Show'}</button></div>`}).join(''):'<p class="m">No matching structures.</p>'}
 function info(){const P=current().P,el=document.getElementById('inf'),chip=document.getElementById('selectionChip'),scroll=el.closest('.inspector'),top=scroll?.scrollTop||0;chip.hidden=true;
 
