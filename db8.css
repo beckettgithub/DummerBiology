@@ -232,7 +232,7 @@ h1,h2,h3,p{margin:0}h1{font-size:26px;letter-spacing:-.8px;line-height:1.2}h2{fo
 /* Unit artwork: small, locally bundled assets; never fetched by the atlas. */
 [data-unit=bio]{--unit-image:url('db8-unit-bio.webp');--unit-colour:#a67539;--unit-position:center 49%}
 [data-unit=gen]{--unit-image:url('db8-unit-gen.webp');--unit-colour:#0d527e;--unit-position:center}
-[data-unit=ani]{--unit-image:url('db8-unit-ani.webp');--unit-colour:#a73b48;--unit-position:center}
+[data-unit=ani]{--unit-image:url('db8-unit-ani.webp?v=2');--unit-colour:#a73b48;--unit-position:center}
 [data-unit=pla]{--unit-image:url('db8-unit-pla.webp');--unit-colour:#327247;--unit-position:center 35%}
 [data-unit=evo]{--unit-image:url('db8-unit-evo.webp');--unit-colour:#286e8c;--unit-position:center 34%}
 .unit-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
