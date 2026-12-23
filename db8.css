@@ -231,14 +231,13 @@ h1,h2,h3,p{margin:0}h1{font-size:26px;letter-spacing:-.8px;line-height:1.2}h2{fo
 
 /* Unit artwork: small, locally bundled assets; never fetched by the atlas. */
 [data-unit=bio]{--unit-image:url('db8-unit-bio.webp');--unit-colour:#a67539;--unit-position:center 49%}
-[data-unit=gen]{--unit-image:url('db8-unit-gen.webp');--unit-colour:#0d527e;--unit-position:center}
+[data-unit=gen]{--unit-image:url('db8-unit-gen.webp?v=2');--unit-colour:#693c81;--unit-position:center}
 [data-unit=ani]{--unit-image:url('db8-unit-ani.webp?v=2');--unit-colour:#a73b48;--unit-position:center}
 [data-unit=pla]{--unit-image:url('db8-unit-pla.webp');--unit-colour:#327247;--unit-position:center 35%}
 [data-unit=evo]{--unit-image:url('db8-unit-evo.webp');--unit-colour:#286e8c;--unit-position:center 34%}
 .unit-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .unit-grid .unit-card{display:flex;flex-direction:column;overflow:hidden;padding:0;border-top:0}
 .unit-cover{height:126px;background:var(--unit-colour) var(--unit-image) var(--unit-position)/cover no-repeat;flex:none;border-bottom:3px solid var(--unit-colour)}
-[data-unit=ani] .unit-cover{background-color:#d8dce2;background-size:auto 96%;background-position:center}
 .unit-copy{padding:14px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
 .unit-copy h2{font-size:18px;line-height:1.3}
 .unit-copy .m{margin-bottom:12px}
