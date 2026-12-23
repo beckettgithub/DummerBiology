@@ -228,3 +228,45 @@ h1,h2,h3,p{margin:0}h1{font-size:26px;letter-spacing:-.8px;line-height:1.2}h2{fo
 [data-skin=square] :is(.card,.hero,.nav button,button,input,select,dialog,.viewport,.selected-info,.catalog-group,.model,.model-icon,.mode,.layer-menu,.view-tools,.id-panel,.id-tools,.id-top,.brand-mark,.b,.search,.part-row,.sheet-mask,.clock-display){border-radius:0!important}
 [data-skin=square] :is(.card,.viewport,.view-tools,.id-panel){box-shadow:none;border:1px solid var(--line)}
 [data-skin=square] .hero{background:linear-gradient(105deg,#18334c,#2b5b80)}
+
+/* Unit artwork: small, locally bundled assets; never fetched by the atlas. */
+[data-unit=bio]{--unit-image:url('db8-unit-bio.webp');--unit-colour:#a67539;--unit-position:center 49%}
+[data-unit=gen]{--unit-image:url('db8-unit-gen.webp');--unit-colour:#0d527e;--unit-position:center}
+[data-unit=ani]{--unit-image:url('db8-unit-ani.webp');--unit-colour:#a73b48;--unit-position:center}
+[data-unit=pla]{--unit-image:url('db8-unit-pla.webp');--unit-colour:#327247;--unit-position:center 35%}
+[data-unit=evo]{--unit-image:url('db8-unit-evo.webp');--unit-colour:#286e8c;--unit-position:center 34%}
+.unit-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.unit-grid .unit-card{display:flex;flex-direction:column;overflow:hidden;padding:0;border-top:0}
+.unit-cover{height:126px;background:var(--unit-colour) var(--unit-image) var(--unit-position)/cover no-repeat;flex:none;border-bottom:3px solid var(--unit-colour)}
+[data-unit=ani] .unit-cover{background-color:#d8dce2;background-size:auto 96%;background-position:center}
+.unit-copy{padding:14px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.unit-copy h2{font-size:18px;line-height:1.3}
+.unit-copy .m{margin-bottom:12px}
+.unit-grid .unit-copy button{margin-top:auto;min-width:0}
+.unit-heading{position:relative;isolation:isolate;overflow:hidden;padding:22px;border:1px solid var(--line);background:var(--card);border-radius:14px;min-height:102px}
+.unit-heading::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--card) 0%,var(--card) 40%,transparent 75%),var(--unit-image) var(--unit-position)/cover no-repeat;opacity:.9}
+.unit-heading h1{color:var(--ink)!important}
+.unit-heading button{background:var(--card);border-color:var(--line)}
+[data-skin=square] .unit-heading{border-radius:0}
+@media(max-width:920px){.unit-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.unit-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.unit-cover{height:125px}.unit-copy{padding:11px}.unit-copy h2{font-size:16px}.unit-copy .unit-icon{font-size:10px}.unit-heading{padding:14px;min-height:84px}.unit-heading::before{background-image:linear-gradient(90deg,var(--card) 0%,var(--card) 55%,transparent 100%),var(--unit-image)}}
+
+/* Photographic extensions for the rest of the themed palette. */
+:root[data-skin=lab][data-wallpaper=on]{--theme-wall:url('db8-theme-lab.webp');--wall-veil:#dceefaeb;--wall-panel:#f7fcfff5;--hero-shade:#123b59}
+:root[data-skin=jungle][data-wallpaper=on]{--theme-wall:url('db8-theme-jungle.webp');--wall-veil:#d9f0d8c4;--wall-panel:#f5fff3f0;--hero-shade:#103d33}
+:root[data-skin=floral][data-wallpaper=on]{--theme-wall:url('db8-theme-floral.webp');--wall-veil:#ffe5f0bd;--wall-panel:#fff9fcf2;--hero-shade:#853558}
+:root[data-skin=sakura][data-wallpaper=on]{--theme-wall:url('db8-theme-sakura.webp');--wall-veil:#f8ecffc4;--wall-panel:#fff9fff0;--hero-shade:#3f3369}
+:root[data-skin=aurora][data-wallpaper=on]{--theme-wall:url('db8-theme-aurora.webp');--wall-veil:#e1e8f6d9;--wall-panel:#f7f9fff0;--hero-shade:#1a2859}
+:root[data-theme=dark][data-wallpaper=on]:is([data-skin=lab],[data-skin=jungle],[data-skin=floral],[data-skin=sakura],[data-skin=aurora]){--wall-veil:color-mix(in srgb,var(--skin-deep) 30%,#071421d9);--wall-panel:color-mix(in srgb,var(--card) 95%,transparent)}
+[data-wallpaper=on]:is([data-skin=lab],[data-skin=jungle],[data-skin=floral],[data-skin=sakura],[data-skin=aurora]) body{background:var(--bg);isolation:isolate;min-height:100dvh}
+[data-wallpaper=on]:is([data-skin=lab],[data-skin=jungle],[data-skin=floral],[data-skin=sakura],[data-skin=aurora]) body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(var(--wall-veil),var(--wall-veil)),var(--theme-wall) center/cover no-repeat}
+[data-wallpaper=on]:is([data-skin=lab],[data-skin=jungle],[data-skin=floral],[data-skin=sakura],[data-skin=aurora]) :is(.workspace,.identify-screen){background:linear-gradient(var(--wall-veil),var(--wall-veil)),var(--theme-wall) center/cover no-repeat}
+[data-wallpaper=on]:is([data-skin=lab],[data-skin=jungle],[data-skin=floral],[data-skin=sakura],[data-skin=aurora]) :is(.catalog,.inspector){background:linear-gradient(var(--wall-panel),var(--wall-panel)),var(--theme-wall) center/cover no-repeat}
+[data-wallpaper=on]:is([data-skin=lab],[data-skin=jungle],[data-skin=floral],[data-skin=sakura],[data-skin=aurora]) :is(.card,.view-tools,.layer-menu,.id-panel,.id-tools){background:var(--wall-panel)}
+[data-wallpaper=on]:is([data-skin=lab],[data-skin=jungle],[data-skin=floral],[data-skin=sakura],[data-skin=aurora]) .hero{
+ display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;align-content:center;gap:12px;min-height:218px;
+ background:linear-gradient(90deg,var(--hero-shade) 0%,color-mix(in srgb,var(--hero-shade) 94%,transparent) 35%,color-mix(in srgb,var(--hero-shade) 65%,transparent) 60%,transparent 95%),var(--theme-wall) center 45%/cover no-repeat;
+}
+[data-wallpaper=on]:is([data-skin=lab],[data-skin=jungle],[data-skin=floral],[data-skin=sakura],[data-skin=aurora]) .hero>div{max-width:62%}
+[data-wallpaper=on]:is([data-skin=lab],[data-skin=jungle],[data-skin=floral],[data-skin=sakura],[data-skin=aurora]) .hero p{color:#f6fbff;text-shadow:0 1px 3px #10212a}
+@media(max-width:600px){[data-wallpaper=on]:is([data-skin=lab],[data-skin=jungle],[data-skin=floral],[data-skin=sakura],[data-skin=aurora]) .hero{padding:24px;min-height:180px;background-image:linear-gradient(90deg,var(--hero-shade),color-mix(in srgb,var(--hero-shade) 80%,transparent)),var(--theme-wall)}[data-wallpaper=on]:is([data-skin=lab],[data-skin=jungle],[data-skin=floral],[data-skin=sakura],[data-skin=aurora]) .hero>div{max-width:100%}}

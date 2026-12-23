@@ -180,3 +180,34 @@ images or proprietary operating system wallpaper included.
   https://commons.wikimedia.org/wiki/File:Water_Drops_(29076462192).jpg
   https://creativecommons.org/licenses/by/2.0/
 CC0 licence: https://creativecommons.org/publicdomain/zero/1.0/
+
+Unit photography/illustration and additional theme backgrounds (2026-12-22):
+Images resized and converted to WebP; layout crops are rendered in CSS.
+- Biodiversity: Bengal Tiger by rishabh.jpg, Rishabh2332, CC0 1.0
+  https://commons.wikimedia.org/wiki/File:Bengal_Tiger_by_rishabh.jpg
+- Genetics: Dna-163466.jpg, PublicDomainPictures, CC0 1.0
+  https://commons.wikimedia.org/wiki/File:Dna-163466.jpg
+- Animal systems: Front view of a human heart * Vista frontal de un corazón humano.png,
+  Blausen Medical Communications, Inc., Dcoetzee, CC BY-SA 3.0
+  https://commons.wikimedia.org/wiki/File:Front_view_of_a_human_heart_*_Vista_frontal_de_un_coraz%C3%B3n_humano.png
+- Plant systems: Afromontane forest canopy - giant Black Stinkwood tree - SA.JPG,
+  Abu Shawka, CC0 1.0
+  https://commons.wikimedia.org/wiki/File:Afromontane_forest_canopy_-_giant_Black_Stinkwood_tree_-_SA.JPG
+- Evolution: Darwin's Finch on Cactus.jpg, Victor Gleim, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Darwin%27s_Finch_on_Cactus.jpg
+- Laboratory: Lab Samples.jpg, Tziaraa, CC0 1.0
+  https://commons.wikimedia.org/wiki/File:Lab_Samples.jpg
+- Jungle: Dense Tropical Forest Canopy.jpg, Teame01, CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Dense_Tropical_Forest_Canopy.jpg
+- Spring floral: Tulips, Wellington Botanic Garden.jpg, Wainuiomartian, CC0 1.0
+  https://commons.wikimedia.org/wiki/File:Tulips,_Wellington_Botanic_Garden.jpg
+- Kyoto dusk: Kyoto's late sakura (53033137788).jpg, Raita Futo, CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Kyoto%27s_late_sakura_(53033137788).jpg
+- Aurora: Polarlicht-chm.jpg, US Air Force photo by Senior Airman Joshua Strang,
+  public domain (colour levels adjusted in original Wikimedia derivative)
+  https://commons.wikimedia.org/wiki/File:Polarlicht-chm.jpg
+License texts: https://creativecommons.org/publicdomain/zero/1.0/
+https://creativecommons.org/licenses/by-sa/3.0/
+https://creativecommons.org/licenses/by-sa/4.0/
+https://creativecommons.org/licenses/by/2.0/
+Each CC BY-SA WebP is distributed under the same CC BY-SA license as its source.
