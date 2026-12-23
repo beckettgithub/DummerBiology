@@ -161,3 +161,22 @@ Mint textured visual references, CC0:
 https://mint.gg/free-3d-models/leaf-cross-section-model
 https://mint.gg/free-3d-models/xylem-and-phloem-model
 Single-mesh visual references only; not used for graded identification.
+
+2026-12-22 — Photographic Tropical Coast and Frutiger Aero themes
+Sources: Wikimedia Commons; photographs resized and converted to WebP,
+gull and hibiscus cropped for the photographic accents. No AI-generated
+images or proprietary operating system wallpaper included.
+- Tropical-beach.jpg — Brodie Vissers, CC0 1.0:
+  https://commons.wikimedia.org/wiki/File:Tropical-beach.jpg
+- Palm trees on a beach.jpg — www.Pixel.la Free Stock Photos, CC0 1.0:
+  https://commons.wikimedia.org/wiki/File:Palm_trees_on_a_beach.jpg
+- Silver gull in flight Sandgate foreshore IMGP9068.jpg — John Robert McPherson, CC0 1.0:
+  https://commons.wikimedia.org/wiki/File:Silver_gull_in_flight_Sandgate_foreshore_IMGP9068.jpg
+- Rainkissed Hibiscus.png — Srimathi Ashokkumar, CC0 1.0:
+  https://commons.wikimedia.org/wiki/File:Rainkissed_Hibiscus.png
+- Rolling fields (Unsplash).jpg — Maojin Lang, CC0 1.0:
+  https://commons.wikimedia.org/wiki/File:Rolling_fields_(Unsplash).jpg
+- Water Drops (29076462192).jpg — kuhnmi, CC BY 2.0:
+  https://commons.wikimedia.org/wiki/File:Water_Drops_(29076462192).jpg
+  https://creativecommons.org/licenses/by/2.0/
+CC0 licence: https://creativecommons.org/publicdomain/zero/1.0/
