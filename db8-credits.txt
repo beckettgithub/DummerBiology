@@ -120,6 +120,10 @@ Illustrative geometry, not a specimen scan or to scale.
 Video lessons are links to original public YouTube pages by Amoeba Sisters
 and Crash Course; no video files, transcripts or thumbnails are copied.
 
+2026-12-22 — Regional identification and plant/cell update
+HRA whole-body C7 disc and female skin use the matching higher-detail HRA organ geometry; lobar bronchial cartilage reprocessed from HRA lung-male and lung-female v1.4 (CC BY 4.0), with source node names and coordinate transforms retained.
+New animal cell, plant cell, vascular bundle, leaf, root and flower: original Dummer Biology schematic geometry, not to scale. Textbook reading links: OpenStax Biology 2e (links only). External model reference links: Animal cell by Lauri Purhonen, Plant Cell by Oliver (CC BY; linked, not redistributed); 3D Digital Herbarium microscopy (linked, not redistributed).
+
 The MIT License
 
 Copyright © 2010-2022 three.js authors

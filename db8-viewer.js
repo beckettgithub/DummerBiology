@@ -1,14 +1,14 @@
 let R,CAM,CTL,SC,CUR,run=0,lastModel=-1,hemi,keyLight,fillLight;
 const C={m:0,quiz:false,cut:false,hidden:new Set(),isolated:null,spread:0,sc:0,n:0,tg:null,sel:null,focus:false,feedback:'',modelQuery:'',partQuery:'',sectionAxis:'none',sectionValue:100};
 const builtInCount=MODS.length;
-C.catalogOpen=new Set(['course','hra','hra-Whole body','hra-Circulatory']);C.catalogScroll=0;C.pairChoice={};C.pan=false;
+C.catalogOpen=new Set(['course','hra','hra-Whole body','hra-Circulatory','plant','cell']);C.catalogScroll=0;C.pairChoice={};C.pan=false;C.idScope='course';let cameraFlight=null;
 const labels=['Ciliate protist','Flagellate protist','Amoeboid protist','Prokaryote','Virus','Virus'];
 const glyphs=['◉','⌁','✳︎','◈','✺','◇'];
 function current(){return MODS[C.m]}
 function escAttr(s){return esc(s).replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function mkModel(M){
  const g=new T.Group(),mats={},colored={},A=(id,geo,c,o={})=>{
-  const a=o.a??1,cache=M.category==='division'?colored:mats,key=M.category==='division'?id+':'+c+':'+a:id,mat=cache[key]||(cache[key]=new T.MeshStandardMaterial({color:c,transparent:a<1,opacity:a,roughness:.42,metalness:.03,side:T.DoubleSide,depthWrite:a>=1})),m=new T.Mesh(geo,mat);
+  const a=o.a??1,cache=['division','cell','plant'].includes(M.category)?colored:mats,key=['division','cell','plant'].includes(M.category)?id+':'+c+':'+a:id,mat=cache[key]||(cache[key]=new T.MeshStandardMaterial({color:c,transparent:a<1,opacity:a,roughness:.42,metalness:.03,side:T.DoubleSide,depthWrite:a>=1})),m=new T.Mesh(geo,mat);
   mats[id]??=mat;m.position.set(...(o.p||[0,0,0]));m.scale.set(...(o.s||[1,1,1]));m.rotation.set(...(o.r||[0,0,0]));m.userData.part=id;g.add(m);return m;
  };
  A.rad=(id,geo,c,v,ax,off,o)=>{const m=A(id,geo,c,o),n=v.clone().normalize();m.position.copy(v).multiply(new T.Vector3(...ax)).addScaledVector(n,off);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),n);return m};
@@ -21,23 +21,64 @@ function mkModel(M){
  return {g,mats,centers};
 }
 function disposeCurrent(){if(!CUR)return;SC.remove(CUR.g);const geos=new Set(),mats=new Set();CUR.g.traverse(o=>{if(o.isMesh){geos.add(o.geometry);(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>mats.add(m))}});geos.forEach(g=>g.dispose());mats.forEach(m=>m.dispose());CUR=null}
-function buildRenderer(){R=new T.WebGLRenderer({antialias:true,alpha:true});window.dbRenderer=R;R.setPixelRatio(renderScale());R.outputEncoding=T.sRGBEncoding;R.clippingPlanes=[];CAM=new T.PerspectiveCamera(42,1,.012,120);CTL=new T.OrbitControls(CAM,R.domElement);CTL.enableDamping=true;CTL.addEventListener('change',requestFrame);window.addEventListener('resize',requestFrame);new ResizeObserver(requestFrame).observe(R.domElement);CTL.minDistance=.2;CTL.maxDistance=40;CTL.enablePan=true;CTL.screenSpacePanning=true;CTL.mouseButtons.MIDDLE=T.MOUSE.PAN;CTL.mouseButtons.RIGHT=T.MOUSE.PAN;CTL.touches.TWO=T.TOUCH.DOLLY_PAN;SC=new T.Scene();hemi=new T.HemisphereLight(0xe8f2ff,0x9daabc,.85);SC.add(hemi);keyLight=new T.DirectionalLight(0xfff3e4,.8);keyLight.position.set(5,8,7);SC.add(keyLight);fillLight=new T.DirectionalLight(0x85b9ff,.45);fillLight.position.set(-6,1,-5);SC.add(fillLight);applyLighting()}
-function resetCamera(){if(!CUR)return;CTL.minDistance=.2;CAM.near=.012;CAM.updateProjectionMatrix();const box=new T.Box3().setFromObject(CUR.g),center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3()),stage=document.getElementById('st'),aspect=stage.clientWidth/Math.max(1,stage.clientHeight),tan=Math.tan(T.MathUtils.degToRad(CAM.fov/2)),distance=Math.max(size.y/(2*tan),size.x/(2*tan*Math.min(1,aspect)))*1.16+size.z*.4;CTL.target.copy(center);CAM.position.copy(center).add(new T.Vector3(0,distance*.14,Math.max(3,distance)));CTL.update()}
-// Frame the actual highlighted geometry, not the bounding box of the entire body.
-function frameIdentifyTarget(id=C.tg){
- if(!CUR||!CTL||!CAM||!id)return;
- CUR.g.updateMatrixWorld(true);const box=new T.Box3();
- for(const mesh of CUR.g.children)if(mesh.userData.part===id)box.expandByObject(mesh);
- if(box.isEmpty())return;
- const stage=document.getElementById('st'),aspect=Math.max(.15,(stage?.clientWidth||1)/Math.max(1,stage?.clientHeight||1));
- const sphere=box.getBoundingSphere(new T.Sphere()),radius=Math.max(.0005,sphere.radius);
- // Fit a bounding sphere for both orientations, leaving room to orbit.
- const halfV=T.MathUtils.degToRad(CAM.fov/2),halfH=Math.atan(Math.tan(halfV)*aspect);
- const distance=Math.max(.009,radius/Math.sin(Math.min(halfV,halfH))*1.24);
- const direction=CAM.position.clone().sub(CTL.target);if(direction.lengthSq()<1e-12)direction.set(0,.14,1);direction.normalize();
- CTL.minDistance=Math.max(.001,Math.min(.2,radius*.18));CAM.near=Math.max(.0001,Math.min(.012,distance*.012));CAM.aspect=aspect;CAM.updateProjectionMatrix();
- const damp=CTL.enableDamping;CTL.enableDamping=false;CTL.update();CTL.target.copy(sphere.center);CAM.position.copy(sphere.center).addScaledVector(direction,distance);CTL.update();CTL.enableDamping=damp;requestFrame()
+function buildRenderer(){R=new T.WebGLRenderer({antialias:true,alpha:true});window.dbRenderer=R;R.setPixelRatio(renderScale());R.outputEncoding=T.sRGBEncoding;R.clippingPlanes=[];CAM=new T.PerspectiveCamera(42,1,.012,120);CTL=new T.OrbitControls(CAM,R.domElement);CTL.enableDamping=true;CTL.addEventListener('change',requestFrame);CTL.addEventListener('start',()=>{cameraFlight=null});window.addEventListener('resize',requestFrame);new ResizeObserver(requestFrame).observe(R.domElement);CTL.minDistance=.2;CTL.maxDistance=40;CTL.enablePan=true;CTL.screenSpacePanning=true;CTL.mouseButtons.MIDDLE=T.MOUSE.PAN;CTL.mouseButtons.RIGHT=T.MOUSE.PAN;CTL.touches.TWO=T.TOUCH.DOLLY_PAN;SC=new T.Scene();hemi=new T.HemisphereLight(0xe8f2ff,0x9daabc,.85);SC.add(hemi);keyLight=new T.DirectionalLight(0xfff3e4,.8);keyLight.position.set(5,8,7);SC.add(keyLight);fillLight=new T.DirectionalLight(0x85b9ff,.45);fillLight.position.set(-6,1,-5);SC.add(fillLight);applyLighting()}
+function resetCamera(){cameraFlight=null;if(!CUR)return;CTL.minDistance=.2;CAM.near=.012;CAM.updateProjectionMatrix();const box=new T.Box3().setFromObject(CUR.g),center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3()),stage=document.getElementById('st'),aspect=stage.clientWidth/Math.max(1,stage.clientHeight),tan=Math.tan(T.MathUtils.degToRad(CAM.fov/2)),distance=Math.max(size.y/(2*tan),size.x/(2*tan*Math.min(1,aspect)))*1.16+size.z*.4;CTL.target.copy(center);CAM.position.copy(center).add(new T.Vector3(0,distance*.14,Math.max(3,distance)));CTL.update()}
+// Use local anatomical context, not a microscopic zoom or an entire vascular tree.
+function wholeHuman(m=current()){return !!m.refAsset?.key.startsWith('united-')}
+function courseHumanKeys(m){
+ const accepted=/^(?:(?:left|right) )?(?:cardiac atrium|heart (?:left|right) ventricle|(?:left|right) ventricle|aortic valve|mitral valve|pulmonary valve|tricuspid valve|interventricular septum|superior vena cava|inferior vena cava|aorta|ascending aorta|aortic arch|descending aorta|pulmonary trunk|pulmonary arter(?:y|ies)|pulmonary vein[s]?|trachea|main bronchus|bronchus|lung|diaphragm|esophagus|oesophagus|stomach|duodenum|jejunum|ileum|caecum|cecum|ascending colon|transverse colon|descending colon|sigmoid colon|rectum|vermiform appendix|liver|gallbladder|pancreas|head of pancreas|body of pancreas|tail of pancreas|upper teeth|lower teeth|tongue|hard palate|mouth floor|parotid gland|submandibular gland|sublingual gland)$/i;
+ const layers=new Set(['Heart','Arteries','Veins','Vessels','Respiratory','Digestive','Muscles','Other']);
+ return [...m.refMapped].filter(id=>layers.has(m.partLayer[id])&&accepted.test(m.P[id][0]))
 }
+function humanScopeButtons(m){if(!wholeHuman(m)||!m.refMapped?.size)return '';return '<div class="id-scope"><button class="p" onclick="startHumanScope(&quot;course&quot;)">Class identification <small>'+courseHumanKeys(m).length+' structures</small></button><button onclick="startHumanScope(&quot;advanced&quot;)">Advanced anatomy <small>'+m.refMapped.size+' structures</small></button></div>'}
+function startHumanScope(scope){C.idScope=scope;setMode(true)}
+function identifyRegion(id){
+ CUR.g.updateMatrixWorld(true);const m=current(),boxes=new Map();
+ for(const mesh of CUR.g.children){const key=mesh.userData.part,box=boxes.get(key)||new T.Box3();box.expandByObject(mesh);boxes.set(key,box)}
+ const target=boxes.get(id);if(!target||target.isEmpty())return null;
+ const whole=new T.Box3();for(const b of boxes.values())whole.union(b);
+ const center=target.getCenter(new T.Vector3()),extent=whole.getSize(new T.Vector3()).length(),targetSize=target.getSize(new T.Vector3()).length();
+ const local=wholeHuman(m),region=target.clone(),related=new Set([id]),nearby=new Set(),name=m.P[id]?.[0]||'',layer=m.partLayer?.[id];
+ if(local){
+  const cardiac=layer==='Heart'||/vena cava|pulmonary (?:artery|vein|trunk)|aort(?:a|ic arch)|coronary|cardiac|heart/i.test(name)&&center.y>0.6&&center.y<2.1;
+  const radius=cardiac ? .48 : Math.max(.48,Math.min(.88,targetSize*.6+.2));
+  // Include the complete heart for central great vessels, but not distant arterial branches.
+  if(cardiac)for(const k of m.layers.Heart||[]){if(boxes.has(k)){region.union(boxes.get(k));related.add(k)}}
+  const cardiacArea=cardiac?region.clone().expandByScalar(.21):null;
+  for(const [k,box] of boxes){if(k===id||related.has(k))continue;const size=box.getSize(new T.Vector3()).length(),dist=box.distanceToPoint(center),kc=box.getCenter(new T.Vector3()),lk=m.partLayer[k];
+   if(size>2.25||lk==='Skin & connective'||dist>radius||kc.distanceTo(center)>radius*1.7||(cardiac&&!cardiacArea.containsPoint(kc)))continue;
+   nearby.add(k);
+   const same=(lk===layer&&size<1.25)||(cardiac&&['Heart','Arteries','Veins','Vessels'].includes(lk)&&size<1.1);
+   if(same){related.add(k);if(!cardiac&&kc.distanceTo(center)<radius)region.union(box)}
+  }
+  // Add breathing room even around a tiny target.
+  region.expandByScalar(cardiac ? .12 : .16);
+ }else{
+  // Keep the organ or cell visible for small features; giant models still frame locally.
+  for(const k of boxes.keys())nearby.add(k);
+  const pad=Math.max(targetSize*.35,extent*.16);region.expandByScalar(pad);
+  if(extent<7&&targetSize<extent*.6)region.union(whole);
+ }
+ return {region,related,nearby,local,extent}
+}
+function frameIdentifyTarget(id=C.tg,context=null){
+ if(!CUR||!CTL||!CAM||!id)return;
+ const ctx=context||identifyRegion(id);if(!ctx)return;
+ const stage=document.getElementById('st'),aspect=Math.max(.15,(stage?.clientWidth||1)/Math.max(1,stage?.clientHeight||1));
+ const sphere=ctx.region.getBoundingSphere(new T.Sphere()),radius=Math.max(.05,sphere.radius),halfV=T.MathUtils.degToRad(CAM.fov/2),halfH=Math.atan(Math.tan(halfV)*aspect);
+ const distance=Math.max(.8,radius/Math.sin(Math.min(halfV,halfH))*1.13);
+ const direction=CAM.position.clone().sub(CTL.target);if(direction.lengthSq()<1e-12)direction.set(0,.14,1);direction.normalize();
+ CTL.minDistance=.05;CAM.near=.008;CAM.aspect=aspect;CAM.updateProjectionMatrix();
+ const damp=CTL.enableDamping;CTL.enableDamping=false;CTL.update();CTL.enableDamping=damp;
+ const end=sphere.center.clone().addScaledVector(direction,distance);
+ cameraFlight={start:performance.now(),duration:(matchMedia('(prefers-reduced-motion: reduce)').matches||prefs.quality==='eco')?0:720,from:CAM.position.clone(),fromTarget:CTL.target.clone(),to:end,toTarget:sphere.center.clone()};
+ requestFrame()
+}
+function animateCamera(time){
+ if(!cameraFlight)return;const f=cameraFlight,t=f.duration?Math.min(1,Math.max(0,(time-f.start)/f.duration)):1,e=t*t*(3-2*t);
+ CAM.position.lerpVectors(f.from,f.to,e);CTL.target.lerpVectors(f.fromTarget,f.toTarget,e);if(t>=1)cameraFlight=null;else requestFrame()
+}
+function wholeIdentifyView(){if(!CUR)return;for(const mesh of CUR.g.children)mesh.visible=true;resetCamera()}
 function setPanMode(on){
  C.pan=!!on;if(!CTL)return;
  CTL.mouseButtons.LEFT=C.pan?T.MOUSE.PAN:T.MOUSE.ROTATE;CTL.touches.ONE=C.pan?T.TOUCH.PAN:T.TOUCH.ROTATE;
@@ -49,13 +90,14 @@ function setupCameraToolbar(){
  const top=document.querySelector('#st')?.parentElement?.querySelector('.stage-top');if(!top)return;if(top.querySelector('.camera-toolbar')){setPanMode(C.pan);return}
  const tools=document.createElement('div');tools.className='camera-toolbar';
  for(const b of [...top.querySelectorAll('button')])tools.appendChild(b);
- if(C.quiz){const focus=document.createElement('button');focus.type='button';focus.textContent='◎ Frame target';focus.title='Zoom back to the highlighted structure';focus.onclick=()=>frameIdentifyTarget();tools.prepend(focus);const reset=tools.querySelector('button[onclick="resetCamera()"]');if(reset)reset.textContent='Whole model'}
+ if(C.quiz){const focus=document.createElement('button');focus.type='button';focus.textContent='◎ Frame target';focus.title='Zoom back to the highlighted structure';focus.onclick=()=>highlightTarget(C.tg);tools.prepend(focus);const reset=tools.querySelector('button[onclick="resetCamera()"]');if(reset){reset.textContent='Whole model';reset.onclick=wholeIdentifyView}}
  const pan=document.createElement('button');pan.id='atlasPan';pan.type='button';pan.title='Toggle drag-to-pan instead of orbiting';pan.onclick=()=>setPanMode(!C.pan);tools.appendChild(pan);top.appendChild(tools);
  const stage=top.parentElement;let bottom=stage.querySelector('.stage-bottom');if(!bottom){bottom=document.createElement('div');bottom.className='stage-bottom';stage.appendChild(bottom)}
  const spans=bottom.querySelectorAll('span');let hint=spans[spans.length-1];if(!hint||hint.id==='selectionChip'){hint=document.createElement('span');bottom.appendChild(hint)}hint.id='cameraHint';hint.style.marginLeft='auto';setPanMode(C.pan)
 }
 function resetModelState(){C.hidden.clear();C.isolated=null;C.cut=false;C.spread=0;C.sel=null;C.tg=null;C.sc=0;C.n=0;C.feedback='';C.partQuery='';C.sectionAxis='none';C.sectionValue=100;if(R)R.clippingPlanes=[]}
 function rememberCatalog(){const box=document.getElementById('catalogScroll');if(box&&box.clientHeight)C.catalogScroll=box.scrollTop}
+function openUnitModel(i){C.quiz=false;C.m=i;resetModelState();C.modelQuery="";go({v:"c3d"})}
 function switchModel(i){if(i===C.m)return;rememberCatalog();C.m=i;if(current().pair)C.pairChoice[current().pair]=i;resetModelState();c3d()}
 function setMode(quiz){if(C.quiz===quiz)return;rememberCatalog();C.quiz=quiz;C.focus=false;resetModelState();if(quiz)beginIdentify();else{if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});c3d()}}
 function catalogToggle(event,el,key){
@@ -81,7 +123,7 @@ function catalog(){
   return details('hra-'+system,system,content,pairs.size,true)
  }).join('');
  const course=hits.filter(i=>!MODS[i].referenceOnly&&(MODS[i].curated||MODS[i].category==='animal'));
- const groups=[['division','Cell division',i=>MODS[i].category==='division'],['micro','Microorganisms',i=>MODS[i].category==='micro'],['virus','Viruses',i=>MODS[i].category==='virus'],['imports','Imported models',i=>!MODS[i].category&&!MODS[i].curated]];
+ const groups=[['plant','Plant systems',i=>MODS[i].category==='plant'],['cell','Cells & organelles',i=>MODS[i].category==='cell'],['division','Cell division',i=>MODS[i].category==='division'],['micro','Microorganisms',i=>MODS[i].category==='micro'],['virus','Viruses',i=>MODS[i].category==='virus'],['imports','Imported models',i=>!MODS[i].category&&!MODS[i].curated]];
  document.getElementById('models').innerHTML=hits.length?details('hra','Human Reference Atlas',sections,ref.length)+details('course','Course anatomy',list(course),course.length)+groups.map(([key,title,match])=>{const found=hits.filter(match);return details(key,title,list(found),found.length)}).join(''):'<p class="m">No matching models.</p>';
  if(scroll)scroll.scrollTop=q?0:top;
 }
@@ -90,9 +132,9 @@ function c3d(){
  rememberCatalog();shell('c3d');const M=current(),total=Object.keys(M.P).length;
  $.insertAdjacentHTML('beforeend',`<div class="atlas ${C.focus?'focus':''}" id="atlas">
  <aside class="catalog" aria-label="Model library"><div class="catalog-head"><h2>Model library</h2><p class="m">${MODS.length} models available</p></div><input class="search" aria-label="Search models" placeholder="Search models" value="${escAttr(C.modelQuery)}" oninput="C.modelQuery=this.value;catalog()"><div class="catalog-scroll" id="catalogScroll"><div class="model-list" id="models"></div><button class="import" onclick="document.getElementById('glbFile').click()">＋ Import GLB model</button><input type="file" id="glbFile" accept=".glb,model/gltf-binary" hidden onchange="importGLB(this.files[0])"><p id="importStatus" role="status" class="m"></p><div class="catalog-foot"><p class="m">Models are learning illustrations, not diagnostic anatomy. Imported mesh names require review.</p><a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">BodyParts3D license</a> · <a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noopener">HRA reference library</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div></div></aside>
- <section class="workspace"><div class="workspace-header"><div><h1>${esc(M.n)}</h1><p class="m">${esc(M.type||labels[C.m]||'Imported anatomy')} · ${M.referenceOnly&&!M.b?'On-demand reference':total+' selectable structures'}</p></div>${referenceSwitch(M)}<div class="mode">${atlasRef(M)}<button class="${!C.quiz?'active':''}" onclick="setMode(false)">Explore</button><button class="${C.quiz?'active':''}" id="identifyMode" ${M.referenceOnly&&!M.refMapped?.size?'disabled':''} onclick="setMode(true)">Identify</button>${!M.referenceOnly&&(!M.imported||M.curated)&&dueCount(Object.keys(M.P).map(k=>partKey(M,k)))?'<button onclick="reviewModel(C.m)">Review due</button>':''}</div></div>
+ <section class="workspace"><div class="workspace-header"><div><h1>${esc(M.n)}</h1><p class="m">${esc(M.type||labels[C.m]||'Imported anatomy')} · ${M.referenceOnly&&!M.b?'On-demand reference':total+' selectable structures'}</p></div>${referenceSwitch(M)}<div class="mode">${atlasRef(M)}<button class="${!C.quiz?'active':''}" onclick="setMode(false)">Explore</button>${wholeHuman(M)&&M.refMapped?.size?humanScopeButtons(M):'<button id="identifyMode" '+(M.referenceOnly&&!M.refMapped?.size?'disabled':'')+' onclick="setMode(true)">Identify</button>'}${!M.referenceOnly&&(!M.imported||M.curated)&&dueCount(Object.keys(M.P).map(k=>partKey(M,k)))?'<button onclick="reviewModel(C.m)">Review due</button>':''}</div></div>
  ${layerMenu(M)}<div class="viewport"><div class="stage" id="st"></div><div class="stage-top"><span class="stage-label">3D model</span><button id="focusBtn" onclick="toggleFocus()" ${C.quiz?'disabled title="Available in Explore mode"':''}>${C.focus?'Exit focus':'Focus view'} ⛶</button></div><div class="stage-bottom"><span id="selectionChip" hidden class="selected-chip"></span><span style="margin-left:auto">Drag to orbit · Pinch or scroll to zoom</span></div></div>
- <div class="view-tools"><button onclick="resetCamera()">↺ Reset view</button><button id="restore" onclick="restoreParts()">Show all</button><label><input type="checkbox" id="cut" ${C.cut?'checked':''} ${M.imported&&!M.curated?'disabled':''} onchange="C.cut=this.checked;C.isolated=null;visibilityChanged()">Hide outer layers</label><label>Lighting <select aria-label="3D lighting" onchange="changePref('lighting',this.value)">${lightingOptions()}</select></label><span class="spacer"></span><label>Explode <input type="range" min="0" max="100" value="${Math.round(C.spread*100)}" aria-label="Explode model" oninput="C.spread=Number(this.value)/100;explode();document.getElementById('amount').textContent=this.value+'%'"><span id="amount">${Math.round(C.spread*100)}%</span></label></div><div class="section-controls"><label>Section plane <select aria-label="Section plane" id="sectionAxis" onchange="C.sectionAxis=this.value;applySection()"><option value="none">Off</option><option value="x">Sagittal (left/right)</option><option value="y">Transverse (top/bottom)</option><option value="z">Coronal (front/back)</option></select></label><label>Slice position <input id="sectionValue" type="range" min="0" max="100" value="${C.sectionValue}" oninput="C.sectionValue=+this.value;applySection()"></label><button onclick="C.sectionAxis='none';C.sectionValue=100;applySection()">Clear section</button></div><p class="note">${esc(M.note)}</p>${referenceSources(M)}</section>
+ <div class="view-tools"><button onclick="resetCamera()">↺ Reset view</button><button id="restore" onclick="restoreParts()">Show all</button><label><input type="checkbox" id="cut" ${C.cut?'checked':''} ${M.imported&&!M.curated?'disabled':''} onchange="C.cut=this.checked;C.isolated=null;visibilityChanged()">Hide outer layers</label><label>Lighting <select aria-label="3D lighting" onchange="changePref('lighting',this.value)">${lightingOptions()}</select></label><span class="spacer"></span><label>Explode <input type="range" min="0" max="100" value="${Math.round(C.spread*100)}" aria-label="Explode model" oninput="C.spread=Number(this.value)/100;explode();document.getElementById('amount').textContent=this.value+'%'"><span id="amount">${Math.round(C.spread*100)}%</span></label></div><div class="section-controls"><label>Section plane <select aria-label="Section plane" id="sectionAxis" onchange="C.sectionAxis=this.value;applySection()"><option value="none">Off</option><option value="x">Sagittal (left/right)</option><option value="y">Transverse (top/bottom)</option><option value="z">Coronal (front/back)</option></select></label><label>Slice position <input id="sectionValue" type="range" min="0" max="100" value="${C.sectionValue}" oninput="C.sectionValue=+this.value;applySection()"></label><button onclick="C.sectionAxis='none';C.sectionValue=100;applySection()">Clear section</button></div><p class="note">${esc(M.note)}</p>${referenceSources(M)}${M.studySource?'<p class="note"><a target="_blank" rel="noopener noreferrer" href="'+escAttr(M.studySource)+'">OpenStax reference ↗</a> · Original interactive teaching model'+(M.creatorSource?' · <a target="_blank" rel="noopener noreferrer" href="'+escAttr(M.creatorSource[1])+'">'+esc(M.creatorSource[0])+' ↗</a>':'')+'</p>':''}</section>
  <aside class="inspector"><div class="panel-head"><h2>${C.quiz?'Identify structures':'Structure inspector'}</h2><span class="b">${total}</span></div><div id="inf"></div></aside></div>`);
  catalog();
  document.getElementById("catalogScroll").scrollTop=C.catalogScroll;
@@ -109,13 +151,13 @@ function mountViewer(){
 let redraw=true,lastPaint=0;
 function requestFrame(){redraw=true;if(!run&&R&&R.domElement.isConnected){run=1;requestAnimationFrame(loop)}}
 function loop(time){
- if(!['c3d','mixed','finalrun'].includes(S.v)||!R.domElement.isConnected){run=0;return}
+ if(!['c3d','mixed','finalrun'].includes(S.v)||!R.domElement.isConnected){cameraFlight=null;run=0;return}
  const interval=1000/({eco:24,balanced:40,high:60}[prefs.quality]||40);
  if(time-lastPaint<interval-1){requestAnimationFrame(loop);return}
  lastPaint=time;redraw=false;
  const stage=R.domElement.parentNode,w=stage.clientWidth,h=stage.clientHeight;
  if(w&&h&&R.domElement.dataset.w!==w+'x'+h){R.setSize(w,h,false);CAM.aspect=w/h;CAM.updateProjectionMatrix();R.domElement.dataset.w=w+'x'+h}
- CTL.update();R.render(SC,CAM);run=0;if(redraw)requestFrame()
+ animateCamera(time);CTL.update();R.render(SC,CAM);run=0;if(redraw)requestFrame()
 }
 document.addEventListener('click',requestFrame);document.addEventListener('input',requestFrame);
 let stageObserver;
@@ -135,10 +177,10 @@ function explode(){requestFrame();if(!CUR)return;CUR.g.children.forEach(m=>m.pos
 function hi(id){requestFrame();if(!CUR)return;const touched=new Set();CUR.g.children.forEach(m=>(Array.isArray(m.material)?m.material:[m.material]).forEach(mat=>{if(touched.has(mat))return;touched.add(mat);if(mat.emissive){if(!mat.userData.baseEmissive)mat.userData.baseEmissive=mat.emissive.clone();mat.emissive.copy(mat.userData.baseEmissive);if(m.userData.part===id)mat.emissive.add(new T.Color(0x6c5700))}}))}
 function pickAt(e){if(!CUR||C.quiz)return;const b=R.domElement.getBoundingClientRect(),v=new T.Vector2((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1),rc=new T.Raycaster();rc.setFromCamera(v,CAM);const P=current().P,hs=rc.intersectObjects(CUR.g.children).filter(h=>h.object.visible&&R.clippingPlanes.every(p=>p.distanceToPoint(h.point)>=0)),h=hs.find(h=>!P[h.object.userData.part][2])||hs[0];if(h)choose(h.object.userData.part)}
 function choose(id){if(C.quiz)return;C.sel=id;hi(id);info()}
-function beginIdentify(onlyDue=false){const keys=current().referenceOnly?[...(current().refMapped||[])]:Object.keys(current().P);C.idDeck=onlyDue?keys.filter(k=>dueKey(partKey(current(),k))):shuf(keys);if(!C.idDeck.length){C.quiz=false;c3d();return}C.idDueOnly=onlyDue;C.idIndex=0;C.idCorrect=0;C.idResults=[];C.idAnswered=false;C.idComplete=false;C.tg=C.idDeck[0];identifyPage()}
+function beginIdentify(onlyDue=false){const keys=wholeHuman()&&C.idScope==='course'?courseHumanKeys(current()):current().referenceOnly?[...(current().refMapped||[])]:Object.keys(current().P);C.idDeck=onlyDue?keys.filter(k=>dueKey(partKey(current(),k))):shuf(keys);if(!C.idDeck.length){C.quiz=false;c3d();return}C.idDueOnly=onlyDue;C.idIndex=0;C.idCorrect=0;C.idResults=[];C.idAnswered=false;C.idComplete=false;C.tg=C.idDeck[0];identifyPage()}
 function highlightTarget(id){requestFrame();
- if(!CUR)return;const touched=new Set(),dense=CUR.g.children.length>100||current().bodyKind||current().refAsset?.key.startsWith('united-');
- CUR.g.children.forEach(m=>{let target=m.userData.part===id;m.visible=true;(Array.isArray(m.material)?m.material:[m.material]).forEach(mat=>{
+ if(!CUR)return;const touched=new Set(),ctx=identifyRegion(id);if(!ctx)return;
+ CUR.g.children.forEach(m=>{const key=m.userData.part,target=key===id,related=ctx.related.has(key),near=ctx.nearby.has(key);m.visible=!ctx.local||target||related||near;(Array.isArray(m.material)?m.material:[m.material]).forEach(mat=>{
  if(touched.has(mat))return;touched.add(mat);
  if(!mat.userData.idBase)mat.userData.idBase={color:mat.color?.clone(),emissive:mat.emissive?.clone(),opacity:mat.opacity,transparent:mat.transparent,depthWrite:mat.depthWrite};
  const b=mat.userData.idBase;if(mat.color&&b.color)mat.color.copy(b.color);if(mat.emissive&&b.emissive)mat.emissive.copy(b.emissive);
@@ -149,26 +191,28 @@ function highlightTarget(id){requestFrame();
   else{if(mat.emissive)mat.emissive.set('#55421a');mat.opacity=1;mat.transparent=false;mat.depthWrite=true}
  }
  else if(target){if(mat.color)mat.color.set('#ffd24a');if(mat.emissive)mat.emissive.set('#745000');mat.opacity=1;mat.transparent=false;mat.depthWrite=true;}
- else{mat.opacity=Math.min(b.opacity,dense ? .035 : .09);mat.transparent=true;mat.depthWrite=false;if(mat.color)mat.color.multiplyScalar(.78);}
+ else{mat.opacity=Math.min(b.opacity,ctx.local?(related ? .58 : near ? .14 : .045):.28);mat.transparent=true;mat.depthWrite=false;}
  mat.needsUpdate=true;
- })});frameIdentifyTarget(id)
+ })});frameIdentifyTarget(id,ctx)
 }
 function restoreIdentifyMaterials(){requestFrame();
- if(!CUR)return;CUR.g.children.forEach(m=>(Array.isArray(m.material)?m.material:[m.material]).forEach(mat=>{const b=mat.userData.idBase;if(!b)return;if(b.color&&mat.color)mat.color.copy(b.color);if(b.emissive&&mat.emissive)mat.emissive.copy(b.emissive);mat.opacity=b.opacity;mat.transparent=b.transparent;mat.depthWrite=b.depthWrite;mat.needsUpdate=true;delete mat.userData.idBase}))
+ cameraFlight=null;if(!CUR)return;CUR.g.children.forEach(m=>{m.visible=true;(Array.isArray(m.material)?m.material:[m.material]).forEach(mat=>{const b=mat.userData.idBase;if(!b)return;if(b.color&&mat.color)mat.color.copy(b.color);if(b.emissive&&mat.emissive)mat.emissive.copy(b.emissive);mat.opacity=b.opacity;mat.transparent=b.transparent;mat.depthWrite=b.depthWrite;mat.needsUpdate=true;delete mat.userData.idBase})})
 }
 function leaveIdentify(){restoreIdentifyMaterials();if(CUR)resetCamera();setMode(false)}
 function nativeFull(){if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});else document.documentElement.requestFullscreen?.().catch(()=>{})}
 function identifyPage(){
  const M=current(),total=C.idDeck.length;
- $.innerHTML=`<main class="identify-screen"><header class="identify-top"><button onclick="leaveIdentify()">← Exit identification</button><div class="id-title"><strong>${esc(M.n)}</strong><span class="m">Structure identification</span></div>${clockWidget()}<button class="theme-toggle" id="themeBtn" type="button" onclick="toggleTheme()">◐ Dark mode</button>${document.fullscreenEnabled?'<button class="native-full" onclick="nativeFull()">⛶ Full screen</button>':''}</header><div class="id-progress"><div style="width:${C.idIndex/total*100}%"></div></div><section class="id-layout"><div class="id-model"><div class="viewport"><div id="st" class="stage"></div><div class="stage-top"><span class="stage-label">Highlighted structure</span><button onclick="resetCamera()">↺ Reset view</button></div><div class="stage-bottom"><span>Drag to rotate · Pinch or scroll to zoom</span></div></div><div class="id-tools"><label>Explode <input type="range" min="0" max="100" value="${Math.round(C.spread*100)}" oninput="C.spread=+this.value/100;explode()" aria-label="Explode model"></label><span class="gold-key">● Gold = structure to identify</span></div>${M.curated?'<p class="note">'+esc(M.credit||'BodyParts3D, © The Database Center for Life Science · CC BY 4.0 · Converted and recolored for Dummer Biology.')+'</p>':''}</div><div class="id-panel" id="idPanel"></div></section></main>`;
+ $.innerHTML=`<main class="identify-screen"><header class="identify-top"><button onclick="leaveIdentify()">← Exit identification</button><div class="id-title"><strong>${esc(M.n)}</strong><span class="m">${wholeHuman(M)?(C.idScope==='course'?'Class identification':'Advanced anatomy'):'Structure identification'}</span></div>${clockWidget()}<button class="theme-toggle" id="themeBtn" type="button" onclick="toggleTheme()">◐ Dark mode</button>${document.fullscreenEnabled?'<button class="native-full" onclick="nativeFull()">⛶ Full screen</button>':''}</header><div class="id-progress"><div style="width:${C.idIndex/total*100}%"></div></div><section class="id-layout"><div class="id-model"><div class="viewport"><div id="st" class="stage"></div><div class="stage-top"><span class="stage-label">Highlighted structure</span><button onclick="resetCamera()">↺ Reset view</button></div><div class="stage-bottom"><span>Drag to rotate · Pinch or scroll to zoom</span></div></div><div class="id-tools"><label>Explode <input type="range" min="0" max="100" value="${Math.round(C.spread*100)}" oninput="C.spread=+this.value/100;explode()" aria-label="Explode model"></label><span class="gold-key">● Gold = structure to identify</span></div>${M.curated?'<p class="note">'+esc(M.credit||'BodyParts3D, © The Database Center for Life Science · CC BY 4.0 · Converted and recolored for Dummer Biology.')+'</p>':''}</div><div class="id-panel" id="idPanel"></div></section></main>`;
  updateThemeButton();renderClock();mountViewer();identifyPrompt();
 }
 function identifyPrompt(){
  const el=document.getElementById('idPanel'),M=current(),total=C.idDeck.length;
  if(C.idComplete){el.innerHTML=`<div class="id-summary"><span class="m">Session complete</span><h1>${C.idCorrect} / ${total}</h1><p>Review the structures you missed, or try a new session.</p><div class="id-missed">${C.idResults.filter(r=>!r.ok).map(r=>`<p><b>${esc(M.P[r.id][0])}</b><br><span class="m">${esc(M.P[r.id][1])}</span></p>`).join('')||'<p>All structures correct.</p>'}</div><button class="p" onclick="beginIdentify()">Try again</button> <button onclick="leaveIdentify()">Back to atlas</button></div>`;return}
- el.innerHTML=`<div class="id-question"><div class="id-counter"><span>Structure ${C.idIndex+1} of ${total}</span><span>${C.idCorrect} correct</span></div><h1>Name the highlighted structure.</h1><p class="m">The target is automatically framed. Pan, orbit or zoom to inspect it, then type its name.</p><form id="idForm" onsubmit="event.preventDefault();submitTyped(false)"><label for="idAnswer">Your answer</label><input id="idAnswer" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Enter structure name" required value=""><div class="id-actions"><button type="submit" class="p" id="idSubmit">Check answer</button><button type="button" id="idSkip" onclick="submitTyped(true)">Skip</button></div></form>${flagButton()}<div id="idFeedback" role="status" aria-live="polite"></div></div>`;
+ el.innerHTML=`<div class="id-question"><div class="id-counter"><span>Structure ${C.idIndex+1} of ${total}</span><span>${C.idCorrect} correct</span></div><h1>Name the highlighted structure.</h1><p class="m">The highlighted structure is shown with nearby anatomy. Pan, orbit or zoom to inspect it, then type its name.</p><form id="idForm" onsubmit="event.preventDefault();submitTyped(false)"><label for="idAnswer">Your answer</label><input id="idAnswer" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Enter structure name" required value=""><div class="id-actions"><button type="submit" class="p" id="idSubmit">Check answer</button><button type="button" id="idSkip" onclick="submitTyped(true)">Skip</button></div></form>${flagButton()}<div id="idFeedback" role="status" aria-live="polite"></div></div>`;
 }
 const aliases={
+ 'cell membrane':['plasma membrane'],'rough endoplasmic reticulum':['rough er','rer'],'smooth endoplasmic reticulum':['smooth er','ser'],'golgi apparatus':['golgi body','golgi complex'],'central vacuole':['vacuole'],'root epidermis':['epidermis'],'root hairs':['root hair'],'stoma':['stomata'],'waxy cuticle':['cuticle'],
+ 'heart left ventricle':['left ventricle'],'heart right ventricle':['right ventricle'],'left cardiac atrium':['left atrium'],'right cardiac atrium':['right atrium'],'caecum':['cecum'],'vermiform appendix':['appendix'],'tricuspid valve':['right atrioventricular valve'],'mitral valve':['bicuspid valve','left atrioventricular valve'],'pulmonary valve':['pulmonary semilunar valve'],'aortic valve':['aortic semilunar valve'],
  'macronucleus':['macro nucleus'],'micronucleus':['micro nucleus'],'contractile vacuoles':['contractile vacuole'],'food vacuoles':['food vacuole'],'pseudopodia':['pseudopodium','false feet'],'capsid (head)':['capsid','head','viral head'],'spike proteins':['glycoproteins','glycoprotein spikes','spikes'],'rna genome':['rna','viral rna','ribonucleic acid'],'dna genome':['dna','viral dna','deoxyribonucleic acid'],'tail fibres':['tail fibers','tail fibre','tail fiber'],'base plate':['baseplate'],'pili':['pilus','fimbriae'],'cell membrane':['plasma membrane'],'peptidoglycan cell wall':['cell wall','peptidoglycan layer'],'gullet':['cytopharynx'],'anal pore':['cytoproct'],'oral groove':['oral channel'],'cellular reservoir':['reservoir'],'contractile sheath':['tail sheath'],'tail tube':['central tube','tail core'],'chloroplasts':['chloroplast'],'ribosomes':['ribosome'],'mitochondria':['mitochondrion'],'plasmids':['plasmid'],'right atrial cavity':['right atrium','right atrial chamber'],'left atrial cavity':['left atrium','left atrial chamber'],'right ventricular cavity':['right ventricle','right ventricular chamber'],'left ventricular cavity':['left ventricle','left ventricular chamber'],'ascending aorta and arch':['aorta','aortic arch','ascending aorta'],'inferior vena cava (upper segment)':['inferior vena cava','ivc'],'superior vena cava':['svc'],'pulmonary trunk':['main pulmonary artery','pulmonary artery'],'oesophagus':['esophagus'],'anal pore':['cytoproct'],'main bronchi':['bronchus','bronchi','main bronchus'],'bronchioles':['bronchiole'],'alveoli':['alveolus'],'tracheal cartilage rings':['cartilage rings','tracheal rings'],'paramylon granules':['paramylon'],'tail pins':['short tail pins'],'short tail pins':['tail pins'],'cellular reservoir':['reservoir']
 };
 function normAnswer(s){return s.toLowerCase().replace(/[’']/g,'').normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,' ').trim().replace(/\s+/g,' ').replace(/^the /,'')}

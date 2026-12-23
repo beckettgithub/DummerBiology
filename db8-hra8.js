@@ -26,24 +26,24 @@ function installHRA(){
 // Registration happens from a versioned, local static JavaScript asset (works on file:// and Pages).
 function registerHRA(key,rows){const resolve=hraPending.get(key);if(resolve)resolve(rows)}
 function hraGeometry(model,rows){
- const P={},colors={},groups=new Map(),layers={},body=model.refAsset.key.startsWith('united-');
+ const P={},colors={},groups=new Map(),layers={},partLayer={},body=model.refAsset.key.startsWith('united-');
  const palettes={Circulatory:['#a33f43','#b95159','#cc746b','#855465'],Respiratory:['#cd8b82','#bb7877','#edb2a0','#d8a6a0'],Digestive:['#c88169','#cfa27e','#b36f6f','#e3b98d'], 'Nervous & sensory':['#d4b59b','#d1a3a7','#baa7d8','#ebcead'],'Skeletal & joints':['#e9d6b2','#c4d9d8','#d8c1a0','#b9c5cd'],Urinary:['#a85753','#c17861','#d4aa76','#ba8d80'],'Immune & lymphatic':['#a6bf8b','#779b83','#c89b9b','#c7b4a2'],Reproductive:['#bc867a','#c2a0a0','#d8baad','#b1849d'],'Integumentary & connective':['#d5aa89','#dabf80','#e6c69a','#b88f89']};
  const palette=palettes[model.refSystem]||['#c38678','#b7bfa2','#ddbca1','#9eafcf'];
- function hue(s,i){s=s.toLowerCase();if(/cartilage|meniscus|disc|disk/.test(s))return '#8fbdc9';if(/vein|vena cava|venous/.test(s))return '#497fb6';if(/artery|aorta|arterial/.test(s))return '#bb4e51';if(/valve/.test(s))return '#d9ceb6';if(/nerve/.test(s))return '#e3bf66';if(/bone|femur|tibia|fibula|patella|vertebra|sternum|rib|ilium/.test(s))return '#e4cda5';if(/muscle/.test(s))return '#ae5855';if(/skin|epidermis/.test(s))return '#d4ac8b';if(/white matter/.test(s))return '#f1e2c4';if(/gray matter|grey matter/.test(s))return '#b8a7b9';if(/fat|adipose/.test(s))return '#e3bf65';if(/bronch|trachea/.test(s))return '#8cc7ce';if(/lymph/.test(s))return '#8cb68a';if(/liver/.test(s))return '#914d46';if(/gallbladder/.test(s))return '#79914f';if(/pancreas/.test(s))return '#e3bc75';return palette[i%palette.length]}
+ function hue(s,i){s=s.toLowerCase();if(/cartilage|meniscus|disc|disk/.test(s))return '#8fbdc9';if(/vein|vena cava|venous/.test(s))return '#497fb6';if(/artery|aorta|arterial/.test(s))return '#bb4e51';if(/valve/.test(s))return '#d9ceb6';if(/ventricle|cardiac atrium|interventricular septum|papillary muscle/.test(s))return '#ad5d58';if(/nerve/.test(s))return '#e3bf66';if(/bone|femur|tibia|fibula|patella|vertebra|sternum|rib|ilium/.test(s))return '#e4cda5';if(/muscle/.test(s))return '#ae5855';if(/skin|epidermis/.test(s))return '#d4ac8b';if(/white matter/.test(s))return '#f1e2c4';if(/gray matter|grey matter/.test(s))return '#b8a7b9';if(/fat|adipose/.test(s))return '#e3bf65';if(/bronch|trachea/.test(s))return '#8cc7ce';if(/lymph/.test(s))return '#8cb68a';if(/liver/.test(s))return '#914d46';if(/gallbladder/.test(s))return '#79914f';if(/pancreas/.test(s))return '#e3bc75';return palette[i%palette.length]}
  for(const [label,source,onto] of rows){
   // Retain individual structures and group synonymous pieces only when both source label and ontology agree.
   const layer=body?(HRA_LAYERS[model.refAsset.key]?.[source]||'Other'):'';const key=label+'|'+(onto||source)+'|'+layer;if(groups.has(key))continue;
   const id='h'+groups.size;groups.set(key,id);
   P[id]=[label,(onto?'Human Reference Atlas mapped structure ('+onto+').':'Source mesh label, not a verified ontology term.')+' Select other structures or isolate this surface to inspect its position.', /skin|external body surface/i.test(label)?1:0];
-  colors[id]=hue(label,groups.size);if(body)(layers[layer]??=[]).push(id);
+  colors[id]=hue(label,groups.size);if(body){(layers[layer]??=[]).push(id);partLayer[id]=layer}
  }
- model.P=P;model.layers=layers;model.refMapped=new Set(rows.filter(r=>r[2]).map(([label,source,onto])=>groups.get(label+'|'+(onto||source)+'|'+(body?(HRA_LAYERS[model.refAsset.key]?.[source]||'Other'):''))));
+ model.P=P;model.layers=layers;model.partLayer=partLayer;model.refMapped=new Set(rows.filter(r=>r[2]).map(([label,source,onto])=>groups.get(label+'|'+(onto||source)+'|'+(body?(HRA_LAYERS[model.refAsset.key]?.[source]||'Other'):''))));
  model.b=A=>{
   const objects=rows.map(([label,source,onto,n,lo,span,encoded,style])=>{
    const id=groups.get(label+'|'+(onto||source)+'|'+(body?(HRA_LAYERS[model.refAsset.key]?.[source]||'Other'):'')),raw=new Uint16Array(Uint8Array.from(atob(encoded),c=>c.charCodeAt(0)).buffer),pos=new Float32Array(n*3);
    for(let j=0;j<pos.length;j++)pos[j]=lo[j%3]+span[j%3]*raw[j]/65535;
    const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(pos,3));geo.setIndex(new T.BufferAttribute(raw.slice(n*3),1));geo.computeVertexNormals();
-   return A(id,geo,style?.[0]||colors[id],{a:style?.[1]??(body&&P[id][2] ? .1 : 1)});
+   return A(id,geo,style?.[0]||colors[id],{a:style?.[1]??(body&&P[id][2] ? .16 : 1)});
   });
   const box=new T.Box3();objects.forEach(o=>box.expandByObject(o));const center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3()),scale=6/Math.max(size.x,size.y,size.z);for(const o of objects)o.geometry.translate(-center.x,-center.y,-center.z).scale(scale,scale,scale)
  }
