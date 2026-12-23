@@ -41,18 +41,24 @@ function identifyRegion(id){
  const local=wholeHuman(m),region=target.clone(),related=new Set([id]),nearby=new Set(),name=m.P[id]?.[0]||'',layer=m.partLayer?.[id];
  if(local){
   const cardiac=layer==='Heart'||/vena cava|pulmonary (?:artery|vein|trunk)|aort(?:a|ic arch)|coronary|cardiac|heart/i.test(name)&&center.y>0.6&&center.y<2.1;
-  const radius=cardiac ? .48 : Math.max(.48,Math.min(.88,targetSize*.6+.2));
+  const oral=layer==='Digestive'&&/mouth|tongue|teeth|palate|gingiva|salivary|parotid|submandibular|sublingual|buccal|frenulum/i.test(name);
+  const radius=cardiac ? .48 : oral ? .38 : Math.max(.48,Math.min(.88,targetSize*.6+.2));
   // Include the complete heart for central great vessels, but not distant arterial branches.
   if(cardiac)for(const k of m.layers.Heart||[]){if(boxes.has(k)){region.union(boxes.get(k));related.add(k)}}
   const cardiacArea=cardiac?region.clone().expandByScalar(.21):null;
   for(const [k,box] of boxes){if(k===id||related.has(k))continue;const size=box.getSize(new T.Vector3()).length(),dist=box.distanceToPoint(center),kc=box.getCenter(new T.Vector3()),lk=m.partLayer[k];
    if(size>2.25||lk==='Skin & connective'||dist>radius||kc.distanceTo(center)>radius*1.7||(cardiac&&!cardiacArea.containsPoint(kc)))continue;
+   // Simplified regional system: omit unrelated organs entirely. Retain oral
+   // structures and jaw landmarks for the mouth, not the brain or neck.
+   const kn=m.P[k]?.[0]||'';
+   if(oral){if(!(lk==='Digestive'&&/mouth|tongue|teeth|palate|gingiva|salivary|parotid|submandibular|sublingual|buccal|frenulum/i.test(kn))&&!/mandible|maxilla|jaw|teeth/i.test(kn))continue;}
+   else if(lk!==layer&&!(cardiac&&['Heart','Arteries','Veins','Vessels'].includes(lk)))continue;
    nearby.add(k);
    const same=(lk===layer&&size<1.25)||(cardiac&&['Heart','Arteries','Veins','Vessels'].includes(lk)&&size<1.1);
    if(same){related.add(k);if(!cardiac&&kc.distanceTo(center)<radius)region.union(box)}
   }
   // Add breathing room even around a tiny target.
-  region.expandByScalar(cardiac ? .12 : .16);
+  region.expandByScalar(cardiac ? .12 : oral ? .12 : .16);
  }else{
   // Keep the organ or cell visible for small features; giant models still frame locally.
   for(const k of boxes.keys())nearby.add(k);
@@ -99,7 +105,7 @@ function resetModelState(){C.hidden.clear();C.isolated=null;C.cut=false;C.spread
 function rememberCatalog(){const box=document.getElementById('catalogScroll');if(box&&box.clientHeight)C.catalogScroll=box.scrollTop}
 function openUnitModel(i){C.quiz=false;C.m=i;resetModelState();C.modelQuery="";go({v:"c3d"})}
 function switchModel(i){if(i===C.m)return;rememberCatalog();C.m=i;if(current().pair)C.pairChoice[current().pair]=i;resetModelState();c3d()}
-function setMode(quiz){if(C.quiz===quiz)return;rememberCatalog();C.quiz=quiz;C.focus=false;resetModelState();if(quiz)beginIdentify();else{if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});c3d()}}
+function setMode(quiz){if(C.quiz===quiz||quiz&&current().visualOnly)return;rememberCatalog();C.quiz=quiz;C.focus=false;resetModelState();if(quiz)beginIdentify();else{if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});c3d()}}
 function catalogToggle(event,el,key){
  if(C.modelQuery.trim())return;event.preventDefault();
  const detail=el.parentElement;detail.open=!detail.open;if(detail.open)C.catalogOpen.add(key);else C.catalogOpen.delete(key)
@@ -122,7 +128,7 @@ function catalog(){
   }).join('');
   return details('hra-'+system,system,content,pairs.size,true)
  }).join('');
- const course=hits.filter(i=>!MODS[i].referenceOnly&&(MODS[i].curated||MODS[i].category==='animal'));
+ const course=hits.filter(i=>!MODS[i].referenceOnly&&MODS[i].category==='animal');
  const groups=[['plant','Plant systems',i=>MODS[i].category==='plant'],['cell','Cells & organelles',i=>MODS[i].category==='cell'],['division','Cell division',i=>MODS[i].category==='division'],['micro','Microorganisms',i=>MODS[i].category==='micro'],['virus','Viruses',i=>MODS[i].category==='virus'],['imports','Imported models',i=>!MODS[i].category&&!MODS[i].curated]];
  document.getElementById('models').innerHTML=hits.length?details('hra','Human Reference Atlas',sections,ref.length)+details('course','Course anatomy',list(course),course.length)+groups.map(([key,title,match])=>{const found=hits.filter(match);return details(key,title,list(found),found.length)}).join(''):'<p class="m">No matching models.</p>';
  if(scroll)scroll.scrollTop=q?0:top;
@@ -132,13 +138,13 @@ function c3d(){
  rememberCatalog();shell('c3d');const M=current(),total=Object.keys(M.P).length;
  $.insertAdjacentHTML('beforeend',`<div class="atlas ${C.focus?'focus':''}" id="atlas">
  <aside class="catalog" aria-label="Model library"><div class="catalog-head"><h2>Model library</h2><p class="m">${MODS.length} models available</p></div><input class="search" aria-label="Search models" placeholder="Search models" value="${escAttr(C.modelQuery)}" oninput="C.modelQuery=this.value;catalog()"><div class="catalog-scroll" id="catalogScroll"><div class="model-list" id="models"></div><button class="import" onclick="document.getElementById('glbFile').click()">＋ Import GLB model</button><input type="file" id="glbFile" accept=".glb,model/gltf-binary" hidden onchange="importGLB(this.files[0])"><p id="importStatus" role="status" class="m"></p><div class="catalog-foot"><p class="m">Models are learning illustrations, not diagnostic anatomy. Imported mesh names require review.</p><a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">BodyParts3D license</a> · <a href="https://humanatlas.io/3d-reference-library" target="_blank" rel="noopener">HRA reference library</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div></div></aside>
- <section class="workspace"><div class="workspace-header"><div><h1>${esc(M.n)}</h1><p class="m">${esc(M.type||labels[C.m]||'Imported anatomy')} · ${M.referenceOnly&&!M.b?'On-demand reference':total+' selectable structures'}</p></div>${referenceSwitch(M)}<div class="mode">${atlasRef(M)}<button class="${!C.quiz?'active':''}" onclick="setMode(false)">Explore</button>${wholeHuman(M)&&M.refMapped?.size?humanScopeButtons(M):'<button id="identifyMode" '+(M.referenceOnly&&!M.refMapped?.size?'disabled':'')+' onclick="setMode(true)">Identify</button>'}${!M.referenceOnly&&(!M.imported||M.curated)&&dueCount(Object.keys(M.P).map(k=>partKey(M,k)))?'<button onclick="reviewModel(C.m)">Review due</button>':''}</div></div>
+ <section class="workspace"><div class="workspace-header"><div><h1>${esc(M.n)}</h1><p class="m">${esc(M.type||labels[C.m]||'Imported anatomy')} · ${M.visualOnly?'Visual reference · not assessed':M.referenceOnly&&!M.b?'On-demand reference':total+' selectable structures'}</p></div>${referenceSwitch(M)}<div class="mode">${atlasRef(M)}<button class="${!C.quiz?'active':''}" onclick="setMode(false)">Explore</button>${wholeHuman(M)&&M.refMapped?.size?humanScopeButtons(M):'<button id="identifyMode" '+(M.visualOnly||M.referenceOnly&&!M.refMapped?.size?'disabled':'')+' onclick="setMode(true)">Identify</button>'}${!M.referenceOnly&&(!M.imported||M.curated)&&dueCount(Object.keys(M.P).map(k=>partKey(M,k)))?'<button onclick="reviewModel(C.m)">Review due</button>':''}</div></div>
  ${layerMenu(M)}<div class="viewport"><div class="stage" id="st"></div><div class="stage-top"><span class="stage-label">3D model</span><button id="focusBtn" onclick="toggleFocus()" ${C.quiz?'disabled title="Available in Explore mode"':''}>${C.focus?'Exit focus':'Focus view'} ⛶</button></div><div class="stage-bottom"><span id="selectionChip" hidden class="selected-chip"></span><span style="margin-left:auto">Drag to orbit · Pinch or scroll to zoom</span></div></div>
- <div class="view-tools"><button onclick="resetCamera()">↺ Reset view</button><button id="restore" onclick="restoreParts()">Show all</button><label><input type="checkbox" id="cut" ${C.cut?'checked':''} ${M.imported&&!M.curated?'disabled':''} onchange="C.cut=this.checked;C.isolated=null;visibilityChanged()">Hide outer layers</label><label>Lighting <select aria-label="3D lighting" onchange="changePref('lighting',this.value)">${lightingOptions()}</select></label><span class="spacer"></span><label>Explode <input type="range" min="0" max="100" value="${Math.round(C.spread*100)}" aria-label="Explode model" oninput="C.spread=Number(this.value)/100;explode();document.getElementById('amount').textContent=this.value+'%'"><span id="amount">${Math.round(C.spread*100)}%</span></label></div><div class="section-controls"><label>Section plane <select aria-label="Section plane" id="sectionAxis" onchange="C.sectionAxis=this.value;applySection()"><option value="none">Off</option><option value="x">Sagittal (left/right)</option><option value="y">Transverse (top/bottom)</option><option value="z">Coronal (front/back)</option></select></label><label>Slice position <input id="sectionValue" type="range" min="0" max="100" value="${C.sectionValue}" oninput="C.sectionValue=+this.value;applySection()"></label><button onclick="C.sectionAxis='none';C.sectionValue=100;applySection()">Clear section</button></div><p class="note">${esc(M.note)}</p>${referenceSources(M)}${M.studySource?'<p class="note"><a target="_blank" rel="noopener noreferrer" href="'+escAttr(M.studySource)+'">OpenStax reference ↗</a> · Original interactive teaching model'+(M.creatorSource?' · <a target="_blank" rel="noopener noreferrer" href="'+escAttr(M.creatorSource[1])+'">'+esc(M.creatorSource[0])+' ↗</a>':'')+'</p>':''}</section>
+ <div class="view-tools"><button onclick="resetCamera()">↺ Reset view</button><button id="restore" onclick="restoreParts()">Show all</button><label><input type="checkbox" id="cut" ${C.cut?'checked':''} ${M.imported&&!M.curated?'disabled':''} onchange="C.cut=this.checked;C.isolated=null;visibilityChanged()">Hide outer layers</label><label>Lighting <select aria-label="3D lighting" onchange="changePref('lighting',this.value)">${lightingOptions()}</select></label><span class="spacer"></span><label>Explode <input type="range" min="0" max="100" value="${Math.round(C.spread*100)}" aria-label="Explode model" oninput="C.spread=Number(this.value)/100;explode();document.getElementById('amount').textContent=this.value+'%'"><span id="amount">${Math.round(C.spread*100)}%</span></label></div><div class="section-controls"><label>Section plane <select aria-label="Section plane" id="sectionAxis" onchange="C.sectionAxis=this.value;applySection()"><option value="none">Off</option><option value="x">Sagittal (left/right)</option><option value="y">Transverse (top/bottom)</option><option value="z">Coronal (front/back)</option></select></label><label>Slice position <input id="sectionValue" type="range" min="0" max="100" value="${C.sectionValue}" oninput="C.sectionValue=+this.value;applySection()"></label><button onclick="C.sectionAxis='none';C.sectionValue=100;applySection()">Clear section</button></div><p class="note">${esc(M.note)}</p>${referenceSources(M)}${M.studySource?'<p class="note"><a target="_blank" rel="noopener noreferrer" href="'+escAttr(M.studySource)+'">OpenStax reference ↗</a> · '+esc(M.sourceLabel||'Original interactive teaching model')+(M.creatorSource?' · <a target="_blank" rel="noopener noreferrer" href="'+escAttr(M.creatorSource[1])+'">'+esc(M.creatorSource[0])+' ↗</a>':'')+'</p>':''}</section>
  <aside class="inspector"><div class="panel-head"><h2>${C.quiz?'Identify structures':'Structure inspector'}</h2><span class="b">${total}</span></div><div id="inf"></div></aside></div>`);
  catalog();
  document.getElementById("catalogScroll").scrollTop=C.catalogScroll;
- if(M.referenceOnly)mountReference(M);else mountViewer();
+ if(M.referenceOnly)mountReference(M);else if(M.botanyAsset)mountBotanyReference(M);else mountViewer();
 }
 function mountViewer(){
  const M=current(); if(!window.THREE||!T.OrbitControls){document.getElementById('st').innerHTML='<p class="error">3D libraries missing. Keep the vendor folder beside the HTML file.</p>';return}
@@ -180,7 +186,7 @@ function choose(id){if(C.quiz)return;C.sel=id;hi(id);info()}
 function beginIdentify(onlyDue=false){const keys=wholeHuman()&&C.idScope==='course'?courseHumanKeys(current()):current().referenceOnly?[...(current().refMapped||[])]:Object.keys(current().P);C.idDeck=onlyDue?keys.filter(k=>dueKey(partKey(current(),k))):shuf(keys);if(!C.idDeck.length){C.quiz=false;c3d();return}C.idDueOnly=onlyDue;C.idIndex=0;C.idCorrect=0;C.idResults=[];C.idAnswered=false;C.idComplete=false;C.tg=C.idDeck[0];identifyPage()}
 function highlightTarget(id){requestFrame();
  if(!CUR)return;const touched=new Set(),ctx=identifyRegion(id);if(!ctx)return;
- CUR.g.children.forEach(m=>{const key=m.userData.part,target=key===id,related=ctx.related.has(key),near=ctx.nearby.has(key);m.visible=!ctx.local||target||related||near;(Array.isArray(m.material)?m.material:[m.material]).forEach(mat=>{
+ CUR.g.children.forEach(m=>{const key=m.userData.part,target=key===id,related=ctx.related.has(key),near=ctx.nearby.has(key);m.visible=!ctx.local||target||related||near;m.renderOrder=target&&ctx.local?100:0;(Array.isArray(m.material)?m.material:[m.material]).forEach(mat=>{
  if(touched.has(mat))return;touched.add(mat);
  if(!mat.userData.idBase)mat.userData.idBase={color:mat.color?.clone(),emissive:mat.emissive?.clone(),opacity:mat.opacity,transparent:mat.transparent,depthWrite:mat.depthWrite};
  const b=mat.userData.idBase;if(mat.color&&b.color)mat.color.copy(b.color);if(mat.emissive&&b.emissive)mat.emissive.copy(b.emissive);
@@ -190,13 +196,13 @@ function highlightTarget(id){requestFrame();
   if(b.opacity<1){if(mat.color)mat.color.set('#ffd24a');if(mat.emissive)mat.emissive.set('#6f4b00');mat.opacity=Math.max(b.opacity,.26);mat.transparent=true;mat.depthWrite=false}
   else{if(mat.emissive)mat.emissive.set('#55421a');mat.opacity=1;mat.transparent=false;mat.depthWrite=true}
  }
- else if(target){if(mat.color)mat.color.set('#ffd24a');if(mat.emissive)mat.emissive.set('#745000');mat.opacity=1;mat.transparent=false;mat.depthWrite=true;}
+ else if(target){if(mat.color)mat.color.set('#ffd24a');if(mat.emissive)mat.emissive.set('#745000');mat.opacity=1;mat.transparent=ctx.local;mat.depthWrite=true;}
  else{mat.opacity=Math.min(b.opacity,ctx.local?(related ? .58 : near ? .14 : .045):.28);mat.transparent=true;mat.depthWrite=false;}
  mat.needsUpdate=true;
  })});frameIdentifyTarget(id,ctx)
 }
 function restoreIdentifyMaterials(){requestFrame();
- cameraFlight=null;if(!CUR)return;CUR.g.children.forEach(m=>{m.visible=true;(Array.isArray(m.material)?m.material:[m.material]).forEach(mat=>{const b=mat.userData.idBase;if(!b)return;if(b.color&&mat.color)mat.color.copy(b.color);if(b.emissive&&mat.emissive)mat.emissive.copy(b.emissive);mat.opacity=b.opacity;mat.transparent=b.transparent;mat.depthWrite=b.depthWrite;mat.needsUpdate=true;delete mat.userData.idBase})})
+ cameraFlight=null;if(!CUR)return;CUR.g.children.forEach(m=>{m.visible=true;m.renderOrder=0;(Array.isArray(m.material)?m.material:[m.material]).forEach(mat=>{const b=mat.userData.idBase;if(!b)return;if(b.color&&mat.color)mat.color.copy(b.color);if(b.emissive&&mat.emissive)mat.emissive.copy(b.emissive);mat.opacity=b.opacity;mat.transparent=b.transparent;mat.depthWrite=b.depthWrite;mat.needsUpdate=true;delete mat.userData.idBase})})
 }
 function leaveIdentify(){restoreIdentifyMaterials();if(CUR)resetCamera();setMode(false)}
 function nativeFull(){if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});else document.documentElement.requestFullscreen?.().catch(()=>{})}
@@ -208,7 +214,7 @@ function identifyPage(){
 function identifyPrompt(){
  const el=document.getElementById('idPanel'),M=current(),total=C.idDeck.length;
  if(C.idComplete){el.innerHTML=`<div class="id-summary"><span class="m">Session complete</span><h1>${C.idCorrect} / ${total}</h1><p>Review the structures you missed, or try a new session.</p><div class="id-missed">${C.idResults.filter(r=>!r.ok).map(r=>`<p><b>${esc(M.P[r.id][0])}</b><br><span class="m">${esc(M.P[r.id][1])}</span></p>`).join('')||'<p>All structures correct.</p>'}</div><button class="p" onclick="beginIdentify()">Try again</button> <button onclick="leaveIdentify()">Back to atlas</button></div>`;return}
- el.innerHTML=`<div class="id-question"><div class="id-counter"><span>Structure ${C.idIndex+1} of ${total}</span><span>${C.idCorrect} correct</span></div><h1>Name the highlighted structure.</h1><p class="m">The highlighted structure is shown with nearby anatomy. Pan, orbit or zoom to inspect it, then type its name.</p><form id="idForm" onsubmit="event.preventDefault();submitTyped(false)"><label for="idAnswer">Your answer</label><input id="idAnswer" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Enter structure name" required value=""><div class="id-actions"><button type="submit" class="p" id="idSubmit">Check answer</button><button type="button" id="idSkip" onclick="submitTyped(true)">Skip</button></div></form>${flagButton()}<div id="idFeedback" role="status" aria-live="polite"></div></div>`;
+ el.innerHTML=`<div class="id-question"><div class="id-counter"><span>Structure ${C.idIndex+1} of ${total}</span><span>${C.idCorrect} correct</span></div><h1>Name the highlighted structure.</h1><p class="m">${wholeHuman(M)?'The gold target is shown within a simplified anatomical region.':'The highlighted structure is shown with nearby anatomy.'} Pan, orbit or zoom to inspect it, then type its name.</p><form id="idForm" onsubmit="event.preventDefault();submitTyped(false)"><label for="idAnswer">Your answer</label><input id="idAnswer" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Enter structure name" required value=""><div class="id-actions"><button type="submit" class="p" id="idSubmit">Check answer</button><button type="button" id="idSkip" onclick="submitTyped(true)">Skip</button></div></form>${flagButton()}<div id="idFeedback" role="status" aria-live="polite"></div></div>`;
 }
 const aliases={
  'cell membrane':['plasma membrane'],'rough endoplasmic reticulum':['rough er','rer'],'smooth endoplasmic reticulum':['smooth er','ser'],'golgi apparatus':['golgi body','golgi complex'],'central vacuole':['vacuole'],'root epidermis':['epidermis'],'root hairs':['root hair'],'stoma':['stomata'],'waxy cuticle':['cuticle'],
@@ -293,6 +299,6 @@ async function initialize(){
    }catch(e){console.warn('HRA anatomy could not load',e)}
   }
  }catch(e){console.warn('Curated anatomy could not load',e)}
- for(const load of [()=>loadKnee(),()=>loadKnee(true),()=>femaleLung()])try{await load()}catch(e){console.warn(e)} installHRA();finalReady=true;draw();
+ for(const load of [()=>loadKnee(),()=>loadKnee(true),()=>femaleLung()])try{await load()}catch(e){console.warn(e)} try{await installSourcedFlower()}catch(e){console.warn('Sourced flower could not load',e)} installHRA();finalReady=true;draw();
 }
 initialize();

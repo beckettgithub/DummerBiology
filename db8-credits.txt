@@ -145,3 +145,19 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+
+2026-12-22 — Rendering and botany follow-up
+Nine HRA standalone organs regenerated from original GLBs (CC BY 4.0):
+female liver, female large intestine, four kidneys, both female mammary
+glands and uterus. Source labels preserved; welded vertices, duplicate
+triangles removed within each label, revised tissue colours, transparency
+and depth bias applied to overlapping surfaces. Original asset links
+remain in the atlas.
+Hibiscus: VRPlants, NC State University, PB250 Hibiscus Dissection
+(https://vrplants.cals.ncsu.edu/pb250/), CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/). Conversion to static
+GLB, resized textures, and grouped selectable structures by Dummer Biology.
+Mint textured visual references, CC0:
+https://mint.gg/free-3d-models/leaf-cross-section-model
+https://mint.gg/free-3d-models/xylem-and-phloem-model
+Single-mesh visual references only; not used for graded identification.

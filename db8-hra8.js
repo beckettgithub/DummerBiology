@@ -34,7 +34,7 @@ function hraGeometry(model,rows){
   // Retain individual structures and group synonymous pieces only when both source label and ontology agree.
   const layer=body?(HRA_LAYERS[model.refAsset.key]?.[source]||'Other'):'';const key=label+'|'+(onto||source)+'|'+layer;if(groups.has(key))continue;
   const id='h'+groups.size;groups.set(key,id);
-  P[id]=[label,(onto?'Human Reference Atlas mapped structure ('+onto+').':'Source mesh label, not a verified ontology term.')+' Select other structures or isolate this surface to inspect its position.', /skin|external body surface/i.test(label)?1:0];
+  P[id]=[label,(onto?'Human Reference Atlas mapped structure ('+onto+').':'Source mesh label, not a verified ontology term.')+' Select other structures or isolate this surface to inspect its position.', /skin|external body surface|kidney capsule|capsule of the liver|interlobar adipose tissue/i.test(label)?1:0];
   colors[id]=hue(label,groups.size);if(body){(layers[layer]??=[]).push(id);partLayer[id]=layer}
  }
  model.P=P;model.layers=layers;model.partLayer=partLayer;model.refMapped=new Set(rows.filter(r=>r[2]).map(([label,source,onto])=>groups.get(label+'|'+(onto||source)+'|'+(body?(HRA_LAYERS[model.refAsset.key]?.[source]||'Other'):''))));
@@ -43,7 +43,7 @@ function hraGeometry(model,rows){
    const id=groups.get(label+'|'+(onto||source)+'|'+(body?(HRA_LAYERS[model.refAsset.key]?.[source]||'Other'):'')),raw=new Uint16Array(Uint8Array.from(atob(encoded),c=>c.charCodeAt(0)).buffer),pos=new Float32Array(n*3);
    for(let j=0;j<pos.length;j++)pos[j]=lo[j%3]+span[j%3]*raw[j]/65535;
    const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(pos,3));geo.setIndex(new T.BufferAttribute(raw.slice(n*3),1));geo.computeVertexNormals();
-   return A(id,geo,style?.[0]||colors[id],{a:style?.[1]??(body&&P[id][2] ? .16 : 1)});
+   const mesh=A(id,geo,style?.[0]||colors[id],{a:style?.[1]??(body&&P[id][2] ? .16 : 1)});if(style?.[2]){mesh.material.polygonOffset=true;mesh.material.polygonOffsetFactor=style[2];mesh.material.polygonOffsetUnits=style[2]*2}return mesh;
   });
   const box=new T.Box3();objects.forEach(o=>box.expandByObject(o));const center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3()),scale=6/Math.max(size.x,size.y,size.z);for(const o of objects)o.geometry.translate(-center.x,-center.y,-center.z).scale(scale,scale,scale)
  }
