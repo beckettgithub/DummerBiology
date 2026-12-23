@@ -1,0 +1,7 @@
+DUMMER BIOLOGY 0.9 — MULTIPHASE UPDATE
+
+Install over the fully updated v0.8 GitHub Pages publishing root. Keep previous anatomy, theme and other db8 files. Upload all files in this ZIP (index.html last). No backend, no asset filename changes, no required progress reset.
+
+129 atlas entries; 87 packaged HRA files structurally audited; 1,291 question records; 122 recall prompts; 67 curriculum checkpoints; 23 diagram/DNA worksheets. Two coordinate-based models use experimental Protein Data Bank structures. Other new models are original teaching schematics. Source and image licenses are in db8-credits.txt.
+
+Curriculum checkpoints are a practice aid; investigation and classroom performance cannot be assessed by a single quiz. The bank audit checks keys, visuals, formatting, and in-deck duplicates, with targeted editorial corrections, not full independent scientific fact-checking. Existing localStorage IDs retained.

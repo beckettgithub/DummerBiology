@@ -42,8 +42,15 @@ function hraGeometry(model,rows){
   const objects=rows.map(([label,source,onto,n,lo,span,encoded,style])=>{
    const id=groups.get(label+'|'+(onto||source)+'|'+(body?(HRA_LAYERS[model.refAsset.key]?.[source]||'Other'):'')),raw=new Uint16Array(Uint8Array.from(atob(encoded),c=>c.charCodeAt(0)).buffer),pos=new Float32Array(n*3);
    for(let j=0;j<pos.length;j++)pos[j]=lo[j%3]+span[j%3]*raw[j]/65535;
-   const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(pos,3));geo.setIndex(new T.BufferAttribute(raw.slice(n*3),1));geo.computeVertexNormals();
-   const mesh=A(id,geo,style?.[0]||colors[id],{a:style?.[1]??(body&&P[id][2] ? .16 : 1)});if(style?.[2]){mesh.material.polygonOffset=true;mesh.material.polygonOffsetFactor=style[2];mesh.material.polygonOffsetUnits=style[2]*2}return mesh;
+   const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(pos,3));// Remove only demonstrably duplicate or zero-area indexed faces. Retain source geometry and labels.
+   const faceKeys=new Set(),indices=[],base=n*3;
+   for(let j=base;j<raw.length;j+=3){const a=raw[j],b=raw[j+1],c=raw[j+2];if(a===b||a===c||b===c)continue;
+    const min=Math.min(a,b,c),max=Math.max(a,b,c),mid=a+b+c-min-max,key=(min*n+mid)*n+max;if(faceKeys.has(key))continue;
+    const ax=pos[b*3]-pos[a*3],ay=pos[b*3+1]-pos[a*3+1],az=pos[b*3+2]-pos[a*3+2],bx=pos[c*3]-pos[a*3],by=pos[c*3+1]-pos[a*3+1],bz=pos[c*3+2]-pos[a*3+2];
+    if((ay*bz-az*by)**2+(az*bx-ax*bz)**2+(ax*by-ay*bx)**2===0)continue;faceKeys.add(key);indices.push(a,b,c)
+   }
+   geo.setIndex(new T.BufferAttribute(new Uint16Array(indices),1));geo.computeVertexNormals();
+   const mesh=A(id,geo,style?.[0]||colors[id],{a:style?.[1]??(body&&P[id][2] ? .16 : 1),offset:style?.[2]||0});return mesh;
   });
   const box=new T.Box3();objects.forEach(o=>box.expandByObject(o));const center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3()),scale=6/Math.max(size.x,size.y,size.z);for(const o of objects)o.geometry.translate(-center.x,-center.y,-center.z).scale(scale,scale,scale)
  }

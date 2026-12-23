@@ -7,7 +7,7 @@ const finalActive=()=>!!finalState&&!finalState.submitted;
 function saveFinal(){try{localStorage.setItem(FINAL_KEY,JSON.stringify(finalState));localStorage.setItem(FINAL_HISTORY,JSON.stringify(finalHistory))}catch{}}
 function finalBanner(){return '<div class="card final-banner"><div><span class="m">Comprehensive assessment</span><h2>Simulated final examination</h2><p class="m">60 questions · 90 minutes · all five units · answers revealed after submission.</p></div><button class="p" onclick="go({v:\'finalsetup\'})">'+(finalActive()?'Resume final':'Prepare final')+'</button></div>'}
 function finalDeck(){const d=[];for(const u of Object.keys(U)){
- const qs=shuf(BANK.filter(q=>q.u===u)),vis=qs.filter(q=>q.visuals?.length),model=shuf(builtInParts([u])),ws=shuf(WORKSHEETS.filter(w=>w.u===u));
+ const qs=uniqueQuestions9(shuf(BANK.filter(q=>q.u===u))),vis=qs.filter(q=>q.visuals?.length),model=shuf(builtInParts([u])),ws=shuf(WORKSHEETS.filter(w=>w.u===u));
  // In genetics, include a stage worksheet and DNA whenever possible.
  let sheets=u==='gen'?[...shuf(ws.filter(w=>!w.seq)).slice(0,1),...shuf(ws.filter(w=>w.seq)).slice(0,1)]:ws.slice(0,2);
  let chosen=[...vis.slice(0,2).map(q=>({kind:'visual',qid:q.id})),...model.slice(0,2),...sheets.map(sheetItem)];

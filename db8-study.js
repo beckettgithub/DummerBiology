@@ -41,13 +41,13 @@ function ordered(pool,adaptive){const a=shuf(pool);return adaptive?a.map(i=>({i,
 // Round-robin format and unit selection; never duplicate question IDs across quiz/flashcard.
 function makeMixedDeck(units,formats,count,adaptive=false,exclude=[]){
  const qs=BANK.filter(q=>units.includes(q.u)),pool={text:qs.filter(q=>!q.visuals?.length).map(q=>({kind:'text',qid:q.id})),visual:qs.filter(q=>q.visuals?.length).map(q=>({kind:'visual',qid:q.id})),card:RECALL.filter(q=>units.includes(q.u)).map(q=>({kind:'card',qid:q.id})),model:builtInParts(units),fill:WORKSHEETS.filter(w=>units.includes(w.u)).map(sheetItem)};
- const available=formats.filter(k=>pool[k]?.length),used=new Set(exclude),out=[],unitLoads=Object.fromEntries(units.map(u=>[u,0]));const lists={};
+ const available=formats.filter(k=>pool[k]?.length),used=new Set(exclude),seenQuestions=new Set(exclude.filter(k=>k.startsWith("q:")).map(k=>QMAP.get(k.slice(2))).filter(Boolean).map(questionFingerprint9)),out=[],unitLoads=Object.fromEntries(units.map(u=>[u,0]));const lists={};
  available.forEach(k=>lists[k]=ordered(pool[k],adaptive));
  while(out.length<count){let advanced=false;for(const k of shuf(available)){
-  const candidates=lists[k].filter(i=>!used.has(itemKey(i)));if(!candidates.length)continue;
+  const candidates=lists[k].filter(i=>!used.has(itemKey(i))&&(!itemQ(i)||!seenQuestions.has(questionFingerprint9(itemQ(i)))));if(!candidates.length)continue;
   // Prefer least-represented units within this format, then random/priority order.
   let min=Math.min(...candidates.map(i=>unitLoads[itemUnit(i)]||0));const picked=candidates.find(i=>(unitLoads[itemUnit(i)]||0)===min);
-  used.add(itemKey(picked));unitLoads[itemUnit(picked)]++;out.push(picked);advanced=true;if(out.length>=count)break
+  used.add(itemKey(picked));if(itemQ(picked))seenQuestions.add(questionFingerprint9(itemQ(picked)));unitLoads[itemUnit(picked)]++;out.push(picked);advanced=true;if(out.length>=count)break
  }if(!advanced)break}
  return shuf(out);
 }

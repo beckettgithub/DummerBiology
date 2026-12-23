@@ -269,3 +269,32 @@ h1,h2,h3,p{margin:0}h1{font-size:26px;letter-spacing:-.8px;line-height:1.2}h2{fo
 [data-wallpaper=on]:is([data-skin=lab],[data-skin=jungle],[data-skin=floral],[data-skin=sakura],[data-skin=aurora]) .hero>div{max-width:62%}
 [data-wallpaper=on]:is([data-skin=lab],[data-skin=jungle],[data-skin=floral],[data-skin=sakura],[data-skin=aurora]) .hero p{color:#f6fbff;text-shadow:0 1px 3px #10212a}
 @media(max-width:600px){[data-wallpaper=on]:is([data-skin=lab],[data-skin=jungle],[data-skin=floral],[data-skin=sakura],[data-skin=aurora]) .hero{padding:24px;min-height:180px;background-image:linear-gradient(90deg,var(--hero-shade),color-mix(in srgb,var(--hero-shade) 80%,transparent)),var(--theme-wall)}[data-wallpaper=on]:is([data-skin=lab],[data-skin=jungle],[data-skin=floral],[data-skin=sakura],[data-skin=aurora]) .hero>div{max-width:100%}}
+
+/* v0.9 curriculum and atlas references */
+.curriculum-unit{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.curriculum-intro{display:grid;grid-template-columns:1fr minmax(220px,.75fr);align-items:center;gap:22px}
+.curriculum-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.curriculum-stats>div{padding:12px 6px;border-radius:12px;border:1px solid var(--line);background:var(--soft)}
+.curriculum-stats strong{font-size:25px;display:block;color:var(--br)}
+.curriculum-stats span{display:block;font-size:12px}
+.curriculum-filters{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.curriculum-list{display:grid;gap:8px;margin-bottom:20px}
+.expectation{padding:0;margin:0!important;overflow:hidden}
+.expectation summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 15px}
+.expectation summary::-webkit-details-marker{display:none}
+.expect-code{border:1px solid var(--line);background:var(--soft);padding:6px 8px;min-width:55px;text-align:center;font-size:12px;font-weight:700;border-radius:6px;color:var(--br)}
+.expect-title{flex:1;min-width:0}.expect-title small{display:block;font-size:12px;color:var(--mut)}
+.expect-status{font-size:12px;color:var(--mut);white-space:nowrap}.expectation summary::after{content:'+';font-size:18px;color:var(--br)}.expectation[open] summary::after{content:'−'}
+.expect-content{border-top:1px solid var(--line);padding:8px 15px 14px}
+.expect-content button{white-space:normal;text-align:left}
+.model-evidence{margin:10px 0;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px}
+.model-evidence summary{cursor:pointer;font-weight:600;color:var(--br)}
+.evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+.evidence-grid figure{margin:0;min-width:0}.evidence-grid img{max-height:230px;width:100%;object-fit:contain;border-radius:8px;background:#fff}
+.evidence-grid figcaption{font-size:11px;color:var(--mut);overflow-wrap:anywhere}
+[data-skin=square] :is(.expect-code,.curriculum-stats>div,.model-evidence,.evidence-grid img){border-radius:0}
+@media(max-width:700px){.curriculum-intro{grid-template-columns:1fr}.expectation summary{gap:8px;padding:12px 10px}.expect-code{min-width:45px;padding:5px}.expect-status{font-size:11px}.curriculum-filters{gap:10px}}
+/* v0.9 interactive diagram practice */
+.worksheet-filters9{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}.sheet-bank-wrap9{grid-column:1/-1;margin:5px 0 12px}.sheet-bank9{margin-top:9px;padding:12px;border:1px solid var(--line,#a5b6b8);border-radius:10px}.sheet-bank9[hidden]{display:none}.sheet-terms9{display:flex;flex-wrap:wrap;gap:6px}.sheet-terms9 button{font-size:12px;min-height:33px;cursor:grab;padding:5px 9px}.sheet-terms9 button[aria-pressed=true]{outline:2px solid var(--br,#2b927b);background:var(--br,#2b927b);color:white}.sheet-image button.sheet-mask{min-height:0!important;min-width:0!important;margin:0!important;padding:0!important;box-shadow:none!important;cursor:pointer;transform:none!important;line-height:1;font-size:clamp(8px,2.15cqw,15px)}.sheet-image button.sheet-mask:hover,.sheet-image button.sheet-mask:focus-visible{outline:2px solid #1689a8;z-index:2}.sheet-image .mask-correct9{background:#d9f3db!important;border-color:#238849!important}.sheet-image .mask-wrong9{background:#ffe9e2!important;border-color:#ae452f!important}
+.sheet-zoom9{font-size:12px;margin:0 0 8px;min-height:32px;padding:5px 9px}.sheet-scroll9{overflow:auto;max-width:100%;padding:4px 0;overscroll-behavior-inline:contain}.sheet-scroll9.zoomed9>.sheet-image{min-width:680px;max-width:none}.sheet-image .sheet-mask.numbered{overflow:visible}.sheet-marker9{display:flex;align-items:center;justify-content:center;min-width:12px;min-height:12px;line-height:1;background:inherit;border-radius:4px;pointer-events:none}.sheet-mask.numbered:focus-visible{z-index:3}@media(max-width:600px){.sheet-marker9{font-size:10px;min-height:13px;min-width:13px}}
+.worksheet-layout>div,.worksheet-figure{min-width:0;max-width:100%}.sheet-scroll9{width:100%;min-width:0;contain:inline-size}

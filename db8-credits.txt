@@ -191,3 +191,37 @@ https://creativecommons.org/licenses/by-sa/3.0/
 https://creativecommons.org/licenses/by-sa/4.0/
 https://creativecommons.org/licenses/by/2.0/
 Each CC BY-SA WebP is distributed under the same CC BY-SA license as its source.
+
+Dummer Biology v0.9
+- Ontario Ministry of Education, The Ontario Curriculum, Grades 11 and 12: Science (2008 revised), SBI3U Biology. Original summarized expectations and checkpoints, not verbatim curriculum text. https://www.edu.gov.on.ca/eng/curriculum/secondary/2009science11_12.pdf
+- Experimental coordinates from the worldwide Protein Data Bank: 1BNA (Drew et al., 1981, DNA B-form dodecamer), https://www.rcsb.org/structure/1BNA ; 4HHB (Fermi et al., 1984, human deoxyhaemoglobin), https://www.rcsb.org/structure/4HHB . wwPDB archive data are CC0 (https://www.wwpdb.org/about/usage-policies). Original simplified coordinate visualization; not diagnostic.
+- Detailed Giardia, trypanosome, bread mold, generalized virus and digestive teaching models are original illustrative geometry. CDC public-domain microscopy representations (previously credited above) are used as separately labelled reference material, not as reconstructed scan meshes.
+- Heart: ZooFari, Heart diagram-en.svg, CC BY-SA 3.0; labels masked for practice, resized/converted to WebP. https://commons.wikimedia.org/wiki/File:Heart_diagram-en.svg
+- Digestive system: Mariana Ruiz (LadyofHats) and Jmarchn, public domain, labels masked. https://commons.wikimedia.org/wiki/File:Digestive_system_diagram_en.svg
+- Respiratory system: LadyofHats and Jmarchn, public domain, labels masked. https://commons.wikimedia.org/wiki/File:Respiratory_system_complete_en.svg
+- Leaf tissue: Zephyris, Leaf Tissue Structure.svg, CC BY-SA 3.0; labels masked for practice, resized/converted to WebP. https://commons.wikimedia.org/wiki/File:Leaf_Tissue_Structure.svg
+- Historical phylogenetic tree: NASA, public domain, domain names masked. https://commons.wikimedia.org/wiki/File:PhylogeneticTree.png
+- Blood SEM: NCI-Frederick Electron Microscopy Facility, coloured derivative WhatamIdoing, public domain, numbered markers added. https://commons.wikimedia.org/wiki/File:Red_White_Blood_cells.png
+- CC BY-SA 3.0 adaptations of Heart and Leaf illustrations are distributed under CC BY-SA 3.0: https://creativecommons.org/licenses/by-sa/3.0/ . Public domain: https://creativecommons.org/publicdomain/mark/1.0/
+
+The MIT License
+
+Copyright © 2010-2022 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
