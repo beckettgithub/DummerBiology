@@ -43,13 +43,23 @@ const rngDetail=(seed)=>()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294
 }
 // Amoeba: deformable contour with broad lobose pseudopodia and internal granules.
 {
- const M=MODS[2];M.note='Amoeba proteus–like schematic, with lobose pseudopodia and an irregular deformable boundary. Shape, organelle count and colors are illustrative.';
+ const M=MODS[2];M.note='Amoeba proteus–like schematic, with lobose pseudopodia and an irregular deformable boundary. The star marks the contractile vacuole for study. Its shape is stylized. Organelle count and colours are illustrative.';
  Object.assign(M.P,{cytoplasm:['Cytoplasm','Internal fluid and cellular material that streams during movement.',1],mito:['Mitochondria','Sites of cellular respiration.']});
  M.b=A=>{
  const geom=new T.SphereGeometry(1,88,64),p=geom.attributes.position;for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=1+.15*Math.sin(4*x+1)*Math.cos(3*y)+.11*Math.cos(5*y)*Math.cos(3*z)+.035*Math.cos(x*13+y*11)*Math.sin(z*9);p.setXYZ(i,x*1.65*k,y*1.45*k,z*1.05*k)}geom.computeVertexNormals();A('membrane',geom,'#aed9d7',{a:.30});
  [[1.55,.48,.08,.25],[-1.43,.81,.1,2.8],[.43,-1.3,.15,-1.2],[-1.12,-1.02,-.06,-2.6]].forEach(([x,y,z,angle])=>{const g=new T.SphereGeometry(1,40,26),p=g.attributes.position;for(let i=0;i<p.count;i++){const u=p.getX(i),w=.52-.15*u;p.setXYZ(i,u*1.08,p.getY(i)*w+.22*u*u,p.getZ(i)*w+.18*u)}g.computeVertexNormals();A('pseudo',g,'#8ccac3',{p:[x,y,z],a:.44,r:[0,0,angle]})});
  ellipsoid(A,'cytoplasm',[0,0,0],[1.47,1.26,.89],'#a9d8ca',.10);
- ellipsoid(A,'nucleus',[.1,-.03,.0],[.52,.44,.44],'#8f75c6');ellipsoid(A,'food',[-.64,-.52,.42],[.36,.32,.31],'#dfa46a');ellipsoid(A,'food',[.7,.46,-.19],[.24,.23,.22],'#dfa46a');ellipsoid(A,'cv',[.47,.62,.44],[.32,.29,.30],'#eadc89');[[-.8,.34,.4],[.9,-.38,.22],[-.37,.67,-.36]].forEach(p=>mitoDetail(A,'mito',p,.18));
+ ellipsoid(A,'nucleus',[.1,-.03,.0],[.52,.44,.44],'#8f75c6');ellipsoid(A,'food',[-.64,-.52,.42],[.36,.32,.31],'#dfa46a');ellipsoid(A,'food',[.7,.46,-.19],[.24,.23,.22],'#dfa46a');
+ // A rounded seven-point star, kept as a single pickable surface.
+ const star=new T.SphereGeometry(1,112,48);star.rotateX(Math.PI/2);
+ const v=star.attributes.position;
+ for(let i=0;i<v.count;i++){
+  const x=v.getX(i),y=v.getY(i),z=v.getZ(i);
+  const radius=.19+.26*Math.pow((1-Math.sin(7*Math.atan2(y,x)))/2,2)*(1-z*z);
+  v.setXYZ(i,x*radius,y*radius,z*.155)
+ }
+ star.computeVertexNormals();A('cv',star,'#ffc748',{p:[.48,.62,.49]});
+ [[-.8,.34,.4],[.9,-.38,.22],[-.37,.67,-.36]].forEach(p=>mitoDetail(A,'mito',p,.18));
  };
 }
 // Bacterium: generic encapsulated rod, separate cytoplasm/membrane/peptidoglycan.

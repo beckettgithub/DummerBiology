@@ -23,15 +23,16 @@ function renderClock(){const el=document.getElementById('studyClock');if(!el)ret
  el.innerHTML='<button class="clock-display" onclick="go({v:clock.owner===\'exam\'?\'exam\':\'study\'})" title="View session"><span class="clock-caption">'+esc(ended?'Time up':clock.paused?'Paused':clock.label)+'</span><strong class="clock-value">'+fmtTime(left)+'</strong></button><button class="clock-toggle" onclick="pauseClock()" '+(ended?'disabled':'')+'>'+ (clock.paused?'Resume':'Pause')+'</button>';
 }
 function syncClock(){
+ if(clock?.owner==='plan'&&!clockLeft())planTick10();
  if(clock&&!clockLeft()&&!clock.expired){clock.expired=true;clock.remaining=0;saveStudy('clock',clock);if(document.getElementById('mixedTimeAlert'))document.getElementById('mixedTimeAlert').hidden=false;if(document.getElementById('studyTimeAlert'))document.getElementById('studyTimeAlert').hidden=false}
  renderClock();
 }
 setInterval(syncClock,250);
 function builtInParts(units){
  if(typeof MODS==='undefined')return [];
- return MODS.flatMap((m,i)=>{if(m.referenceOnly||m.imported&&!m.curated)return [];const u=m.unit||((m.curated||m.category==='animal')?'ani':'bio');return units.includes(u)?Object.keys(m.P).map(part=>({kind:'model',model:m.n,part,u,key:partKey(m,part)})):[]})
+ return MODS.flatMap((m,i)=>{if(/rhizopus|bread mo[u]?ld/i.test(m.n)||m.referenceOnly||m.imported&&!m.curated)return [];const u=m.unit||((m.curated||m.category==='animal')?'ani':'bio');return units.includes(u)?quizKeys10(m).map(part=>({kind:'model',model:m.n,part,u,key:partKey(m,part)})):[]})
 }
-function resolveModel(item){const i=MODS.findIndex(m=>m.n===item.model&&m.P[item.part]);return i<0?null:{i,m:MODS[i],part:MODS[i].P[item.part]}}
+function resolveModel(item){const i=MODS.findIndex(m=>m.n===item.model&&m.P[item.part]);return i<0?null:{i,m:MODS[i],part:quizPart10(MODS[i],item.part)}}
 function modelUnit(item){return item.u}
 function itemQ(item){return QMAP.get(item.qid)}
 function itemKey(item){return item.kind==='model'?item.key:item.kind==='fill'?'worksheet:'+item.wid:'q:'+item.qid}
@@ -40,7 +41,7 @@ function priority(k){const r=mastery[k];if(!r)return 3;if(dueKey(k))return 6;if(
 function ordered(pool,adaptive){const a=shuf(pool);return adaptive?a.map(i=>({i,score:priority(itemKey(i))+(Math.random()*.8)})).sort((a,b)=>b.score-a.score).map(x=>x.i):a}
 // Round-robin format and unit selection; never duplicate question IDs across quiz/flashcard.
 function makeMixedDeck(units,formats,count,adaptive=false,exclude=[]){
- const qs=BANK.filter(q=>units.includes(q.u)),pool={text:qs.filter(q=>!q.visuals?.length).map(q=>({kind:'text',qid:q.id})),visual:qs.filter(q=>q.visuals?.length).map(q=>({kind:'visual',qid:q.id})),card:RECALL.filter(q=>units.includes(q.u)).map(q=>({kind:'card',qid:q.id})),model:builtInParts(units),fill:WORKSHEETS.filter(w=>units.includes(w.u)).map(sheetItem)};
+ const qs=BANK.filter(q=>examQ10(q)&&units.includes(q.u)),pool={text:qs.filter(q=>!q.visuals?.length).map(q=>({kind:'text',qid:q.id})),visual:qs.filter(q=>q.visuals?.length).map(q=>({kind:'visual',qid:q.id})),card:RECALL.filter(q=>examQ10(q)&&units.includes(q.u)).map(q=>({kind:'card',qid:q.id})),model:builtInParts(units),fill:WORKSHEETS.filter(w=>isCore10(w)&&units.includes(w.u)).map(sheetItem)};
  const available=formats.filter(k=>pool[k]?.length),used=new Set(exclude),seenQuestions=new Set(exclude.filter(k=>k.startsWith("q:")).map(k=>QMAP.get(k.slice(2))).filter(Boolean).map(questionFingerprint9)),out=[],unitLoads=Object.fromEntries(units.map(u=>[u,0]));const lists={};
  available.forEach(k=>lists[k]=ordered(pool[k],adaptive));
  while(out.length<count){let advanced=false;for(const k of shuf(available)){
@@ -75,9 +76,9 @@ function startExam(){
  beginMixed(deck,'exam','Mixed exam',count);
 }
 function beginMixed(deck,origin,title,requested=deck.length){MX={deck,i:0,results:[],answer:null,origin,title,requested,started:Date.now()};saveStudy('mixed',MX);go({v:'mixed'})}
-function resumeMixed(){if(canResume())go({v:'mixed'})}
+function resumeMixed(){if(canResume()){if(MX.origin==='plan'&&clock?.paused)pauseClock();go({v:'mixed'})}}
 function cleanupMixedModel(){if(C.quiz){restoreIdentifyMaterials();if(CUR&&document.getElementById('st'))resetCamera();C.quiz=false;resetModelState()}}
-function leaveMixed(){cleanupMixedModel();go({v:MX?.origin==='plan'?'study':'exam'})}
+function leaveMixed(){if(MX?.origin==='plan'&&clock?.owner==='plan'&&!clock.paused)pauseClock();cleanupMixedModel();go({v:MX?.origin==='plan'?'study':'exam'})}
 function mixedPage(){
  if(finalActive()){go({v:'finalsetup'});return}
  if(!MX||!MX.deck?.length){go({v:'exam'});return}
@@ -88,7 +89,7 @@ function mixedPage(){
  if(!isModel&&C.quiz)cleanupMixedModel();
  const n=MX.deck.length,done=MX.results.length;
  shell(MX.origin==='plan'?'study':'exam');
- $.insertAdjacentHTML('beforeend',`<div class="mixed-page ${isModel?'mixed-model-page':''}"><div class="mixed-header"><div><span class="m">${esc(MX.title)} · ${esc(U[itemUnit(item)]||'Biology')}</span><h1>${esc(FORMATS[item.kind])}</h1></div><div class="mixed-meta"><strong>${MX.i+1} / ${n}</strong><span class="m">${done} answered</span>${flagButton()}<button onclick="leaveMixed()">Save & exit</button></div></div><div class="mixed-progress"><i style="width:${100*done/n}%"></i></div><div id="mixedTimeAlert" class="time-alert" ${!clock||clockLeft()>0?'hidden':''}>Time is up. You can finish this question, or end the session now.</div>${MX.requested>n?'<p class="m">Only '+n+' distinct items matched the selected settings.</p>':''}<div id="mixedBody"></div><div class="mixed-footer"><button onclick="finishMixed(true)">End session</button>${MX.origin==='plan'?'<button onclick="leaveMixed()">Back to study plan</button>':''}</div></div>`);
+ $.insertAdjacentHTML('beforeend',`<div class="mixed-page ${isModel?'mixed-model-page':''}"><div class="mixed-header"><div><span class="m">${esc(MX.title)} · ${esc(U[itemUnit(item)]||'Biology')}</span><h1>${esc(FORMATS[item.kind])}</h1></div><div class="mixed-meta"><strong>${MX.i+1} / ${n}</strong><span class="m">${done} answered</span>${flagButton()}<button onclick="leaveMixed()">Save & exit</button></div></div><div class="mixed-progress"><i style="width:${100*done/n}%"></i></div><div id="mixedTimeAlert" class="time-alert" ${!clock||clockLeft()>0?'hidden':''}>Time is up. You can finish this question, or end the session now.</div>${MX.requested>n?'<p class="m">Only '+n+' distinct items matched the selected settings.</p>':''}<div id="mixedBody"></div><div class="mixed-footer"><button onclick="finishMixed(true)">${MX.origin==='plan'?'Next block':'End session'}</button>${MX.origin==='plan'?'<button onclick="leaveMixed()">Back to study plan</button>':''}</div></div>`);
  const body=document.getElementById('mixedBody');
  if(isModel){resetModelState();C.quiz=true;C.m=model.i;C.tg=item.part;C.idIndex=0;C.idComplete=false;
  body.innerHTML=`<div class="mixed-3d"><div class="mixed-scene card"><div class="viewport"><div id="st" class="stage"></div><div class="stage-top"><span class="stage-label">${esc(model.m.n)}</span><button onclick="resetCamera()">Reset view</button></div><div class="stage-bottom"><span>Rotate or pinch to explore</span></div></div><p class="m">Gold highlights the target structure.</p>${model.m.curated?'<p class="note">'+esc(model.m.credit||'BodyParts3D, © The Database Center for Life Science, CC BY 4.0')+'</p>':''}</div><div class="card mixed-prompt"><h2>Name the highlighted structure.</h2><p class="m">Enter the anatomical or biological term.</p><form onsubmit="event.preventDefault();answerMixedTyped(false)"><label for="mixedAnswer">Your answer</label><input id="mixedAnswer" type="text" placeholder="Structure name" autocomplete="off" ${answer?'disabled':''}><button class="p" id="mixedCheck" ${answer?'disabled':''}>Check answer</button></form><button id="mixedSkip" onclick="answerMixedTyped(true)" ${answer?'disabled':''}>Skip</button><div id="mixedFeedback"></div></div></div>`;
@@ -108,11 +109,11 @@ function mixedPage(){
  renderClock()
 }
 function answerMixedChoice(k){if(MX.answer)return;const q=itemQ(MX.deck[MX.i]);recordMixed(k===q.a,{selected:k})}
-function answerMixedTyped(skip){if(MX.answer)return;const input=document.getElementById('mixedAnswer'),v=input.value.trim(),m=resolveModel(MX.deck[MX.i]);if(!skip&&!v){input.focus();return}const result=skip?{ok:false}:gradeTyped(v,[m.part[0]]);recordMixed(result.ok,{user:v,skipped:skip,typo:result.typo})}
+function answerMixedTyped(skip){if(MX.answer)return;const input=document.getElementById('mixedAnswer'),v=input.value.trim(),m=resolveModel(MX.deck[MX.i]);if(!skip&&!v){input.focus();return}const result=skip?{ok:false}:gradeTyped(v,modelAnswerLabels9(m.m,MX.deck[MX.i].part),m.m);recordMixed(result.ok,{user:v,skipped:skip,typo:result.typo})}
 function revealMixedCard(){const q=itemQ(MX.deck[MX.i]);MX.revealed=true;saveStudy('mixed',MX);document.getElementById('mixedCard').innerHTML='<div><span class="m">Answer</span><h2>'+esc(q.c[q.a])+'</h2>'+(q.ex?'<p>'+esc(q.ex)+'</p>':'')+'</div>';
  if(!MX.answer)document.getElementById('mixedFeedback').innerHTML='<div class="study-actions"><button class="p" onclick="recordMixed(true,{self:true})">Knew it</button><button onclick="recordMixed(false,{self:true})">Missed it</button></div>'+imageCredits(q)
 }
-function showMixedSheetFeedback(w,g){document.getElementById('mixedFeedback').innerHTML=sheetResult(w,g)+'<button class="p mixed-next" onclick="nextMixed()">'+(MX.i+1===MX.deck.length?'See results':'Next question →')+'</button>'}
+function showMixedSheetFeedback(w,g){document.getElementById('mixedFeedback').innerHTML=sheetResult(w,g)+'<button class="p mixed-next" onclick="nextMixed()">'+(MX.origin==='plan'?'Next →':MX.i+1===MX.deck.length?'See results':'Next question →')+'</button>'}
 function answerMixedSheet(skip){if(MX.answer)return;const w=WMAP.get(MX.deck[MX.i].wid),vals=skip?w.fields.map(()=> ''):readSheet(),g=sheetGrade(w,vals);recordMixed(g.points===g.max,{user:vals,grade:g,skipped:skip})}
 function recordMixed(ok,extra={}){
  if(MX.answer)return;const item=MX.deck[MX.i],a={ok:!!ok,...extra};MX.answer=a;MX.results.push({item,...a});writeMastery(itemKey(item),!!ok);
@@ -123,9 +124,14 @@ function recordMixed(ok,extra={}){
  else if(item.kind==='fill'){const w=WMAP.get(item.wid);document.getElementById('sheetBody').innerHTML=sheetHTML(w,a.user,true,a.grade);document.getElementById('mixedCheck').disabled=true;document.getElementById('mixedSkip').disabled=true;showMixedSheetFeedback(w,a.grade)}
  else{const q=itemQ(item);document.querySelectorAll('.mixed-choice').forEach(b=>{b.disabled=true;const k=+b.dataset.answer;if(k===q.a)b.classList.add('ok');else if(k===a.selected)b.classList.add('no')});const skip=document.getElementById('mixedSkip');if(skip)skip.disabled=true;mixedFeedback(q.c[q.a],q.ex,a,q)}
 }
-function mixedFeedback(label,ex,a,q){document.getElementById('mixedFeedback').innerHTML='<div class="id-result '+(a.ok?'correct':'incorrect')+'"><strong>'+(a.ok?(a.typo?'Correct — minor typo accepted':'Correct'):a.skipped?'Skipped':a.self?'Review again':'Not quite')+'</strong><h3>'+esc(label)+'</h3>'+(ex?'<p>'+esc(ex)+'</p>':'')+'</div>'+(q?imageCredits(q):'')+'<button class="p mixed-next" onclick="nextMixed()">'+(MX.i+1===MX.deck.length?'See results':'Next question →')+'</button>'}
-function nextMixed(){if(!MX.answer)return;cleanupMixedModel();MX.i++;MX.answer=null;MX.order=null;MX.revealed=false;saveStudy('mixed',MX);if(MX.i>=MX.deck.length)finishMixed(false);else mixedPage()}
-function finishMixed(early){if(early&&!confirm('End this session and view the results? Unanswered items will remain ungraded.'))return;cleanupMixedModel();MX.finished=true;MX.i=MX.deck.length;saveStudy('mixed',MX);if(MX.origin==='exam')clearClock('exam');go({v:'mixedresult'})}
+function mixedFeedback(label,ex,a,q){document.getElementById('mixedFeedback').innerHTML='<div class="id-result '+(a.ok?'correct':'incorrect')+'"><strong>'+(a.ok?(a.typo?'Correct — minor typo accepted':'Correct'):a.skipped?'Skipped':a.self?'Review again':'Not quite')+'</strong><h3>'+esc(label)+'</h3>'+(ex?'<p>'+esc(ex)+'</p>':'')+'</div>'+(q?imageCredits(q):'')+'<button class="p mixed-next" onclick="nextMixed()">'+(MX.origin==='plan'?'Next →':MX.i+1===MX.deck.length?'See results':'Next question →')+'</button>'}
+function nextMixed(){if(!MX.answer)return;cleanupMixedModel();if(MX.origin==='plan'&&planState?.running&&!clockLeft()){advancePlanBlock();return}MX.i++;MX.answer=null;MX.order=null;MX.revealed=false;saveStudy('mixed',MX);if(MX.i>=MX.deck.length)finishMixed(false);else mixedPage()}
+function finishMixed(early){
+ if(MX?.origin==='plan'&&planState?.running){
+  if(early){advancePlanBlock();return}
+  collectPlanResult();if(clockLeft()>0)launchPlanBlock();else advancePlanBlock();return
+ }
+ if(early&&!confirm('End this session and view the results? Unanswered items will remain ungraded.'))return;cleanupMixedModel();MX.finished=true;MX.i=MX.deck.length;saveStudy('mixed',MX);if(MX.origin==='exam')clearClock('exam');go({v:'mixedresult'})}
 function resultText(item){if(item.kind==='fill'){const w=WMAP.get(item.wid);return [w.title,w.fields.map((f,i)=>(i+1)+'. '+f.a).join(' · '),w.ex]}if(item.kind==='model'){const m=resolveModel(item);return [item.model+' — highlighted structure',m?.part[0]||'Unavailable',m?.part[1]||'']}const q=itemQ(item);return [q.q,q.c[q.a],q.ex||'']}
 function mixedResults(){
  if(!MX){go({v:'exam'});return}head('Review results');const page=$.querySelector('.page'),r=MX.results,correct=r.filter(a=>a.ok).length,w=r.filter(a=>!a.ok),score=r.length?Math.round(correct/r.length*100):0;
@@ -135,7 +141,7 @@ function retryMissedMixed(){if(finalActive()){alert('Submit the current final fi
 // Time-budget planner. Due/missed/unmastered fractions drive allocation rather
 // than raw bank size, so a large unit doesn't dominate a small one.
 function unitNeed(u){
- const keys=BANK.concat(RECALL).filter(q=>q.u===u).map(qkey).concat(builtInParts([u]).map(itemKey),WORKSHEETS.filter(w=>w.u===u).map(wkey)),n=keys.length||1;
+ const keys=BANK.concat(RECALL).filter(q=>examQ10(q)&&q.u===u).map(qkey).concat(builtInParts([u]).map(itemKey),WORKSHEETS.filter(w=>isCore10(w)&&w.u===u).map(wkey)),n=keys.length||1;
  const due=keys.filter(dueKey).length,weak=keys.filter(k=>mastery[k]&&mastery[k].streak===0).length,newItems=keys.filter(k=>!mastery[k]).length,known=keys.filter(mastered).length;
  const weight=1+3*due/n+2*weak/n+newItems/n+(1-known/n)*.5;
  return {u,due,weak,newItems,known,n,weight}
@@ -153,21 +159,58 @@ function buildPlan(minutes,units){
    let left=time;while(left){const length=Math.min(25,left);left-=length;work.push({type:'practice',units:[x.u],minutes:length,title:U[x.u],reason:x.due?x.due+' due item'+(x.due===1?'':'s')+'; include targeted review':x.weak?x.weak+' missed item'+(x.weak===1?'':'s')+'; reinforce weak areas':x.newItems?'Build coverage of unstudied material':'Maintain knowledge with active recall'})}
   }
  }
- if(recap)work.push({type:'recap',units:ranked.map(x=>x.u),minutes:recap,title:'Cumulative recall',reason:'Finish with a randomized cross-unit check.'});
+ if(recap)work.push({type:'recap',units:ranked.map(x=>x.u),minutes:recap,title:'Cumulative recall',reason:'Revisit mistakes first, then check recall across units.'});
  // Fit restorative breaks between study chunks, splitting long schedules when needed.
  if(breaks){const out=[],activeTotal=active;let threshold=activeTotal/(breaks+1),done=0,inserted=0;
-  for(const block of work){let left=block.minutes;while(left){if(inserted<breaks&&done>=Math.round(threshold*(inserted+1))){out.push({type:'break',minutes:5,title:'Break',reason:'Step away from the screen; resume when ready.'});inserted++}
+  for(const block of work){let left=block.minutes;while(left){if(inserted<breaks&&done>=Math.round(threshold*(inserted+1))){out.push({type:'break',minutes:5,title:'Break',reason:'Practice resumes automatically after five minutes.'});inserted++}
     let cap=inserted<breaks?Math.max(1,Math.round(threshold*(inserted+1))-done):left;
     let m=Math.min(left,cap);out.push({...block,minutes:m});left-=m;done+=m;
   }}while(inserted++<breaks)out.splice(Math.max(0,out.length-1),0,{type:'break',minutes:5,title:'Break',reason:'Take a short break.'});work=out;}
  return work
 }
 function planPage(){
- head('Study planner');const p=$.querySelector('.page');
- p.insertAdjacentHTML('beforeend',`<div class="study-intro"><h2>Make your time count.</h2><p class="m">Choose how long you have and the units you need. Your plan uses existing mastery and due dates to allocate practice time, with breaks in longer sessions.</p></div>${clock&&clock.owner==='exam'?'<div class="card resume-card"><div><b>Exam timer is running</b><p class="m">Return to your exam or stop its timer.</p></div><button onclick="go({v:\'exam\'})">Exam review</button><button onclick="clearClock(\'exam\');planPage()">Stop timer</button></div>':''}
- <div class="study-builder"><div class="card"><h2>Available time</h2><div class="time-input"><input id="planMinutes" type="number" min="5" max="240" step="1" value="${planState?.minutes||45}" aria-label="Available study time in minutes"><span>minutes</span></div><div class="time-presets">${[15,30,45,60,90,120].map(t=>'<button onclick="document.getElementById(\'planMinutes\').value='+t+'">'+t+' min</button>').join('')}</div><p class="m">5–240 minutes, including planned breaks.</p><h2 class="study-subheading">Study units</h2>${unitChecks('planunit',planState?.units||Object.keys(U))}<p id="planError" class="error" role="alert" hidden></p><button class="p full-width" onclick="generatePlan()">Generate study plan</button></div><div class="card"><h2>Your study priorities</h2><p class="m">Based on local question and model history.</p>${Object.keys(U).map(u=>{let n=unitNeed(u);return '<div class="priority-row"><b>'+U[u]+'</b><div class="m">'+n.due+' due · '+n.weak+' missed · '+n.known+' mastered</div></div>'}).join('')}<p class="m">With no study history, time starts evenly across selected units. This is a suggested plan, not a prediction of exam grades.</p></div></div><div id="planOutput"></div>`);
- renderPlan()
+ head('Study plan');
+ const page=$.querySelector('.page');
+ if(planState?.running){
+  page.insertAdjacentHTML('beforeend','<div id="planOutput"></div><p id="planError" role="alert" hidden></p>');renderPlan();return
+ }
+ page.insertAdjacentHTML('beforeend',`
+ ${clock?.owner==='exam'?`<div class="card"><p>Exam timer running</p><button onclick="go({v:'exam'})">Return to exam</button> <button onclick="clearClock('exam');planPage()">Stop exam timer</button></div>`:''}
+ <div id="planOutput"></div>
+ <section class="study-builder"><div class="card ten">
+ <h2>How much time do you have?</h2>
+ <div class="time-input"><input type="number" id="planMinutes" aria-label="Available study time in minutes" min="5" max="240" step="1" value="${planState?.minutes||45}"><span>minutes</span></div>
+ <div class="time-presets">${[10,15,30,45,60,90].map(n=>`<button onclick="document.getElementById('planMinutes').value=${n};preview10()">${n} min</button>`).join('')}</div>
+ <details><summary>Choose units</summary>${unitChecks('planunit',planState?.units||Object.keys(U))}</details>
+ <p id="planError" role="alert" class="error" hidden></p>
+ <button class="p" id="auto10" onclick="generatePlan()">Start automatic plan</button>
+ <p class="m">Due and missed items get priority. Practice and breaks change automatically. Save &amp; exit pauses the timer.</p></div>
+ <div class="card ten" id="preview10" aria-live="polite"></div></section>`);
+ page.querySelector('.study-builder').oninput=preview10;
+ if(planState?.completed)renderPlan();
+ preview10()
 }
+function preview10(){
+ const mins=Number(document.getElementById('planMinutes').value),units=checked('planunit'),panel=document.getElementById('preview10');
+ const valid=Number.isInteger(mins)&&mins>=5&&mins<=240&&units.length>0;
+ document.getElementById('auto10').disabled=!valid;
+ if(!valid){panel.textContent='Choose at least one unit and enter 5–240 whole minutes.';return}
+ const blocks=buildPlan(mins,units);
+ panel.innerHTML=`<h2>${mins} minute schedule</h2>${blocks.map(b=>`<div class="result-row"><span>${esc(b.title)}</span><b>${b.minutes} min</b></div>`).join('')}<small class="m">${esc(blocks[0].reason)}</small>`
+}
+function planTick10(){
+ if(clock?.owner!=='plan'||!planState?.running||clockLeft()>0||clock.paused||document.hidden)return;
+ const practice=S.v==='mixed'&&MX?.origin==='plan';
+ if(!practice&&S.v!=='study')return;
+ if(practice&&(MX.answer||MX.revealed||$.querySelector('.scratch10:not([hidden])')||Array.from($.querySelectorAll('input,textarea')).some(el=>el.value.trim()))){
+  const alert=document.getElementById('mixedTimeAlert');
+  if(alert&&!alert.dataset.hold){alert.dataset.hold='1';alert.hidden=false;alert.textContent='Block finished. Finish your answer or skip, then press Next to continue.'}
+  return
+ }
+ if(practice)cleanupMixedModel();
+ advancePlanBlock()
+}
+
 function generatePlan(){
  if(finalActive()){setNotice('planError','Submit or abandon the active final first.');return}
  const minutes=Number(document.getElementById('planMinutes').value),units=checked('planunit');
@@ -175,7 +218,7 @@ function generatePlan(){
  if(planState?.running&&!confirm('Replace the active study plan?'))return;
  if(clock?.owner==='exam'){setNotice('planError','Stop the exam timer before creating a study plan.');return}
  if(MX?.origin==='plan'){cleanupMixedModel();MX=null;saveStudy('mixed',null)}
- clearClock('plan');const blocks=buildPlan(minutes,units);planState={minutes,units,blocks,index:0,running:false,completed:false,results:[],used:[]};saveStudy('plan',planState);renderPlan();
+ clearClock('plan');const blocks=buildPlan(minutes,units);planState={minutes,units,blocks,index:0,running:false,completed:false,results:[],used:[]};saveStudy('plan',planState);startPlan();
 }
 function totalRemaining(){if(!planState)return 0;let n=planState.blocks.slice(planState.index+1).reduce((s,b)=>s+b.minutes,0)*60000;const curr=planState.blocks[planState.index];if(curr)n+=planState.running&&clock?.owner==='plan'?clockLeft():curr.minutes*60000;return n}
 function renderPlan(){
@@ -184,9 +227,9 @@ function renderPlan(){
  const P=planState,block=P.blocks[P.index],running=P.running&&!P.completed,finished=P.completed;
  const work=P.blocks.filter(b=>b.type!=='break').reduce((s,b)=>s+b.minutes,0),rest=P.minutes-work;
  let actions='';
- if(finished)actions='<button class="p" onclick="generatePlan()">Generate another plan</button>';
+ if(finished)actions='';
  else if(!running)actions='<button class="p" onclick="startPlan()">Start study session →</button>';
- else actions='<button class="p" onclick="launchPlanBlock()">'+(canResume()&&MX.origin==='plan'?'Resume practice':block.type==='break'?'View break':'Open current practice')+'</button><button onclick="advancePlanBlock()">Complete block / next →</button><button onclick="endPlan()">End plan</button>';
+ else actions=(block.type==='break'&&!clock?.paused?'':'<button class="p" onclick="launchPlanBlock()">'+(canResume()&&MX.origin==='plan'?'Resume practice':block.type==='break'?'Resume break':'Open current practice')+'</button>')+'<button onclick="advancePlanBlock()">Complete block / next →</button><button onclick="endPlan()">End plan</button>';
  el.innerHTML=`<div class="section-title"><h2>${finished?'Completed study plan':'Your study plan'}</h2><span class="m">${P.minutes} minutes total</span></div><div class="card plan-summary"><div><span class="m">Active study</span><h2>${work} min</h2></div><div><span class="m">Breaks</span><h2>${rest} min</h2></div><div><span class="m">Blocks completed</span><h2>${P.index} / ${P.blocks.length}</h2></div></div>${running?'<div class="card current-block"><div><span class="m">Current block</span><h2>'+esc(block.title)+'</h2><p>'+block.minutes+' min · '+esc(block.reason)+'</p><p id="studyTimeAlert" class="time-alert" '+(clockLeft()>0?'hidden':'')+'>Time is up. Continue to the next block when ready.</p><p class="m">Planned time remaining: <span id="planRemaining">'+fmtTime(totalRemaining())+'</span></p></div><div class="study-actions">'+actions+'</div></div>':''}<div class="card plan-timeline">${P.blocks.map((b,i)=>{let state=i<P.index?'Complete':i===P.index&&running?'In progress':finished?'Complete':'Upcoming';return '<div class="plan-row '+(i===P.index&&running?'current':'')+'"><div class="plan-index">'+(i<P.index||finished?'✓':i+1)+'</div><div><b>'+esc(b.title)+'</b><p class="m">'+esc(b.reason)+'</p><span class="m">'+state+'</span></div><strong>'+b.minutes+' min</strong></div>'}).join('')}</div>${!running?'<div class="study-actions">'+actions+'</div>':''}${P.results.length?'<div class="card"><h2>Practice results</h2>'+P.results.map(x=>'<div class="result-row"><span>'+esc(x.title)+'</span><b>'+x.correct+' / '+x.answered+'</b></div>').join('')+'</div>':''}`;
 }
 function startPlan(){
@@ -199,12 +242,14 @@ function startPlan(){
 }
 function launchPlanBlock(){
  const P=planState;if(!P||!P.running||P.completed)return;const b=P.blocks[P.index];if(clock?.owner!=='plan')setClock(b.minutes,'plan','Block '+(P.index+1));
+ if(clock.paused)pauseClock();if(!clockLeft()){advancePlanBlock();return}
  if(b.type==='break'){go({v:'study'});return}
  if(canResume()&&MX.origin==='plan'){resumeMixed();return}
  if(MX?.origin==='plan'&&MX.finished){completePlanPractice();return}
  // Estimated activity count; countdown is authoritative. User can answer at own pace.
  const count=Math.max(2,Math.min(50,Math.round(Math.max(clockLeft(),60000)/55000)));
- let deck=makeMixedDeck(b.units,Object.keys(FORMATS),count,true,P.used);
+ const retry=b.type==='recap'?shuf(P.retry||[]).slice(0,count):[];
+ let deck=retry.concat(makeMixedDeck(b.units,Object.keys(FORMATS),count-retry.length,true,P.used));
  // Once all fresh items have been exhausted, allow a new pass in later blocks.
  if(!deck.length)deck=makeMixedDeck(b.units,Object.keys(FORMATS),count,true);
  if(!deck.length){go({v:'study'});return}
@@ -213,13 +258,15 @@ function launchPlanBlock(){
 }
 function collectPlanResult(){
  if(MX?.origin!=='plan')return;
- planState.results.push({title:MX.title,correct:MX.results.filter(x=>x.ok).length,answered:MX.results.length});saveStudy('plan',planState);MX=null;saveStudy('mixed',null)
+ const P=planState,last=P.results.at(-1),r=last?.index===P.index?last:{index:P.index,title:MX.title,correct:0,answered:0};
+ if(r!==last)P.results.push(r);r.correct+=MX.results.filter(x=>x.ok).length;r.answered+=MX.results.length;
+ P.retry??=[];for(const x of MX.results){P.retry=P.retry.filter(i=>itemKey(i)!==itemKey(x.item));if(!x.ok)P.retry.push(x.item)}saveStudy('plan',planState);MX=null;saveStudy('mixed',null)
 }
 function completePlanPractice(){collectPlanResult();go({v:'study'})}
 function advancePlanBlock(){
  if(!planState?.running)return;
  if(clockLeft()>0&&!confirm('Finish this block early? The next block will start with its planned duration.'))return;
- collectPlanResult();clearClock('plan');planState.index++;
+ cleanupMixedModel();collectPlanResult();clearClock('plan');planState.index++;
  if(planState.index>=planState.blocks.length){planState.running=false;planState.completed=true;saveStudy('plan',planState);go({v:'study'});return}
  saveStudy('plan',planState);setClock(planState.blocks[planState.index].minutes,'plan','Block '+(planState.index+1));launchPlanBlock()
 }

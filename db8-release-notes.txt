@@ -1,7 +1,44 @@
-DUMMER BIOLOGY 0.9 — MULTIPHASE UPDATE
+Dummer Biology v1.0 · SBI3U · 27 December 2026
 
-Install over the fully updated v0.8 GitHub Pages publishing root. Keep previous anatomy, theme and other db8 files. Upload all files in this ZIP (index.html last). No backend, no asset filename changes, no required progress reset.
+Deployment
+Use the Built ZIP for a complete installation. For a site running the v0.9 accepted-answer build, the Update ZIP contains only changed and new files. Extract one ZIP and copy its contents into the current publishing directory, preserving filenames. Leave existing assets in place for an update. Upload index.html last if deploying in batches. Keep the same HTTPS origin for existing browser progress. Back up with Progress first.
 
-129 atlas entries; 87 packaged HRA files structurally audited; 1,291 question records; 122 recall prompts; 67 curriculum checkpoints; 23 diagram/DNA worksheets. Two coordinate-based models use experimental Protein Data Bank structures. Other new models are original teaching schematics. Source and image licenses are in db8-credits.txt.
+What's new
+- Study plan previews a schedule as you set the time. Choose units if needed and start once. Short decks refill, timers advance blocks, and longer plans revisit mistakes. Use Save & exit to pause. An active answer or open work area can hold a transition until you finish the item.
+- Multiple choice has Hide answers and a Tools menu. Show answers reveals the current choices. Always show answers restores the default. Fill 2 × 2 or 4 × 4 Punnett squares and a Hardy–Weinberg worksheet yourself, use a calculator or keep scratch notes. Scratch work lasts only in the open session.
+- The basic fungal reproduction flowchart is in the core bank. Three specialist life cycles remain in Diagrams under Enrichment. New exam decks omit them. Previously saved sessions retain their original questions.
+- DNA identification groups the four base types into one nitrogenous-base target. Explore still labels each separately. The amoeba's seven-point contractile vacuole is a stylized identification aid.
+- Study tools includes adaptive personal review, an encyclopedia with saved entries, and a digital microscope with ten credited stills and a blind quiz. Digital zoom and focus have no calibrated physical scale.
+- Seven simulated labs save predictions, trials and conclusions on the current device. Export written reports separately. Progress backups include saved terms and lab completion, excluding notebook text and scratch work.
+- Offline study offers a smaller essentials pack or every bundled model, plus five standalone unit study sheets. Use HTTPS or localhost for service worker support. On iPad add the site to the Home Screen, launch it online and save a pack from there. Wait for the saved file count. Re-save online after updates and reload. Clearing browser data may remove both progress and cached files. External lessons, sources and videos still need internet.
 
-Curriculum checkpoints are a practice aid; investigation and classroom performance cannot be assessed by a single quiz. The bank audit checks keys, visuals, formatting, and in-deck duplicates, with targeted editorial corrections, not full independent scientific fact-checking. Existing localStorage IDs retained.
+Distribution notes
+Keep db8-credits.txt, image credit links and notices with the app. Some third-party content carries noncommercial and share-alike terms. This package preserves existing sources and licenses. It does not establish permission for commercial use. The course checkpoints support review and do not assess hands-on skills. Test on your target devices before public rollout.
+
+
+Release history and earlier instructions
+
+DUMMER BIOLOGY v0.9 — ACCEPTED-ANSWER UPDATE
+
+The small Anatomy Answers Update ZIP is for the Anatomy Learning Update.
+The cumulative ZIP can be applied over the original v0.9 Multiphase Update,
+v0.9 Complete Update, or v0.9 Anatomy Learning Update. Keep existing files,
+replace matching files, upload index.html last. Existing progress retained.
+
+New db8-answers9.js: 185 curated synonym groups, 548 distinct named variants
+and notation rules. These cover medical terminology, bone common names,
+numbered digits and phalanges, rib/costal cartilage numbers, vertebrae,
+disc levels, heart valves/chambers, cell biology, plant and genetics terms.
+Rules recognize articles, laterality position, abbreviations, Arabic/Roman
+digits, common plural forms and alternate wording. Incorrect sides, phalanx
+segments and adjacent digits/levels are not accepted as spelling mistakes.
+Disc shorthand respects unusual explicit six-lumbar numbering in the
+female HRA disc reference. DNA strand answers remain exact.
+
+Shared grader applied to atlas identification, learning rehearsals and tests,
+typed recall and lessons, diagram worksheets, mixed exam review and final
+exam. Atlas feedback shows examples of other accepted names. Not an exhaustive
+medical terminology dictionary; flag any valid answer that is still missing.
+Tests covered 239 skeleton targets, 869 bundled model labels, 845 unique HRA
+labels, 829 confusable bone pairs, 155 accepted recall entries, 217 worksheet
+entries, and live Chromium grading workflows. Physical iPad not tested.
