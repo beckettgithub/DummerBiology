@@ -198,7 +198,7 @@ function mountViewer(){
 let redraw=true,lastPaint=0;
 function requestFrame(){redraw=true;if(!run&&R&&R.domElement.isConnected){run=1;requestAnimationFrame(loop)}}
 function loop(time){
- if(!['c3d','mixed','finalrun'].includes(S.v)||!R.domElement.isConnected){cameraFlight=null;run=0;return}
+ if(!['c3d','mixed','finalrun','auto12'].includes(S.v)||!R.domElement.isConnected){cameraFlight=null;run=0;return}
  const interval=1000/({eco:24,balanced:40,high:60}[prefs.quality]||40);
  if(time-lastPaint<interval-1){requestAnimationFrame(loop);return}
  lastPaint=time;redraw=false;

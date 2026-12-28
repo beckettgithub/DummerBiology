@@ -45,20 +45,69 @@ function coursePart11(m,id){
  if(m.category==='animal'||m.unit==='ani'||m.curated)return animalExam11.get(m.n)?.has(id)===true;
  return true
 }
-// Preserve graded work, replace pending advanced targets in older saved sessions.
+// Resolve semantic names after GLB loading. Keep the mesh IDs for rendering and grading.
+function examParts12(units){
+ const out=[];
+ MODS.forEach(m=>{
+  const u=m.unit||'ani';
+  if(!units.includes(u)||u==='pla'||m.category==='plant'||m.referenceOnly||m.visualOnly)return;
+  const regional=m.n==='Digestive organs · regional anatomy'&&m.bodyKind==='Digestive';
+  const dna=m.n==='DNA double helix · PDB 1BNA';
+  const source=m.n==='Human heart'?HEART_PARTS:typeof CURATED_MODELS!=='undefined'&&CURATED_MODELS.find(x=>x.name===m.n)?.parts;
+  if(!regional&&!dna&&!(m.curated&&source&&animalExam11.has(m.n)))return;
+  for(const part of quizKeys10(m)){
+   const label=m.P[part][0];
+   if(regional&&!['Esophagus','Stomach','Liver','Gallbladder','Pancreas','Duodenum','Appendix','Rectum'].includes(label))continue;
+   if(!regional&&!dna){
+    const semantic=Object.keys(source).find(k=>source[k][0]===label);
+    if(!animalExam11.get(m.n).has(semantic))continue;
+    // The regional model already covers these organs.
+    if(m.n==='Digestive tract (selected organs)'&&MODS.some(x=>x.bodyKind==='Digestive'))continue;
+   }
+   out.push({kind:'model',model:m.n,part,u,key:partKey(m,part)});
+  }
+ });
+ return out;
+}
+const examSheet12=w=>isCore10(w)&&!!(w.seq||(w.source&&WORKSHEET_ASSETS[w.asset]));
+function examVisual12(v){
+ if(v.target)return v.asset==='bacterium'||!!figure11(v)?.sheet;
+ return QUIZ_ASSETS[v.asset]?.kind==='Micrograph'&&!!QUIZ_ASSETS[v.asset]?.url;
+}
+function examQuestion12(q){
+ if(!q||!examQ10(q))return false;
+ const images=q.visuals||[];
+ return !images.length||(images.some(examVisual12)&&images.every(v=>!v.target||examVisual12(v)));
+}
+// Keep existing marks and user-entered answers. Replace only pending unsupported items.
 function refreshExam11(){
- const pool=builtInParts(['ani']);
- if(!pool.length)return;
- const legacy=i=>i?.kind==='model'&&(i.u==='ani'||resolveModel(i)?.m.category==='animal')&&!pool.some(k=>k.model===i.model&&k.part===i.part);
- function replace(deck,skip){
-  const used=new Set(deck.map(itemKey)),available=shuf(pool.filter(x=>!used.has(x.key)));
+ const models=examParts12(Object.keys(U));
+ // Retain the earlier safety filter for saved study plans as well.
+ const planModels=builtInParts(['ani']);
+ const oldAnimal=i=>i?.kind==='model'&&(i.u==='ani'||resolveModel(i)?.m.category==='animal')&&!planModels.some(k=>k.model===i.model&&k.part===i.part);
+ if(Array.isArray(planState?.retry)&&planState.retry.some(oldAnimal)){
+  planState.retry=planState.retry.filter(i=>!oldAnimal(i));saveStudy('plan',planState)
+ }
+ if(canResume()&&MX.origin==='plan'&&planModels.length){
   let changed=false;
-  deck.forEach((i,n)=>{if(!skip(n)&&legacy(i)){deck[n]=available.pop()||shuf(pool)[0];changed=true}});
+  MX.deck.forEach((i,n)=>{if((n>MX.i||n===MX.i&&!MX.answer)&&oldAnimal(i)){MX.deck[n]=planModels[n%planModels.length];changed=true}});
+  if(changed)saveStudy('mixed',MX);
+ }
+ const eligible=i=>i.kind==='model'?models.some(x=>x.model===i.model&&x.part===i.part):i.kind==='fill'?!!WMAP.get(i.wid)&&examSheet12(WMAP.get(i.wid)):examQuestion12(itemQ(i));
+ function repair(deck,skip,reset){
+  const used=new Set(deck.map(itemKey));let changed=false;
+  deck.forEach((i,n)=>{
+   if(skip(n)||eligible(i))return;
+   const u=itemUnit(i)||'ani';
+   const pool=[...shuf(models.filter(x=>x.u===u)),...shuf(WORKSHEETS.filter(w=>w.u===u&&examSheet12(w))).map(sheetItem),
+    ...shuf(BANK.filter(q=>q.u===u&&examQuestion12(q))).map(q=>({kind:q.visuals?.length?'visual':'text',qid:q.id}))];
+   const replacement=pool.find(x=>!used.has(itemKey(x)))||pool[0];
+   if(replacement){deck[n]=replacement;used.add(itemKey(replacement));reset(n);changed=true}
+  });
   return changed
  }
- if(finalActive()&&Array.isArray(finalState.deck)&&replace(finalState.deck,n=>!!String(finalState.answers?.[n]??'').trim()))saveFinal();
- if(canResume()&&replace(MX.deck,n=>n<MX.i||n===MX.i&&MX.answer))saveStudy('mixed',MX);
- if(Array.isArray(planState?.retry)){planState.retry=planState.retry.filter(i=>!legacy(i));saveStudy('plan',planState)}
+ if(finalActive()&&Array.isArray(finalState.deck)&&repair(finalState.deck,n=>hasFinalAnswer(finalState.deck[n],finalState.answers[n]),n=>{delete finalState.orders[n];delete finalState.answers[n]}))saveFinal();
+ if(canResume()&&MX.origin==='exam'&&MX.title!=='Personal review'&&repair(MX.deck,n=>n<MX.i||n===MX.i&&(MX.answer||MX.revealed),n=>{if(n===MX.i)MX.order=null}))saveStudy('mixed',MX);
 }
 function builtInParts(units){
  if(typeof MODS==='undefined')return [];
@@ -66,14 +115,19 @@ function builtInParts(units){
 }
 function resolveModel(item){const i=MODS.findIndex(m=>m.n===item.model&&m.P[item.part]);return i<0?null:{i,m:MODS[i],part:quizPart10(MODS[i],item.part)}}
 function modelUnit(item){return item.u}
-function itemQ(item){return QMAP.get(item.qid)}
+function itemQ(item){
+ const q=QMAP.get(item.qid);
+ if(q?.visuals?.length&&item.kind==='visual'&&examQuestion12(q)&&q.visuals.some(v=>!examVisual12(v)))return {...q,visuals:q.visuals.filter(examVisual12)};
+ return q
+}
 function itemKey(item){return item.kind==='model'?item.key:item.kind==='fill'?'worksheet:'+item.wid:'q:'+item.qid}
 function itemUnit(item){return item.kind==='model'?modelUnit(item):item.kind==='fill'?WMAP.get(item.wid)?.u:itemQ(item)?.u}
 function priority(k){const r=mastery[k];if(!r)return 3;if(dueKey(k))return 6;if(r.streak===0)return 5;if(r.streak<3)return 2;return 0.7}
 function ordered(pool,adaptive){const a=shuf(pool);return adaptive?a.map(i=>({i,score:priority(itemKey(i))+(Math.random()*.8)})).sort((a,b)=>b.score-a.score).map(x=>x.i):a}
 // Round-robin format and unit selection; never duplicate question IDs across quiz/flashcard.
-function makeMixedDeck(units,formats,count,adaptive=false,exclude=[]){
- const qs=BANK.filter(q=>examQ10(q)&&units.includes(q.u)),pool={text:qs.filter(q=>!q.visuals?.length).map(q=>({kind:'text',qid:q.id})),visual:qs.filter(q=>q.visuals?.length).map(q=>({kind:'visual',qid:q.id})),card:RECALL.filter(q=>examQ10(q)&&units.includes(q.u)).map(q=>({kind:'card',qid:q.id})),model:builtInParts(units),fill:WORKSHEETS.filter(w=>isCore10(w)&&units.includes(w.u)).map(sheetItem)};
+function makeMixedDeck(units,formats,count,adaptive=false,exclude=[],exam=true){
+ if(exam&&units.length===1&&units[0]==='pla'&&formats.includes('model')&&!formats.includes('fill'))formats=[...formats,'fill'];
+ const qs=BANK.filter(q=>(exam?examQuestion12:examQ10)(q)&&units.includes(q.u)),pool={text:qs.filter(q=>!q.visuals?.length).map(q=>({kind:'text',qid:q.id})),visual:qs.filter(q=>q.visuals?.length).map(q=>({kind:'visual',qid:q.id})),card:RECALL.filter(q=>examQ10(q)&&units.includes(q.u)).map(q=>({kind:'card',qid:q.id})),model:(exam?examParts12:builtInParts)(units),fill:WORKSHEETS.filter(w=>(exam?examSheet12:isCore10)(w)&&units.includes(w.u)).map(sheetItem)};
  const available=formats.filter(k=>pool[k]?.length),used=new Set(exclude),seenQuestions=new Set(exclude.filter(k=>k.startsWith("q:")).map(k=>QMAP.get(k.slice(2))).filter(Boolean).map(questionFingerprint9)),out=[],unitLoads=Object.fromEntries(units.map(u=>[u,0]));const lists={};
  available.forEach(k=>lists[k]=ordered(pool[k],adaptive));
  while(out.length<count){let advanced=false;for(const k of shuf(available)){
@@ -90,10 +144,10 @@ const checked=name=>Array.from(document.querySelectorAll('input[name="'+name+'"]
 function setNotice(id,text){const el=document.getElementById(id);if(el){el.textContent=text;el.hidden=!text}}
 function canResume(){return !!MX&&Array.isArray(MX.deck)&&MX.deck.length>0&&MX.i>=0&&MX.i<MX.deck.length}
 function examPage(){head('Exam review');const page=$.querySelector('.page');
- page.insertAdjacentHTML('beforeend',Deep.launch('all')+Deep.unitLinks()+finalBanner());
+ page.insertAdjacentHTML('beforeend',Auto12.launch()+Deep.unitLinks()+finalBanner());
  page.insertAdjacentHTML('beforeend',`<div class="study-intro"><div><h2>Build a mixed practice exam</h2><p class="m">A randomized, non-repeating set of questions from the units and formats you choose. 3D animal anatomy covers digestion, circulation and respiration. Advanced anatomy stays in the Atlas.</p></div></div>
  ${canResume()&&MX.origin==='exam'?'<div class="card resume-card"><div><h2>Exam in progress</h2><p class="m">'+MX.i+' of '+MX.deck.length+' completed</p></div><button class="p" onclick="resumeMixed()">Resume exam</button></div>':''}
- <div class="study-builder"><div class="card"><h2>Course units</h2><p class="m">Choose what will be on your exam.</p>${unitChecks('examunit')}<h2 class="study-subheading">Question formats</h2><p class="m">Mix written, image, model and recall questions.</p>${formatChecks()}</div><div class="card study-settings"><h2>Exam settings</h2><label>Number of questions<select id="examCount"><option>10</option><option selected>20</option><option>30</option><option>50</option><option>75</option><option>100</option></select></label><label>Time limit<select id="examTime"><option value="0" selected>No time limit</option><option value="10">10 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option><option value="90">90 minutes</option></select></label><label class="study-option"><input id="adaptiveExam" type="checkbox"> Prioritize missed and due items</label><p class="m">3D questions are available in biodiversity, genetics and animal systems. Diagram completion is available in biodiversity, genetics and plant systems.</p><p id="examError" class="error" role="alert" hidden></p><button class="p full-width" onclick="startExam()">Start exam →</button></div></div>`);
+ <div class="study-builder"><div class="card"><h2>Course units</h2><p class="m">Choose what will be on your exam.</p>${unitChecks('examunit')}<h2 class="study-subheading">Question formats</h2><p class="m">Mix written, image, model and recall questions.</p>${formatChecks()}</div><div class="card study-settings"><h2>Exam settings</h2><label>Number of questions<select id="examCount"><option>10</option><option selected>20</option><option>30</option><option>50</option><option>75</option><option>100</option></select></label><label>Time limit<select id="examTime"><option value="0" selected>No time limit</option><option value="10">10 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option><option value="90">90 minutes</option></select></label><label class="study-option"><input id="adaptiveExam" type="checkbox"> Prioritize missed and due items</label><p class="m">3D identification uses BodyParts3D anatomy and experimental DNA. Plants use 2D worksheets, including xylem and phloem. A plant-only 3D request opens diagram completion.</p><p id="examError" class="error" role="alert" hidden></p><button class="p full-width" onclick="startExam()">Start exam →</button></div></div>`);
 }
 function startExam(){
  if(finalActive()){setNotice('examError','Submit or abandon the active final first.');return}
@@ -169,7 +223,7 @@ function mixedResults(){
  if(!MX){go({v:'exam'});return}head('Review results');const page=$.querySelector('.page'),r=MX.results,correct=r.filter(a=>a.ok).length,w=r.filter(a=>!a.ok),score=r.length?Math.round(correct/r.length*100):0;
  page.insertAdjacentHTML('beforeend',`<div class="study-results"><div class="card result-hero"><div><span class="m">${esc(MX.title)}</span><h1>${score}%</h1><p>${correct} correct of ${r.length} answered · ${MX.deck.length-r.length} unanswered</p></div><div class="result-ring" style="--result:${score}%"><strong>${correct}/${r.length}</strong></div></div><div class="card"><h2>By format</h2>${Object.keys(FORMATS).map(k=>{let a=r.filter(x=>x.item.kind===k);return a.length?'<div class="result-row"><span>'+FORMATS[k]+'</span><b>'+a.filter(x=>x.ok).length+' / '+a.length+'</b></div>':''}).join('')}<p class="m">Flashcard results are self-reported.</p></div></div><div class="card"><h2>By unit</h2>${Object.keys(U).map(k=>{let a=r.filter(x=>itemUnit(x.item)===k);return a.length?'<div class="result-row"><span>'+U[k]+'</span><b>'+a.filter(x=>x.ok).length+' / '+a.length+'</b></div>':''}).join('')}</div><div class="study-actions">${MX.origin==='plan'?'<button class="p" onclick="completePlanPractice()">Return to plan</button>':'<button class="p" onclick="go({v:\'exam\'})">New exam</button>'}${w.length&&MX.origin!=='plan'?'<button onclick="retryMissedMixed()">Review missed items</button>':''}<button onclick="go({v:\'mastery\'})">View progress</button></div><div class="card"><h2>Items to review (${w.length})</h2>${w.map(a=>{let [prompt,answer,ex]=resultText(a.item);return '<div class="result-missed"><b>'+esc(prompt)+'</b><p>Answer: '+esc(answer)+'</p>'+(ex?'<p class="m">'+esc(ex)+'</p>':'')+'</div>'}).join('')||'<p>No missed items in this session.</p>'}</div>`);
 }
-function retryMissedMixed(){if(finalActive()){alert('Submit the current final first.');return}const available=new Set(builtInParts(Object.keys(U)).map(itemKey));const d=shuf(MX.results.filter(a=>!a.ok).map(a=>a.item).filter(i=>i.kind!=="model"||available.has(itemKey(i))));if(d.length)beginMixed(d,'exam','Missed items review')}
+function retryMissedMixed(){if(finalActive()){alert('Submit the current final first.');return}const available=new Set(examParts12(Object.keys(U)).map(itemKey));const d=shuf(MX.results.filter(a=>!a.ok).map(a=>a.item).filter(i=>i.kind==='model'?available.has(itemKey(i)):i.kind==='fill'?examSheet12(WMAP.get(i.wid)):examQuestion12(itemQ(i))));if(d.length)beginMixed(d,'exam','Missed items review')}
 // Time-budget planner. Due/missed/unmastered fractions drive allocation rather
 // than raw bank size, so a large unit doesn't dominate a small one.
 function unitNeed(u){
@@ -281,9 +335,9 @@ function launchPlanBlock(){
  // Estimated activity count; countdown is authoritative. User can answer at own pace.
  const count=Math.max(2,Math.min(50,Math.round(Math.max(clockLeft(),60000)/55000)));
  const retry=b.type==='recap'?shuf(P.retry||[]).slice(0,count):[];
- let deck=retry.concat(makeMixedDeck(b.units,Object.keys(FORMATS),count-retry.length,true,P.used));
+ let deck=retry.concat(makeMixedDeck(b.units,Object.keys(FORMATS),count-retry.length,true,P.used,false));
  // Once all fresh items have been exhausted, allow a new pass in later blocks.
- if(!deck.length)deck=makeMixedDeck(b.units,Object.keys(FORMATS),count,true);
+ if(!deck.length)deck=makeMixedDeck(b.units,Object.keys(FORMATS),count,true,[],false);
  if(!deck.length){go({v:'study'});return}
  P.used.push(...deck.map(itemKey));saveStudy('plan',P);
  beginMixed(deck,'plan','Block '+(P.index+1)+' · '+b.title,count)
