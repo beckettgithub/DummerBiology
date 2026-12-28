@@ -37,6 +37,10 @@ function hraGeometry(model,rows){
   P[id]=[label,(onto?'Human Reference Atlas mapped structure ('+onto+').':'Source mesh label, not a verified ontology term.')+' Select other structures or isolate this surface to inspect its position.', /skin|external body surface|kidney capsule|capsule of the liver|interlobar adipose tissue/i.test(label)?1:0];
   colors[id]=hue(label,groups.size);if(body){(layers[layer]??=[]).push(id);partLayer[id]=layer}
  }
+ if(model.refAsset.key.startsWith('heart-'))for(const p of Object.values(P)){
+  const match=VALVES9.find(v=>v.id==='mitral'?p[0].toLowerCase()==='mitral valve':p[0].toLowerCase()===v.id+' valve');
+  if(match)p[1]=match.alias+'. '+match.from+' → '+match.to+'. '+match.note+' Opens when '+match.opens.charAt(0).toLowerCase()+match.opens.slice(1);
+ }
  model.P=P;model.layers=layers;model.partLayer=partLayer;model.refMapped=new Set(rows.filter(r=>r[2]).map(([label,source,onto])=>groups.get(label+'|'+(onto||source)+'|'+(body?(HRA_LAYERS[model.refAsset.key]?.[source]||'Other'):''))));
  model.b=A=>{
   const objects=rows.map(([label,source,onto,n,lo,span,encoded,style])=>{
@@ -87,7 +91,7 @@ function referenceSources(m){return m.refAsset?'<p class="note"><a href="'+escAt
 function layerMenu(m){
  if(!m.layers||!Object.keys(m.layers).length)return '';
  const ordered=['Skeleton & joints','Muscles','Arteries','Veins','Heart','Vessels','Respiratory','Digestive','Nervous & sensory','Urinary','Immune & lymphatic','Reproductive','Skin & connective','Other'];
- return '<details class="layer-menu" id="layerMenu"><summary>Body layers · select systems</summary><div>'+ordered.filter(k=>m.layers[k]?.length).map(k=>'<label><input type="checkbox" data-layer="'+escAttr(k)+'" onchange="toggleLayer(this.dataset.layer,this.checked)">'+esc(k)+' <small>'+m.layers[k].length+'</small></label>').join('')+'</div><div class="layer-buttons"><button onclick="showLayers(true)">Show all layers</button><button onclick="showLayers(false)">Hide all layers</button><button data-kind="Skeletal" onclick="openBodyParts(this.dataset.kind)">Full skeleton ↗</button><button data-kind="Muscular" onclick="openBodyParts(this.dataset.kind)">Full muscles ↗</button></div><p class="m" style="padding:0 12px 8px">HRA whole-body layers contain the structures present in this reference. The separate BodyParts3D views have broader skeletal and muscle coverage.</p></details>';
+ return '<details class="layer-menu" id="layerMenu"><summary>Body layers · select systems</summary><div>'+ordered.filter(k=>m.layers[k]?.length).map(k=>'<label><input type="checkbox" data-layer="'+escAttr(k)+'" onchange="toggleLayer(this.dataset.layer,this.checked)">'+esc(k)+' <small>'+m.layers[k].length+'</small></label>').join('')+'</div><div class="layer-buttons"><button onclick="showLayers(true)">Show all layers</button><button onclick="showLayers(false)">Hide all layers</button><button data-kind="Skeletal" onclick="openBodyParts(this.dataset.kind)">Full skeleton ↗</button><button data-kind="Muscular" onclick="openBodyParts(this.dataset.kind)">Full muscles ↗</button></div><p class="m" style="padding:0 12px 8px">Selected layers contain available source structures. For more detail, open the independent system and organ models.</p></details>';
 }
 function syncLayers(){const m=current();if(!m.layers)return;document.querySelectorAll('#layerMenu input[data-layer]').forEach(b=>{const ids=m.layers[b.dataset.layer]||[],n=ids.filter(visible).length;b.checked=n===ids.length;b.indeterminate=n>0&&n<ids.length})}
 function toggleLayer(k,on){C.isolated=null;C.cut=false;document.getElementById('cut').checked=false;for(const id of current().layers[k])on?C.hidden.delete(id):C.hidden.add(id);visibilityChanged()}

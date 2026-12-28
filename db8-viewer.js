@@ -352,6 +352,6 @@ async function initialize(){
    }catch(e){console.warn('HRA anatomy could not load',e)}
   }
  }catch(e){console.warn('Curated anatomy could not load',e)}
- for(const load of [()=>loadKnee(),()=>loadKnee(true),()=>femaleLung()])try{await load()}catch(e){console.warn(e)} try{await installSourcedFlower()}catch(e){console.warn('Sourced flower could not load',e)} installBody9();installHRA();finalReady=true;draw();
+ for(const load of [()=>loadKnee(),()=>loadKnee(true),()=>femaleLung()])try{await load()}catch(e){console.warn(e)} try{await installSourcedFlower()}catch(e){console.warn('Sourced flower could not load',e)} installBody9();installHRA();try{refreshExam11()}catch(e){console.warn('Could not update a saved exam',e)}finalReady=true;draw();
 }
 initialize();

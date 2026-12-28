@@ -204,6 +204,52 @@ Dummer Biology v0.9
 - Blood SEM: NCI-Frederick Electron Microscopy Facility, coloured derivative WhatamIdoing, public domain, numbered markers added. https://commons.wikimedia.org/wiki/File:Red_White_Blood_cells.png
 - CC BY-SA 3.0 adaptations of Heart and Leaf illustrations are distributed under CC BY-SA 3.0: https://creativecommons.org/licenses/by-sa/3.0/ . Public domain: https://creativecommons.org/publicdomain/mark/1.0/
 
+Dummer Biology v0.9 — completed whole-body atlas and practicals
+- Supplemental BodyParts3D 4.0 PART-OF meshes: BodyParts3D, © The Database Center for Life Science, CC BY 4.0. https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+  https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/partof_BP3D_4.0_obj_99.zip
+  Source element IDs retained in body9 data; selected, grouped, rotated to Y-up, quantized and recoloured. Reuses source-aligned BodyParts3D skeletal, muscular and visceral geometry. Major vessels are selected segments, not a complete vascular tree.
+- Pulmonary exterior only: Kristen Browne and Heidi Schlehlein, 3D Reference Organ for Lung, Male v1.4 (2024), CC BY 4.0. https://doi.org/10.48539/HBM532.KLZD.394
+  Selected bronchopulmonary segment shells from the original HRA model were grouped, recoloured and approximately fitted to the BodyParts3D airway/vascular bounds. The result is a teaching composite, not a clinically registered single-subject atlas.
+- Seven virtual investigations use original illustrative computational models and simulated results, not human/animal experiments or measured datasets. Eight process animations are original simplified educational diagrams, not reconstructed microscopy. Not to scale.
+
+v0.9 — anatomy learning and cardiac valve update
+- The independent labelled-rehearsal-to-unlabelled-recall workflow is original.
+  General study feature references: Kenhub's level-specific and spaced
+  repetition quizzes (https://www.kenhub.com/); Visible Body's 3D-linked
+  flashcards and anatomy quizzes (https://www.visiblebody.com/blog/making-anatomy-physiology-fun-some-studying-tips-for-students).
+  No proprietary interface or artwork reproduced.
+- Cardiac valve lesson uses an original two-column one-way flow schematic,
+  with original explanations and questions based on OpenStax Anatomy and
+  Physiology 2e, chapters 19.1 and 19.3:
+  https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy
+  https://openstax.org/books/anatomy-and-physiology-2e/pages/19-3-cardiac-cycle
+- Four-valve 3D practice uses the previously licensed HRA reference heart
+  geometry for the male and female heart; source attribution in catalogue.
+
+v0.9 — typed-answer equivalence library
+Original curated synonym groups and structured notation rules. Anatomy
+terminology checked against OpenStax Anatomy and Physiology 2e, sections
+7.2, 7.3, 8.2, 8.4 and 19.1:
+https://openstax.org/books/anatomy-and-physiology-2e/pages/7-3-the-vertebral-column
+https://openstax.org/books/anatomy-and-physiology-2e/pages/8-2-bones-of-the-upper-limb
+https://openstax.org/books/anatomy-and-physiology-2e/pages/8-4-bones-of-the-lower-limb
+https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy
+Disc level nomenclature: Fardon et al., Lumbar disc nomenclature: version
+2.0, The Spine Journal 14 (2014) 2525–2545.
+https://doi.org/10.1016/j.spinee.2014.04.022
+Disc-level aliases respect the supplied source model's explicit lumbar
+numbering. No external terminology dataset or proprietary artwork copied.
+
+v1.0.1 identification figures
+Average prokaryote cell en, FreeSVG #99667, public domain / CC0.
+https://freesvg.org/average-prokaryote-cell-en
+The source image is unchanged. The quiz conceals printed labels and overlays pointers.
+The digestive and respiratory figures reuse the public domain worksheet artwork.
+The heart and ciliate figures reuse the CC BY-SA 3.0 worksheet artwork by ZooFari and Ciarachristina respectively. Cropped and annotated versions retain that license.
+https://commons.wikimedia.org/wiki/File:Heart_diagram-en.svg
+https://commons.wikimedia.org/wiki/File:Paramecium_Anatomy.svg
+https://creativecommons.org/licenses/by-sa/3.0/
+
 The MIT License
 
 Copyright © 2010-2022 three.js authors

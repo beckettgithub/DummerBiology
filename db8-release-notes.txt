@@ -1,3 +1,8 @@
+Dummer Biology 1.0.1 · Exam anatomy and image review
+Animal Systems exam practice draws from 43 targets across digestion, respiration and circulation. The reference atlas and advanced practice remain available. Pending out-of-scope anatomy targets in saved sessions are replaced at startup. Graded answers are retained.
+All 92 visual items support enlargement. 75 marked items use scalable arrows or numbered published diagrams. Reused illustrations and their sources are credited in the quiz.
+Apply the extracted update beside index.html over v1.0. Keep other files in place. This patch includes the four v0.9 recovery files. Re-save any downloaded offline pack while online and then reload.
+
 Dummer Biology v1.0 · SBI3U · 27 December 2026
 
 Deployment

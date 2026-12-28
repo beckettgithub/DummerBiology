@@ -28,9 +28,41 @@ function syncClock(){
  renderClock();
 }
 setInterval(syncClock,250);
+// Animal Systems uses only these SBI3U teaching targets. New atlas imports stay opt-in.
+const animalExam11=new Map(Object.entries({
+ 'Respiratory system':'trachea right left bronchi bronchioles alveoli diaphragm',
+ 'Digestive system':'esophagus stomach liver gallbladder pancreas small large rectum duodenum appendix',
+ 'Alveolar cluster':'bronchiole sacs cap',
+ 'Intestinal villus':'epithelium capillary lacteal',
+ 'Artery, vein & capillary':'valve',
+ 'Capillary bed · microcirculation':'arteriole capillaries venule rbc',
+ 'Human heart':'rightAtrium leftAtrium rightVentricle leftVentricle aorta pulmonaryTrunk superiorVenaCava inferiorVenaCava',
+ 'Trachea & main bronchi':'trachea rightBronchus leftBronchus',
+ 'Digestive tract (selected organs)':'esophagus stomach duodenum gallbladder'
+}).map(([name,ids])=>[name,new Set(ids.split(' '))]));
+function coursePart11(m,id){
+ if(m.bodyKind||m.referenceOnly||m.visualOnly)return false;
+ if(m.category==='animal'||m.unit==='ani'||m.curated)return animalExam11.get(m.n)?.has(id)===true;
+ return true
+}
+// Preserve graded work, replace pending advanced targets in older saved sessions.
+function refreshExam11(){
+ const pool=builtInParts(['ani']);
+ if(!pool.length)return;
+ const legacy=i=>i?.kind==='model'&&(i.u==='ani'||resolveModel(i)?.m.category==='animal')&&!pool.some(k=>k.model===i.model&&k.part===i.part);
+ function replace(deck,skip){
+  const used=new Set(deck.map(itemKey)),available=shuf(pool.filter(x=>!used.has(x.key)));
+  let changed=false;
+  deck.forEach((i,n)=>{if(!skip(n)&&legacy(i)){deck[n]=available.pop()||shuf(pool)[0];changed=true}});
+  return changed
+ }
+ if(finalActive()&&Array.isArray(finalState.deck)&&replace(finalState.deck,n=>!!String(finalState.answers?.[n]??'').trim()))saveFinal();
+ if(canResume()&&replace(MX.deck,n=>n<MX.i||n===MX.i&&MX.answer))saveStudy('mixed',MX);
+ if(Array.isArray(planState?.retry)){planState.retry=planState.retry.filter(i=>!legacy(i));saveStudy('plan',planState)}
+}
 function builtInParts(units){
  if(typeof MODS==='undefined')return [];
- return MODS.flatMap((m,i)=>{if(/rhizopus|bread mo[u]?ld/i.test(m.n)||m.referenceOnly||m.imported&&!m.curated)return [];const u=m.unit||((m.curated||m.category==='animal')?'ani':'bio');return units.includes(u)?quizKeys10(m).map(part=>({kind:'model',model:m.n,part,u,key:partKey(m,part)})):[]})
+ return MODS.flatMap((m,i)=>{if(/rhizopus|bread mo[u]?ld/i.test(m.n)||m.referenceOnly||m.imported&&!m.curated)return [];const u=m.unit||((m.curated||m.category==='animal')?'ani':'bio');return units.includes(u)?quizKeys10(m).filter(id=>coursePart11(m,id)).map(part=>({kind:'model',model:m.n,part,u,key:partKey(m,part)})):[]})
 }
 function resolveModel(item){const i=MODS.findIndex(m=>m.n===item.model&&m.P[item.part]);return i<0?null:{i,m:MODS[i],part:quizPart10(MODS[i],item.part)}}
 function modelUnit(item){return item.u}
@@ -58,8 +90,8 @@ const checked=name=>Array.from(document.querySelectorAll('input[name="'+name+'"]
 function setNotice(id,text){const el=document.getElementById(id);if(el){el.textContent=text;el.hidden=!text}}
 function canResume(){return !!MX&&Array.isArray(MX.deck)&&MX.deck.length>0&&MX.i>=0&&MX.i<MX.deck.length}
 function examPage(){head('Exam review');const page=$.querySelector('.page');
- page.insertAdjacentHTML('beforeend',finalBanner());
- page.insertAdjacentHTML('beforeend',`<div class="study-intro"><div><h2>Build a mixed practice exam</h2><p class="m">A randomized, non-repeating set of questions from the units and formats you choose. Flashcards are self-marked; all other items are checked immediately.</p></div></div>
+ page.insertAdjacentHTML('beforeend',Deep.launch('all')+Deep.unitLinks()+finalBanner());
+ page.insertAdjacentHTML('beforeend',`<div class="study-intro"><div><h2>Build a mixed practice exam</h2><p class="m">A randomized, non-repeating set of questions from the units and formats you choose. 3D animal anatomy covers digestion, circulation and respiration. Advanced anatomy stays in the Atlas.</p></div></div>
  ${canResume()&&MX.origin==='exam'?'<div class="card resume-card"><div><h2>Exam in progress</h2><p class="m">'+MX.i+' of '+MX.deck.length+' completed</p></div><button class="p" onclick="resumeMixed()">Resume exam</button></div>':''}
  <div class="study-builder"><div class="card"><h2>Course units</h2><p class="m">Choose what will be on your exam.</p>${unitChecks('examunit')}<h2 class="study-subheading">Question formats</h2><p class="m">Mix written, image, model and recall questions.</p>${formatChecks()}</div><div class="card study-settings"><h2>Exam settings</h2><label>Number of questions<select id="examCount"><option>10</option><option selected>20</option><option>30</option><option>50</option><option>75</option><option>100</option></select></label><label>Time limit<select id="examTime"><option value="0" selected>No time limit</option><option value="10">10 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option><option value="90">90 minutes</option></select></label><label class="study-option"><input id="adaptiveExam" type="checkbox"> Prioritize missed and due items</label><p class="m">3D questions are available in biodiversity, genetics and animal systems. Diagram completion is available in biodiversity, genetics and plant systems.</p><p id="examError" class="error" role="alert" hidden></p><button class="p full-width" onclick="startExam()">Start exam →</button></div></div>`);
 }
@@ -137,7 +169,7 @@ function mixedResults(){
  if(!MX){go({v:'exam'});return}head('Review results');const page=$.querySelector('.page'),r=MX.results,correct=r.filter(a=>a.ok).length,w=r.filter(a=>!a.ok),score=r.length?Math.round(correct/r.length*100):0;
  page.insertAdjacentHTML('beforeend',`<div class="study-results"><div class="card result-hero"><div><span class="m">${esc(MX.title)}</span><h1>${score}%</h1><p>${correct} correct of ${r.length} answered · ${MX.deck.length-r.length} unanswered</p></div><div class="result-ring" style="--result:${score}%"><strong>${correct}/${r.length}</strong></div></div><div class="card"><h2>By format</h2>${Object.keys(FORMATS).map(k=>{let a=r.filter(x=>x.item.kind===k);return a.length?'<div class="result-row"><span>'+FORMATS[k]+'</span><b>'+a.filter(x=>x.ok).length+' / '+a.length+'</b></div>':''}).join('')}<p class="m">Flashcard results are self-reported.</p></div></div><div class="card"><h2>By unit</h2>${Object.keys(U).map(k=>{let a=r.filter(x=>itemUnit(x.item)===k);return a.length?'<div class="result-row"><span>'+U[k]+'</span><b>'+a.filter(x=>x.ok).length+' / '+a.length+'</b></div>':''}).join('')}</div><div class="study-actions">${MX.origin==='plan'?'<button class="p" onclick="completePlanPractice()">Return to plan</button>':'<button class="p" onclick="go({v:\'exam\'})">New exam</button>'}${w.length&&MX.origin!=='plan'?'<button onclick="retryMissedMixed()">Review missed items</button>':''}<button onclick="go({v:\'mastery\'})">View progress</button></div><div class="card"><h2>Items to review (${w.length})</h2>${w.map(a=>{let [prompt,answer,ex]=resultText(a.item);return '<div class="result-missed"><b>'+esc(prompt)+'</b><p>Answer: '+esc(answer)+'</p>'+(ex?'<p class="m">'+esc(ex)+'</p>':'')+'</div>'}).join('')||'<p>No missed items in this session.</p>'}</div>`);
 }
-function retryMissedMixed(){if(finalActive()){alert('Submit the current final first.');return}const d=shuf(MX.results.filter(a=>!a.ok).map(a=>a.item));if(d.length)beginMixed(d,'exam','Missed items review')}
+function retryMissedMixed(){if(finalActive()){alert('Submit the current final first.');return}const available=new Set(builtInParts(Object.keys(U)).map(itemKey));const d=shuf(MX.results.filter(a=>!a.ok).map(a=>a.item).filter(i=>i.kind!=="model"||available.has(itemKey(i))));if(d.length)beginMixed(d,'exam','Missed items review')}
 // Time-budget planner. Due/missed/unmastered fractions drive allocation rather
 // than raw bank size, so a large unit doesn't dominate a small one.
 function unitNeed(u){

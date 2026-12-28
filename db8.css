@@ -379,3 +379,28 @@ button.valve-node9.chosen{outline:2px solid var(--br);outline-offset:1px}button.
 @media(max-width:900px){.tools10{grid-template-columns:1fr 1fr}.scope10{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:550px){.tools10 button{padding:12px}.tools10 strong{font-size:15px}.rank10{grid-template-columns:1fr 1fr}.rank10 progress{grid-row:2;grid-column:1/-1}.cycle10 section{padding:4px}.cycle10>div{gap:6px}.toggle10 button{padding:0 6px}.toggle10 button:nth-child(2){order:3}.scratch10{padding:6px}}
 
+.plate11 .zoom11{overflow:auto;max-height:62vh;background:white;overscroll-behavior:contain}
+.plate11:not(.large11) .zoom11 svg{max-height:60vh}
+.plate11.large11 .zoom11 svg{width:215%!important;max-height:none}
+.plate11 figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.4;color:var(--ink);background:var(--card)}
+.plate11 figcaption button{min-height:38px;flex-shrink:0;padding:0 10px}
+@media(max-width:720px){.visual-deck.paired:has(.plate11){grid-template-columns:minmax(0,1fr)}}
+
+.plate11 .zoom11 img{width:100%;height:auto;max-height:60vh;object-fit:contain;display:block}
+.plate11.large11 .zoom11 img{width:215%;max-width:none;max-height:none}
+.deepPaper{max-width:860px;margin:16px auto;min-width:0;overflow-wrap:anywhere}
+.deepPaper progress{width:100%;height:7px;accent-color:var(--br)}
+.deepPaper h2{font-size:clamp(19px,3vw,25px);line-height:1.4;margin:16px 0}
+.deepPaper textarea{display:block;width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:14px;border-radius:10px;font:inherit;line-height:1.5;margin-bottom:18px;resize:vertical}
+.deepPaper label,.deepRow{display:flex;align-items:baseline;gap:10px;padding:10px 0}
+.deepRow{justify-content:space-between;align-items:center;flex-wrap:wrap}
+.deepPaper fieldset{border:1px solid var(--line);min-width:0;border-radius:12px}
+.deepPaper input{width:18px;height:18px;flex:none;accent-color:var(--br)}
+.deepPaper label:has(input){cursor:pointer;border-bottom:1px solid var(--line)}
+.deepPaper label:has(input:checked){font-weight:650;color:var(--br)}
+.deepMap{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:5px}
+.deepMap button{padding:8px 2px}
+.deepSpecimen{display:block;margin:auto;width:auto;max-width:100%;max-height:54vh}
+.zoomed9 .deepSpecimen{width:950px;max-width:none;max-height:none}
+.deepPaper .sheet-image{max-width:640px}
+.deepPaper .zoomed9 .sheet-image{min-width:1000px}

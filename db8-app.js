@@ -38,14 +38,14 @@ const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const cnt=f=>BANK.filter(f).length;
 function go(o){if(S.v==='anim9'&&typeof stopAnim9==='function')stopAnim9();if(S.v==='c3d'&&typeof rememberCatalog==='function')rememberCatalog();if(typeof stopSpeech==='function')stopSpeech();if(S.v==='finalrun'&&o.v!=='finalrun'&&typeof cleanupMixedModel==='function')cleanupMixedModel();if(S.v==='mixed'&&o.v!=='mixed'&&typeof cleanupMixedModel==='function')cleanupMixedModel();if(S.v==='c3d'&&o.v!=='c3d'&&typeof C!=='undefined'&&C.quiz){restoreIdentifyMaterials();if(CUR&&document.getElementById('st'))resetCamera();C.quiz=false;C.idLearn=null;resetModelState()}S=o;draw()}
-function draw(){({home,unit,run:runq,done,c3d,mastery:masteryPage,evolab:evoPage,exam:examPage,mixed:mixedPage,mixedresult:mixedResults,study:planPage,worksheets:worksheetsPage,videos:videoPage,flagged:flaggedPage,worksheet:worksheetPage,finalsetup:finalSetup,finalrun:finalPage,finalresult:finalResults,curriculum:curriculumPage9,labs:labs9Page,lab9:lab9Page,animations:animations9Page,anim9:animation9Page,heartvalves:heartValvesPage9,hub:hub10,micro:micro10,adaptive:adaptive10,dictionary:dictionary10,offline:offlinePage10}[S.v])()}
+function draw(){({home,unit,run:runq,done,c3d,mastery:masteryPage,evolab:evoPage,exam:examPage,mixed:mixedPage,mixedresult:mixedResults,study:planPage,worksheets:worksheetsPage,videos:videoPage,flagged:flaggedPage,worksheet:worksheetPage,finalsetup:finalSetup,finalrun:finalPage,finalresult:finalResults,curriculum:curriculumPage9,labs:labs9Page,lab9:lab9Page,animations:animations9Page,anim9:animation9Page,heartvalves:heartValvesPage9,hub:hub10,micro:micro10,adaptive:adaptive10,dictionary:dictionary10,intense:Deep.render,offline:offlinePage10}[S.v])()}
 let theme='light';try{theme=localStorage.getItem('bq-theme')||'light'}catch(e){}
 document.documentElement.dataset.theme=theme;
 function updateThemeButton(){const b=document.getElementById('themeBtn');if(b){b.textContent=theme==='dark'?'☀ Light mode':'◐ Dark mode';b.setAttribute('aria-pressed',String(theme==='dark'))}}
 function toggleTheme(){theme=theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;try{localStorage.setItem('bq-theme',theme)}catch(e){}updateThemeButton()}
 function shell(active){
  const nav=[['home','Overview'],['hub','Study tools'],['c3d','3D Atlas'],['unit','Practice'],['curriculum','Curriculum'],['exam','Exam'],['worksheets','Diagrams'],['labs','Labs'],['videos','Videos'],['study','Study plan'],['mastery','Progress']];
- $.innerHTML='<header class="nav"><div class="brand"><span class="brand-mark" aria-hidden="true">D</span><span>Dummer <small>Biology</small></span></div><nav class="nav-links" aria-label="Main navigation">'+nav.map(([v,n])=>`<button class="${active===v?'active':''}" onclick="go({v:'${v}'${v==='unit'?",u:'bio'":''}})">${n}</button>`).join('')+'</nav><span class="course">Ontario Biology · SBI3U · v1.0</span>'+clockWidget()+'<button id="themeBtn" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">◐ Dark mode</button><button class="prefs" onclick="settingsPanel()">⚙ Settings</button></header>';updateThemeButton();renderClock();
+ $.innerHTML='<header class="nav"><div class="brand"><span class="brand-mark" aria-hidden="true">D</span><span>Dummer <small>Biology</small></span></div><nav class="nav-links" aria-label="Main navigation">'+nav.map(([v,n])=>`<button class="${active===v?'active':''}" onclick="go({v:'${v}'${v==='unit'?",u:'bio'":''}})">${n}</button>`).join('')+'</nav><span class="course">Ontario Biology · SBI3U · v1.0.1</span>'+clockWidget()+'<button id="themeBtn" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">◐ Dark mode</button><button class="prefs" onclick="settingsPanel()">⚙ Settings</button></header>';updateThemeButton();renderClock();
 }
 function head(t,back){shell(S.v==='run'||S.v==='done'?'unit':S.v==='heartvalves'?'unit':S.v==='worksheet'?'worksheets':S.v.startsWith('final')?'exam':['lab9','animations','anim9'].includes(S.v)?'labs':['micro','dictionary','adaptive','offline'].includes(S.v)?'hub':S.v);$.insertAdjacentHTML('beforeend',`<div class="page"><div class="top"><h1>${t}</h1>${back?`<button onclick="go({v:'home'})">Overview</button>`:''}</div></div>`);}
 // Existing screens append via $.innerHTML; redirect their content to the page using a wrapper.
@@ -59,7 +59,7 @@ function home(){shell('home');
 
 function unit(){head(U[S.u],1);const unitHead=$.querySelector('.page .top');unitHead.classList.add('unit-heading');unitHead.dataset.unit=S.u;const ss=SEC.filter(x=>x[0]===S.u);
  $.querySelector('.page').insertAdjacentHTML('beforeend','<div class="unit-tabs">'+Object.keys(U).map(k=>'<button class="'+(k===S.u?'p':'')+'" onclick="go({v:\'unit\',u:\''+k+'\'})">'+U[k]+'</button>').join('')+'</div>');
- $.querySelector('.page').insertAdjacentHTML('beforeend',`<div class="study-actions"><button onclick="go({v:'adaptive',u:'${S.u}'})">Personal review</button><button onclick="go({v:'dictionary',u:'${S.u}'})">Encyclopedia</button></div>`+curriculumUnit9(S.u)+(S.u==='ani'?valveLearnCard9():'')+lab9UnitCard(S.u));
+ $.querySelector('.page').insertAdjacentHTML('beforeend',`<div class="study-actions"><button onclick="go({v:'adaptive',u:'${S.u}'})">Personal review</button><button onclick="go({v:'dictionary',u:'${S.u}'})">Encyclopedia</button></div>`+Deep.launch(S.u)+curriculumUnit9(S.u)+(S.u==='ani'?valveLearnCard9():'')+lab9UnitCard(S.u));
  if(WORKSHEETS.some(w=>w.u===S.u))$.querySelector('.page').insertAdjacentHTML('beforeend','<div class="card"><h2>Diagram completion</h2><p class="m">Type missing terms and complete diagrams.</p><button onclick="go({v:\'worksheets\',u:S.u})">Open worksheets</button></div>');
  if(['pla','bio'].includes(S.u)){const choices=MODS.map((m,i)=>[m,i]).filter(([m])=>m.unit===S.u&&['plant','cell'].includes(m.category));if(choices.length)$.querySelector('.page').insertAdjacentHTML('beforeend','<div class="card"><h2>Explore 3D models</h2><div class="study-actions">'+choices.map(([m,i])=>'<button onclick="openUnitModel('+i+')">'+esc(m.n)+'</button>').join('')+'</div></div>')}
  if(S.u==='evo')$.querySelector('.page').insertAdjacentHTML('beforeend','<div class="card"><h2>Evolution simulation</h2><p class="m">Investigate selection, chance and allele frequencies.</p><button onclick="go({v:\'evolab\'})">Open investigation</button></div>');
@@ -72,14 +72,75 @@ function unit(){head(U[S.u],1);const unitHead=$.querySelector('.page .top');unit
 function start(sec){if(S.mode&&S.mode!=="quiz"){S.onlyM=document.getElementById("onlyM").checked;return startRecall(sec)}let d=BANK.filter(q=>sec?q.s===sec:q.u===S.u);if(document.getElementById('onlyM')?.checked)d=d.filter(q=>miss[q.id]);if(document.getElementById('onlyV')?.checked)d=d.filter(q=>q.visuals?.length);
  if(!d.length){$.querySelector(".page").innerHTML+='<p class="card">No questions here yet.</p>';return}
  go({v:'run',u:S.u,mode:S.mode||'quiz',onlyV:document.getElementById('onlyV')?.checked,onlyM:document.getElementById('onlyM')?.checked,deck:uniqueQuestions9(shuf(d)),i:0,ok:0,bad:[]})}
+// Tip x/y and tail x/y, all in the original artwork's coordinate system.
+const figures11={
+ bacterium:{size:[512,512],view:[0,124,512,336],mask:[[0,124,157,31],[0,156,100,36],[0,192,82,18],[0,210,48,18],[359,372,153,45]],points:{
+  nucleoid:[242,265,305,324],capsule:[353,143,438,139],membrane:[358,224,286,175],cytoplasm:[131,278,90,335],plasmid:[176,362,247,337],ribo:[[101,309,36,333],[151,311,189,378]],flagellum:[493,244,423,214],pili:[148,435,208,448],wall:[383,247,469,261]}},
+ digestive:{sheet:'digest9',size:[778,1100],view:[204,448,377,550],mask:[[204,970,73,28]],points:{
+  liver:[308,587,235,507],stomach:[475,626,538,534],esophagus:[398,513,503,479],gallbladder:[322,649,220,643],pancreas:[447,687,540,656],small:[421,843,351,934],large:[267,842,215,753]}},
+ circulation:{sheet:'heart9',size:[960,756],view:[285,52,475,686],mask:[[705,52,55,15]],points:{
+  ra:[414,405,302,368],rv:[441,558,322,598],la:[637,349,737,302],lv:[675,503,744,591],pulmonary_artery:[632,236,702,149],pulmonary_vein:[668,326,740,255],aorta:[508,179,354,90],vena:[393,268,306,187]}},
+ respiratory:{sheet:'lung9',size:[960,1023],view:[232,397,462,503],mask:[[232,397,29,150],[232,550,21,45],[645,397,49,114],[232,807,10,62]],points:{
+  trachea:[455,489,360,409],bronchus:[495,575,575,485],diaphragm:[326,825,418,871],bronchiole:[586,563,671,519]}},
+ alveoli:{points:{alveoli:[441,230,542,133],capillary:[552,369,637,478],oxygen:[397,346,513,295],carbon:[329,368,197,302]}},
+ villus:{points:{lacteal:[450,310,588,254],capillary:[385,318,236,244]}},
+ paramecium:{points:{cv:[[222,259,98,171],[685,243,802,156]],tricho:[429,145,375,42],pellicle:[365,411,312,526]}},
+ amoeba:{points:{pseudo:[730,288,823,189],food:[565,335,677,427]}},
+ euglena:{points:{eyespot:[600,257,634,124],flagellum:[800,250,837,115],chl:[338,246,305,108]}},
+ virus:{points:{envelope:[449,110,351,36],capsid:[490,171,565,52],spike:[650,280,777,190],rna:[450,279,362,369]}},
+ phage:{points:{head:[354,158,223,103]}},
+ gram:{points:{positive:[250,240,192,95],negative:[649,282,757,148],pg:[271,244,365,110],outer:[645,240,576,111]}},
+ cycles:{points:{lytic:[847,195,771,279],lysogenic:[470,400,541,511]}},
+ mushroom:{points:{cap:[464,153,597,58],gills:[574,261,681,345],hyphae:[302,493,158,521]}}
+};
+const cil11={food:1,micro:2,oral:3,gullet:4,anal:5,macro:7,cilia:8};
+function figure11(v){
+ const f=figures11[v.asset],number=v.asset==='paramecium'&&cil11[v.target];
+ if(number)return {sheet:'ciliate',number,size:[1400,744],view:[0,0,1400,744]};
+ return f
+}
+function artwork11(v){
+ const f=v.target&&figure11(v);
+ if(!f?.sheet)return QUIZ_ASSETS[v.asset];
+ const w=WMAP.get(f.sheet);
+ return {src:WORKSHEET_ASSETS[f.sheet].src,credit:w.credit+' · Quiz view with original numbering or cropped labels and pointer overlay.',url:w.source,license:w.license}
+}
+function arrow11([x,y,a,b],width){
+ const len=Math.hypot(a-x,b-y),angle=Math.atan2(b-y,a-x)*180/Math.PI,k=width/500;
+ const path=`M0 0 L${21*k} ${-9*k} L${17*k} ${-3.5*k} H${len} v${7*k} H${17*k} L${21*k} ${9*k} Z`;
+ return `<g transform="translate(${x} ${y}) rotate(${angle})"><path d="${path}" stroke="#fff" stroke-width="${5*k}" stroke-linejoin="round"/><path d="${path}" stroke="#361048" stroke-width="${1.35*k}" fill="#ffb000" stroke-linejoin="round"/></g>`
+}
+function plate11(v){
+ const f=figure11(v),a=artwork11(v),[w,h]=f.size||[900,560],view=f.view||[0,0,w,h],point=f.points?.[v.target];
+ const arrows=f.number?[]:Array.isArray(point[0])?point:[point];
+ const caption=f.number?'Identify number '+f.number:arrows.length===2?'Identify the structures at both gold arrow tips':'Identify the feature at the gold arrow tip';
+ const masks=(f.mask||[]).map(([x,y,width,height])=>`<rect x="${x}" y="${y}" width="${width}" height="${height}" fill="white"/>`).join('');
+ return `<figure class="quiz-figure plate11"><div class="zoom11"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="${caption}" viewBox="${view.join(' ')}" width="${view[2]}" height="${view[3]}" style="display:block;width:100%;height:auto;background:white;overflow:hidden"><image width="${w}" height="${h}" xlink:href="${a.src}"/>${masks}${arrows.map(p=>arrow11(p,view[2])).join('')}</svg></div><figcaption>${caption} <button type="button" aria-pressed="false" onclick="zoomPlate11(this)">Enlarge</button></figcaption></figure>`
+}
+function zoomPlate11(b){
+ const fig=b.closest('.plate11'),zoom=fig.classList.toggle('large11'),box=fig.querySelector('.zoom11');
+ b.setAttribute('aria-pressed',String(zoom));b.textContent=zoom?'Fit image':'Enlarge';
+ if(zoom){const svg=box.querySelector('svg');if(!svg){box.scrollLeft=(box.scrollWidth-box.clientWidth)/2;box.scrollTop=(box.scrollHeight-box.clientHeight)/2;return}const p=svg.querySelector('g'),[x,y]=p?p.getAttribute('transform').match(/[0-9.]+/g).map(Number):[700,372],r=svg.viewBox.baseVal;
+ box.scrollLeft=(x-r.x)/r.width*box.scrollWidth-box.clientWidth/2;box.scrollTop=(y-r.y)/r.height*box.scrollHeight-box.clientHeight/2}
+}
 function visualHTML(q){
  if(!q.visuals?.length)return '';
  return '<div class="visual-deck '+(q.visuals.length>1?'paired':'')+'">'+q.visuals.map(v=>{
- const a=QUIZ_ASSETS[v.asset],pts=v.target?a.points[v.target]:[];
- return `<figure class="quiz-figure"><div class="image-wrap"><img src="${a.src}" alt="${a.kind==='Diagram'?'Study diagram':'Original microscopy image'}" draggable="false">${pts.map(([x,y])=>`<span class="visual-target" style="left:${x}%;top:${y}%" aria-hidden="true"></span>`).join('')}</div><figcaption>${a.kind}${v.target?' · Identify the highlighted feature':''}</figcaption></figure>`;
- }).join('')+'</div>';
+ if(v.target)return plate11(v);
+ const a=artwork11(v);
+ return `<figure class="quiz-figure plate11"><div class="zoom11"><img src="${a.src}" alt="${a.kind==='Diagram'?'Study diagram':'Original microscopy image'}" draggable="false"></div><figcaption>${a.kind} <button type="button" aria-pressed="false" onclick="zoomPlate11(this)">Enlarge</button></figcaption></figure>`
+ }).join('')+'</div>'
 }
-function imageCredits(q){if(!q.visuals?.length)return '';return '<details class="image-credit"><summary>Image sources & credits</summary>'+q.visuals.map(v=>{const a=QUIZ_ASSETS[v.asset];return '<p>'+esc(a.credit)+(a.url?' · <a href="'+a.url+'" target="_blank" rel="noopener">Source</a>':'')+'</p>'}).join('')+'</details>'}
+function imageCredits(q){if(!q.visuals?.length)return '';return '<details class="image-credit"><summary>Image sources & credits</summary>'+q.visuals.map(v=>{const a=artwork11(v);return '<p>'+esc(a.credit)+(a.url?' · <a href="'+a.url+'" target="_blank" rel="noopener">Source</a>':'')+(a.license?' · <a href="'+a.license+'" target="_blank" rel="noopener">License</a>':'')+'</p>'}).join('')+'</details>'}
+
+
+for(const q of BANK){
+ const v=q.visuals?.find(v=>v.target);if(!v)continue;
+ const num=figure11(v).number;
+ if(num)q.q='Which Paramecium structure is labelled '+num+'?';
+ else if(v.asset==='alveoli'&&['oxygen','carbon'].includes(v.target))q.q='What does the thin '+(v.target==='oxygen'?'red':'blue')+' arrow indicated by the gold pointer represent?';
+ else if(v.asset==='bacterium'&&v.target==='ribo')q.q='What are the small particles indicated by the two gold arrows?';
+}
 function runq(){const q=S.deck[S.i];head(`${S.i+1} / ${S.deck.length}`);
  $.querySelector('.top').innerHTML+=`${flagButton()}<button onclick="go({v:'unit',u:S.u,mode:S.mode,onlyV:S.onlyV,onlyM:S.onlyM})">Exit</button>`;
  if(['typed','lesson'].includes(S.mode)||q.id.startsWith('recall-')&&S.mode!=='card')return typedPage(q);
