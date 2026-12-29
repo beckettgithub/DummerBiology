@@ -260,10 +260,10 @@ const Written14=(()=>{
  'A planarian has bilateral symmetry and directional movement. Sensory organs and nerve tissue concentrate at the anterior end, which encounters stimuli first. An anemone has radial symmetry and encounters stimuli from several directions.',[
  ['+Bilateral symmetry',/bilateral/],['+Radial symmetry',/\bradial/],['+Anterior sensory concentration',pair('head|anterior|front|leading end','sens|nerve|brain|gangli')],['Directional movement',/directional|one direction|forward|moves? head first|direction of (?:travel|movement)/],['Multiple directions',/(?:many|several|multiple|all|any|different) directions|all sides/]]],
  ['Embryonic layers','Give one vertebrate tissue derived from each primary germ layer. Pair each layer and tissue in its own sentence or line.',3,
- 'Ectoderm forms the epidermis and nervous system. Mesoderm forms muscle, blood and bone. Endoderm forms the epithelial lining of the gut and respiratory tract.',[
- list('Ectoderm and derivative',pair('ectoderm','epiderm|nervous|neuron|brain|spinal cord|skin surface')),
- list('Mesoderm and derivative',pair('mesoderm','muscle|bone|blood|dermis\\b|kidney|heart|connective tissue')),
- list('Endoderm and derivative',pair('endoderm','(?:gut|digestive|intestinal|airway|respiratory|intestin).{0,18}(?:lining|epitheli)|lining.{0,22}(?:gut|digestive|intestin|airway|respiratory)|liver|pancreas'))]],
+ 'Ectoderm forms the epidermis and nervous system. Mesoderm forms muscle, blood and bone. Endoderm forms the stomach lining and the epithelium of much of the digestive and respiratory tracts.',[
+ list('Ectoderm and derivative',pair('ectoderm','\\bepiderm|nervous|neuron|brain|spinal cord|\\bskin (?:surface|epitheli)|\\bskin tissue\\b|\\bouter (?:layer of (?:the )?)?skin\\b')),
+ list('Mesoderm and derivative',pair('mesoderm','muscl|bone|blood|\\bderm(?:is|al)\\b|kidney|heart|connective tissue')),
+ list('Endoderm and derivative',pair('endoderm','(?:stomach|gastric|gut|digestive|intestinal|airway|respiratory|intestin|trachea|esophag|bronch).{0,18}(?:lining|epitheli|mucosa)|(?:lining|epithelium|mucosa).{0,22}(?:stomach|gut|digestive|intestin|airway|respiratory|trachea|esophag|bronch)|liver|pancreas'))]],
  ['Body cavities','Classify a planarian, a roundworm and an earthworm by body cavity. Give each animal and category on a separate line.',3,
  'Planarian — acoelomate, no cavity around the gut. Roundworm — pseudocoelomate, incomplete mesodermal lining. Earthworm — coelomate, complete mesodermal lining.',[
  list('Planarian',pair('planari|flatworm|platyhelminth','acoelom|no (?:body )?cavity|no coelom')),
@@ -287,9 +287,12 @@ const Written14=(()=>{
 const decks={gen:phases,bio};
  function grade(q,answer){
   const raw=answer.toLowerCase().replace(/['’]/g,'').replace(/[-–—]/g,' ').replace(/doesnt/g,'does not').replace(/dont/g,'do not').replace(/isnt/g,'is not');
-  const lines=raw.split(/[.!?;\n]+/).map(t=>t.replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim());
+  const tissue=q===bio[4];
+  const normalized=tissue?raw.replace(/\b(ecto|meso|endo)dem(al)?\b/g,'$1derm$2'):raw;
+  const lines=normalized.split(/[.!?;\n]+/).map(t=>t.replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim());
   const hits=q[4].map(([label,re])=>lines.some(line=>{
    if(!re.test(line))return false;
+   if(tissue&&label.includes('Ectoderm')&&/\bskin tissue\b/.test(line)&&/\bderm(?:is|al)\b/.test(line)&&!/\bepiderm/.test(line))return false;
    if(q===phases[2])line=line.replace(/sister chromatids (?:do not|never) (?:separate|split)/g,'sisters remain joined');
    if(q===phases[5])line=line.replace(/not (?:in )?(?:homologous )?pairs/g,'individually');
    if(label.includes('No intervening')||label.includes('stay joined')||label.includes('Individual chromosomes')||label.includes('Planarian'))return true;
@@ -298,7 +301,10 @@ const decks={gen:phases,bio};
   const count=hits.filter(Boolean).length;
   const order=!q[5]||q[4].every((x,i)=>!i||raw.search(q[4][i-1][1])<raw.search(x[1]));
   const ok=order&&count>=q[2]&&q[4].every(([label],i)=>!label.startsWith('+')||hits[i]);
-  return {hits,count,order,ok};
+  const notes=[];
+  if(tissue&&hits[0]&&/\bskin tissue\b/.test(raw))notes.push('Skin tissue counted as epidermis. On a test, write “epidermis” because most of the underlying dermis comes from mesoderm.');
+  if(tissue&&normalized!==raw)notes.push('Spelling corrected. The three layers are ectoderm, mesoderm and endoderm.');
+  return {hits,count,order,ok,notes};
  }
  function card(u){
   if(!decks[u])return '';
@@ -323,7 +329,7 @@ const decks={gen:phases,bio};
   const el=document.getElementById('response14');el.value=r.answer;el.oninput=()=>r.answer=el.value;
   if(g){
    const f=document.getElementById('grade14');
-   f.innerHTML='<h3>'+(g.ok?'1 / 1 · Correct':'0 / 1 · Review')+' · '+g.count+' / '+q[4].length+' matched</h3>'+(!g.order?'<p>Check the order of the ranks.</p>':'')+q[4].map(([l],j)=>'<div>'+(g.hits[j]?'✓ ':g.ok?'Also accepted · ':'Missing · ')+l.replace(/^\+/,'')+(l.startsWith('+')?' (required)':'')+'</div>').join('')+(q===bio[2]&&/\b(?:mammarian|mammery|mamary|mammory|mammari) glands?\b/i.test(r.answer)&&g.hits[1]?'<p>Spelling accepted. The standard term is <b>mammary glands</b>.</p>':'')+'<p><b>Model answer</b></p><p>'+q[3]+'</p>';
+   f.innerHTML='<h3>'+(g.ok?'1 / 1 · Correct':'0 / 1 · Review')+' · '+g.count+' / '+q[4].length+' matched</h3>'+(!g.order?'<p>Check the order of the ranks.</p>':'')+q[4].map(([l],j)=>'<div>'+(g.hits[j]?'✓ ':g.ok?'Also accepted · ':'Missing · ')+l.replace(/^\+/,'')+(l.startsWith('+')?' (required)':'')+'</div>').join('')+(q===bio[2]&&/\b(?:mammarian|mammery|mamary|mammory|mammari) glands?\b/i.test(r.answer)&&g.hits[1]?'<p>Spelling accepted. The standard term is <b>mammary glands</b>.</p>':'')+g.notes.map(note=>'<p>'+note+'</p>').join('')+'<p><b>Model answer</b></p><p>'+q[3]+'</p>';
    f.focus()
   }
  }
