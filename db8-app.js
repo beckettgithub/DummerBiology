@@ -30,6 +30,8 @@ const PS=/xylem|phloem|flower|pollen|stamen|pistil|anther|stigma|ovary|ovule|fru
 BANK.forEach(q=>{q.s=q.set;const t=q.q+' '+q.c.join(' ');
  if(!q.curriculum&&q.set==='plantae'&&PS.test(t))q.s='plantsys';
  if(q.set==='cells')q.s=/archae|halophil|methanogen|thermophil/i.test(t)?'archaea':/protist|protozo|amoeb|alga|euglena|parameci|plasmod|cilia|pseudopod/i.test(t)?'protists':'bacteria';
+ // Assigned sections stay stable when a distractor mentions another topic.
+ if(q.section)q.s=q.section;
  q.u=SEC.find(x=>x[1]===q.s)[0]});
 const $=document.getElementById('app');let S={v:'c3d'};
 let miss={};try{miss=JSON.parse(localStorage.getItem('bq')||'{}')}catch(e){}

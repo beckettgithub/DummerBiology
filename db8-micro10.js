@@ -6,7 +6,7 @@ const slides10=[
  ['grampos','Gram-positive bacteria','Look for violet-stained bacterial cells.'],
  ['gramneg','Gram-negative bacteria','Look for pink or red bacterial cells.'],
  ['virus','Virus particles','This electron micrograph shows much smaller structures than a light microscope can resolve.']
-].flatMap(([id,name,note],i)=>[1,2].slice(0,i<3?2:1).map(n=>({asset:QUIZ_ASSETS[id+'_micro'+(n===1?'':n)],name,note,label:name+(i<3?' · '+n:'')})));
+].flatMap(([id,name,note],i)=>[1,2].slice(0,i<3?2:1).map(n=>({asset:QUIZ_ASSETS[id+'_micro'+(n===1?'':n)],id,name,note,label:name+(i<3?' · '+n:'')})));
 function micro10(){
  head('Virtual microscope',1);
  S.round=null;slide10(0)
@@ -44,7 +44,10 @@ function slide10(index){
  const description=`<h3>${q.label}</h3><p>${q.note}</p><small><a target="_blank" rel="noopener" href="${q.asset.url}">${esc(q.asset.credit)}</a></small>`;
  if(!r){result.innerHTML=description;return}
  const options=page.querySelector('.microChoices10');
- for(const name of shuf([q.name,...shuf([...new Set(slides10.map(s=>s.name))].filter(n=>n!==q.name)).slice(0,3)])){
+ const pool=q.id.startsWith('gram')?['Gram-positive bacteria','Gram-negative bacteria','Mixed Gram reaction','Unstained bacteria']:
+  q.id==='virus'?['Virus particles','Membrane vesicles','Ribosome clusters','Bacterial endospores']:
+  ['Giardia','Trichomonas','Trypanosoma','Leishmania'];
+ for(const name of shuf(pool)){
   const b=document.createElement('button');b.className='c';b.textContent=name;options.append(b);
   b.onclick=()=>{
    const ok=name===q.name;if(ok)r.score++;

@@ -54,14 +54,15 @@ function renderValveLearn9(){
  const v=VALVES9.find(x=>x.id===valve9State.selected),state=valveState9(v);
  document.getElementById('valveDetail9').innerHTML=`<span class="m">Selected structure</span><h2>${esc(v.name)}</h2><p class="m">${esc(v.alias)}</p><div class="valve-route9"><strong>${v.from}</strong><span aria-hidden="true">↓</span><strong>${v.to}</strong></div><div class="valve-facts9"><span><b>${v.leaflets}</b> leaflets</span><span>${esc(v.type)}</span><span>${state==='path'?'One-way route':state==='open'?'Open':'Closed'}</span></div><h3>When it opens</h3><p>${esc(v.opens)}</p><h3>When it closes</h3><p>${esc(v.closes)}</p><h3>Structure &amp; function</h3><p>${esc(v.note)}</p>`;
 }
-const valveNames9=VALVES9.map(v=>v.name);
+const quizValveName9=v=>v.id==='mitral'?'Mitral valve':v.name;
+const valveNames9=VALVES9.map(quizValveName9);
 const valveQuestions9=[
- ...VALVES9.map(v=>({q:'Which valve allows blood to pass from the '+v.from.toLowerCase()+' into the '+v.to.toLowerCase()+'?',a:v.name,choices:valveNames9,why:v.from+' → '+v.name+' → '+v.to+'.'})),
- ...VALVES9.map(v=>({q:'What is the normal forward blood flow through the '+v.name.toLowerCase()+'?',a:v.from+' → '+v.to,choices:[v.from+' → '+v.to,v.to+' → '+v.from,...VALVES9.filter(x=>x.side!==v.side).map(x=>x.from+' → '+x.to)],why:'The valve prevents flow in the reverse direction.'})),
+ ...VALVES9.map(v=>({q:'Which valve allows blood to pass from the '+v.from.toLowerCase()+' into the '+v.to.toLowerCase()+'?',a:quizValveName9(v),choices:valveNames9,why:v.from+' → '+v.name+' → '+v.to+'.'})),
+ ...VALVES9.map(v=>({q:'What is the normal forward blood flow through the '+v.name.toLowerCase()+'?',a:v.from+' → '+v.to,choices:[v.from+' → '+v.to,v.to+' → '+v.from,...VALVES9.filter(x=>x.side!==v.side&&x.type===v.type).flatMap(x=>[x.from+' → '+x.to,x.to+' → '+x.from])],why:'The valve prevents flow in the reverse direction.'})),
  {q:'Which valves open during ventricular filling?',a:'Tricuspid and mitral',choices:['Tricuspid and mitral','Pulmonary and aortic','Tricuspid and aortic','Pulmonary and mitral'],why:'Atrial pressure exceeds ventricular pressure, opening the AV valves.'},
  {q:'Which valves open during ventricular ejection?',a:'Pulmonary and aortic',choices:['Tricuspid and mitral','Pulmonary and aortic','Tricuspid and aortic','Pulmonary and mitral'],why:'Ventricular pressure exceeds downstream arterial pressures, opening the semilunar valves.'},
  {q:'How many heart valves are open during isovolumetric contraction or relaxation?',a:'None',choices:['None','Two','Three','Four'],why:'All four valves are closed; ventricular volume is unchanged while pressure changes.'},
- {q:'What makes the bicuspid valve open?',a:'Left atrial pressure exceeds left ventricular pressure',choices:['Left atrial pressure exceeds left ventricular pressure','Left ventricular pressure exceeds left atrial pressure','Aortic pressure exceeds left ventricular pressure','Papillary muscles actively pull the leaflets open'],why:'Valves open passively because of pressure differences. The bicuspid valve has two leaflets.'}
+ {q:'Which pressure difference directly opens the bicuspid valve?',a:'Left atrial pressure exceeds left ventricular pressure',choices:['Left atrial pressure exceeds left ventricular pressure','Left ventricular pressure exceeds left atrial pressure','Aortic pressure exceeds left ventricular pressure','Left ventricular pressure exceeds aortic pressure'],why:'Valves open passively because of pressure differences. The bicuspid valve has two leaflets.'}
 ];
 function startValveQuiz9(deck=valveQuestions9){valve9State.quiz={deck:shuf(deck),index:0,correct:0,missed:[],answered:false};renderValveQuiz9()}
 function renderValveQuiz9(){

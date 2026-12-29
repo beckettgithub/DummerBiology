@@ -157,7 +157,11 @@ const Auto12=(()=>{
  const button=(label,action,primary=false)=>'<button class="'+(primary?'p':'')+'" onclick="Auto12.'+action+'">'+label+'</button>';
  function specimen(index,u){
   const names=u==='bio'?phyla:plants,correct=names[u==='bio'?index:index-9];
-  return {u,kind:'specimen',media:index,c:[correct,...shuf(names.filter(x=>x!==correct)).slice(0,3)],a:0,
+  // Keep all three worm phyla together and compare nonvascular plants directly.
+  const peers=u==='bio'?['Platyhelminthes','Nematoda','Annelida']:['Liverwort','Hornwort','Moss'];
+  const near=peers.includes(correct)?peers.filter(n=>n!==correct):[];
+  const rest=names.filter(n=>n!==correct&&!near.includes(n));
+  return {u,kind:'specimen',media:index,c:[correct,...near,...shuf(rest).slice(0,3-near.length)],a:0,
    q:u==='bio'?'Which animal phylum is shown?':'Which plant group is shown?'};
  }
  function deck(){
