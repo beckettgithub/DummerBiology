@@ -149,6 +149,68 @@ The variable deliberately changed by the investigator is the [independent variab
 The response measured in an experiment is the [dependent variable].
 @evolution_society
 Conservation of organisms within their natural habitats is [in situ conservation].
+@pedigrees
+In a standard pedigree, a square represents a [male|man|boy].
+In a standard pedigree, a circle represents a [female|woman|girl].
+A fully shaded symbol usually marks an individual who is [affected|affected by the trait|expressing the trait].
+An unaffected person known to possess one copy of a recessive disease allele is a [carrier|heterozygous carrier].
+For Aa × Aa with recessive inheritance, an unaffected child has a carrier probability of [2/3|two thirds|two-thirds|66.7%].
+@segregation
+The loss of a chromosome segment is a [deletion].
+An extra copy of a chromosome segment is a [duplication].
+A segment reversed within its original chromosome is an [inversion].
+An exchange between two nonhomologous chromosomes is a [reciprocal translocation|translocation].
+Failure of homologues or sister chromatids to separate is [nondisjunction|non-disjunction].
+Failure to separate homologues occurs during [anaphase I|anaphase 1] of meiosis.
+Failure to separate sister chromatids in meiosis occurs during [anaphase II|anaphase 2].
+A diploid cell with one extra copy of a particular chromosome shows [trisomy].
+A diploid cell missing one member of a homologous pair shows [monosomy].
+@cellfate
+The regulated death that removes tissue between developing fingers is [apoptosis].
+Swelling and early membrane rupture after severe injury are typical of [necrosis].
+Membrane-bound fragments produced during apoptosis are [apoptotic bodies|apoptotic bodies of cells].
+A family of protein-cleaving enzymes that carries out apoptosis is the [caspases|caspase].
+@oxygen
+An organism requiring oxygen for growth is an [obligate aerobe|strict aerobe].
+An organism unable to grow in oxygen is an [obligate anaerobe|strict anaerobe].
+An organism that respires with oxygen but can switch to fermentation is a [facultative anaerobe].
+An oxygen-tolerant organism that relies on fermentation even in air is an [aerotolerant anaerobe|aerotolerant fermenter].
+An organism requiring oxygen below atmospheric levels is a [microaerophile].
+Respiration with nitrate instead of oxygen as final electron acceptor is [anaerobic respiration].
+The final electron acceptor in aerobic respiration is [oxygen|O2|molecular oxygen].
+@extremes
+A microorganism that thrives at high salinity is a [halophile].
+An organism that thrives in acidic surroundings is an [acidophile].
+An organism adapted to high pH is an [alkaliphile|alkalophile].
+An organism adapted to high hydrostatic pressure is a [piezophile|barophile].
+An organism whose optimum temperature is very low is a [psychrophile|cryophile].
+An organism that thrives at elevated temperatures is a [thermophile].
+An organism with a temperature optimum above 80 °C is a [hyperthermophile].
+An archaeon that produces methane in energy metabolism is a [methanogen].
+A microorganism that thrives in hot acidic conditions is a [thermoacidophile].
+An organism that thrives in dry conditions is a [xerophile].
+A microorganism adapted to high osmotic pressure from dissolved sugars is an [osmophile].
+An organism that thrives under several simultaneous extremes is a [polyextremophile].
+@classification
+The rank between class and family is [order].
+The rank between kingdom and class is [phylum|division].
+In the traditional six-kingdom scheme the true bacteria form the kingdom [Eubacteria|Bacteria].
+The traditional six-kingdom name for the archaeal kingdom is [Archaebacteria|Archaea].
+@bodyplans
+A clam belongs to phylum [Mollusca|Mollusks|Molluscs].
+A clam belongs to class [Bivalvia|Bivalves].
+A sea star has bilateral larvae and typically shows adult [pentaradial symmetry|five-fold radial symmetry|radial symmetry].
+Concentration of sensory organs and nervous tissue at the anterior end is [cephalization|cephalisation].
+The embryonic layer giving rise to the epidermis is the [ectoderm].
+The embryonic layer giving rise to skeletal muscle is the [mesoderm].
+The embryonic layer forming much of the gut lining is the [endoderm].
+An animal with two primary germ layers is [diploblastic].
+An animal with three primary germ layers is [triploblastic].
+A body cavity fully lined by mesoderm is a [coelom|true coelom].
+The incompletely lined body cavity of a nematode is a [pseudocoelom|pseudocoel].
+A flatworm has no separate body cavity around its gut and is called an [acoelomate].
+Asexual reproduction in which pieces of the original animal grow into new individuals is [fragmentation].
+Milk is secreted by specialized [mammary glands|mammary gland].
 `;
 const RECALL=[];let recallSection;
 for(const line of recallSource.trim().split('\n')){

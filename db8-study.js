@@ -71,6 +71,7 @@ function examParts12(units){
 }
 const examSheet12=w=>isCore10(w)&&!!(w.seq||(w.source&&WORKSHEET_ASSETS[w.asset]));
 function examVisual12(v){
+ if(v.pedigree)return Object.hasOwn(families14,v.pedigree);
  if(v.target)return v.asset==='bacterium'||!!figure11(v)?.sheet;
  return QUIZ_ASSETS[v.asset]?.kind==='Micrograph'&&!!QUIZ_ASSETS[v.asset]?.url;
 }

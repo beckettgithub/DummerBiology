@@ -25,7 +25,7 @@ const SEC=[['bio','intro','Intro, taxonomy and viruses','Levels of biodiversity,
 ['evo','evolution_inquiry','Investigations','Data interpretation and analysis of simulated selection.'],
 ['evo','evolution_society','Society & conservation','Conservation, breeding and responsible decisions.'],
 ['ani','disorders_technology','Disorders & medical technology','Respiratory, circulatory and digestive disorders; diagnostic tools, Canadian contributions and societal needs.']];
-SEC.push(...CURRICULUM_SECTIONS);
+SEC.push(...CURRICULUM_SECTIONS,...sections14);
 const PS=/xylem|phloem|flower|pollen|stamen|pistil|anther|stigma|ovary|ovule|fruit|pollinat|fertiliz|graft|runner|cutting|stomata|sepal|petal|carpel|filament|germinat/i;
 BANK.forEach(q=>{q.s=q.set;const t=q.q+' '+q.c.join(' ');
  if(!q.curriculum&&q.set==='plantae'&&PS.test(t))q.s='plantsys';
@@ -40,7 +40,7 @@ const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const cnt=f=>BANK.filter(f).length;
 function go(o){if(S.v==='auto12'&&o.v!=='auto12')cleanupMixedModel();if(S.v==='anim9'&&typeof stopAnim9==='function')stopAnim9();if(S.v==='c3d'&&typeof rememberCatalog==='function')rememberCatalog();if(typeof stopSpeech==='function')stopSpeech();if(S.v==='finalrun'&&o.v!=='finalrun'&&typeof cleanupMixedModel==='function')cleanupMixedModel();if(S.v==='mixed'&&o.v!=='mixed'&&typeof cleanupMixedModel==='function')cleanupMixedModel();if(S.v==='c3d'&&o.v!=='c3d'&&typeof C!=='undefined'&&C.quiz){restoreIdentifyMaterials();if(CUR&&document.getElementById('st'))resetCamera();C.quiz=false;C.idLearn=null;resetModelState()}S=o;draw()}
-function draw(){({home,unit,run:runq,done,c3d,mastery:masteryPage,evolab:evoPage,exam:examPage,mixed:mixedPage,mixedresult:mixedResults,study:planPage,worksheets:worksheetsPage,videos:videoPage,flagged:flaggedPage,worksheet:worksheetPage,finalsetup:finalSetup,finalrun:finalPage,finalresult:finalResults,curriculum:curriculumPage9,labs:labs9Page,lab9:lab9Page,animations:animations9Page,anim9:animation9Page,heartvalves:heartValvesPage9,hub:hub10,micro:micro10,adaptive:adaptive10,dictionary:dictionary10,auto12:Auto12.render,intense:Deep.render,offline:offlinePage10}[S.v])()}
+function draw(){({home,unit,written14:Written14.render,run:runq,done,c3d,mastery:masteryPage,evolab:evoPage,exam:examPage,mixed:mixedPage,mixedresult:mixedResults,study:planPage,worksheets:worksheetsPage,videos:videoPage,flagged:flaggedPage,worksheet:worksheetPage,finalsetup:finalSetup,finalrun:finalPage,finalresult:finalResults,curriculum:curriculumPage9,labs:labs9Page,lab9:lab9Page,animations:animations9Page,anim9:animation9Page,heartvalves:heartValvesPage9,hub:hub10,micro:micro10,adaptive:adaptive10,dictionary:dictionary10,auto12:Auto12.render,intense:Deep.render,offline:offlinePage10}[S.v])()}
 let theme='light';try{theme=localStorage.getItem('bq-theme')||'light'}catch(e){}
 document.documentElement.dataset.theme=theme;
 function updateThemeButton(){const b=document.getElementById('themeBtn');if(b){b.textContent=theme==='dark'?'☀ Light mode':'◐ Dark mode';b.setAttribute('aria-pressed',String(theme==='dark'))}}
@@ -61,7 +61,7 @@ function home(){shell('home');
 
 function unit(){head(U[S.u],1);const unitHead=$.querySelector('.page .top');unitHead.classList.add('unit-heading');unitHead.dataset.unit=S.u;const ss=SEC.filter(x=>x[0]===S.u);
  $.querySelector('.page').insertAdjacentHTML('beforeend','<div class="unit-tabs">'+Object.keys(U).map(k=>'<button class="'+(k===S.u?'p':'')+'" onclick="go({v:\'unit\',u:\''+k+'\'})">'+U[k]+'</button>').join('')+'</div>');
- $.querySelector('.page').insertAdjacentHTML('beforeend',`<div class="study-actions"><button onclick="go({v:'adaptive',u:'${S.u}'})">Personal review</button><button onclick="go({v:'dictionary',u:'${S.u}'})">Encyclopedia</button></div>`+Deep.launch(S.u)+curriculumUnit9(S.u)+(S.u==='ani'?valveLearnCard9():'')+lab9UnitCard(S.u));
+ $.querySelector('.page').insertAdjacentHTML('beforeend',`<div class="study-actions"><button onclick="go({v:'adaptive',u:'${S.u}'})">Personal review</button><button onclick="go({v:'dictionary',u:'${S.u}'})">Encyclopedia</button></div>`+Written14.card(S.u)+Deep.launch(S.u)+curriculumUnit9(S.u)+(S.u==='ani'?valveLearnCard9():'')+lab9UnitCard(S.u));
  if(WORKSHEETS.some(w=>w.u===S.u))$.querySelector('.page').insertAdjacentHTML('beforeend','<div class="card"><h2>Diagram completion</h2><p class="m">Type missing terms and complete diagrams.</p><button onclick="go({v:\'worksheets\',u:S.u})">Open worksheets</button></div>');
  if(['pla','bio'].includes(S.u)){const choices=MODS.map((m,i)=>[m,i]).filter(([m])=>m.unit===S.u&&['plant','cell'].includes(m.category));if(choices.length)$.querySelector('.page').insertAdjacentHTML('beforeend','<div class="card"><h2>Explore 3D models</h2><div class="study-actions">'+choices.map(([m,i])=>'<button onclick="openUnitModel('+i+')">'+esc(m.n)+'</button>').join('')+'</div></div>')}
  if(S.u==='evo')$.querySelector('.page').insertAdjacentHTML('beforeend','<div class="card"><h2>Evolution simulation</h2><p class="m">Investigate selection, chance and allele frequencies.</p><button onclick="go({v:\'evolab\'})">Open investigation</button></div>');
@@ -126,6 +126,7 @@ function zoomPlate11(b){
  box.scrollLeft=(x-r.x)/r.width*box.scrollWidth-box.clientWidth/2;box.scrollTop=(y-r.y)/r.height*box.scrollHeight-box.clientHeight/2}
 }
 function visualHTML(q){
+ if(q.visuals?.[0]?.pedigree)return pedigree14(q.visuals[0].pedigree);
  if(!q.visuals?.length)return '';
  return '<div class="visual-deck '+(q.visuals.length>1?'paired':'')+'">'+q.visuals.map(v=>{
  if(v.target)return plate11(v);
@@ -133,7 +134,7 @@ function visualHTML(q){
  return `<figure class="quiz-figure plate11"><div class="zoom11"><img src="${a.src}" alt="${a.kind==='Diagram'?'Study diagram':'Original microscopy image'}" draggable="false"></div><figcaption>${a.kind} <button type="button" aria-pressed="false" onclick="zoomPlate11(this)">Enlarge</button></figcaption></figure>`
  }).join('')+'</div>'
 }
-function imageCredits(q){if(!q.visuals?.length)return '';return '<details class="image-credit"><summary>Image sources & credits</summary>'+q.visuals.map(v=>{const a=artwork11(v);return '<p>'+esc(a.credit)+(a.url?' · <a href="'+a.url+'" target="_blank" rel="noopener">Source</a>':'')+(a.license?' · <a href="'+a.license+'" target="_blank" rel="noopener">License</a>':'')+'</p>'}).join('')+'</details>'}
+function imageCredits(q){if(q.visuals?.[0]?.pedigree)return '<p class="m">Fictional family · Dummer Biology pedigree exercise</p>';if(!q.visuals?.length)return '';return '<details class="image-credit"><summary>Image sources & credits</summary>'+q.visuals.map(v=>{const a=artwork11(v);return '<p>'+esc(a.credit)+(a.url?' · <a href="'+a.url+'" target="_blank" rel="noopener">Source</a>':'')+(a.license?' · <a href="'+a.license+'" target="_blank" rel="noopener">License</a>':'')+'</p>'}).join('')+'</details>'}
 
 
 for(const q of BANK){
