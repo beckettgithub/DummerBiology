@@ -254,8 +254,8 @@ const Written14=(()=>{
  'Eubacteria → Archaebacteria → Protista → Fungi → Plantae → Animalia. This is one classroom sequence, not an evolutionary progression. Modern classifications also use the domains Bacteria, Archaea and Eukarya.',[
  list('Eubacteria',/\b(?:eubacteria|bacteria)\b/),list('Archaebacteria',/\b(?:archaebacteria|archaea)\b/),list('Protista',/\bprotist[as]?\b/),list('Fungi',/\bfungi\b/),list('Plantae',/\b(?:plants|plantae)\b/),list('Animalia',/\b(?:animals|animalia)\b/) ]],
  ['Mammals','Name three defining mammalian traits shared across the major mammal groups, including monotremes. Avoid traits shared with birds.',3,
- 'Hair at some life stage, mammary glands that produce milk in females, and three middle-ear bones (malleus, incus and stapes). A single dentary bone on each side of the lower jaw also counts.',[
- ['Hair or fur',/\bhairs?\b|\bfur\b/],['Milk production',/mammary|lactat|milk/],['Three middle-ear bones',/(?:three|3).{0,22}(?:ear bones|ossicles|bones.{0,18}ear)|malleus.{0,18}incus.{0,18}stapes/],['Single dentary per side',/single dentary|one dentary|single bone.{0,26}(?:lower jaw|mandible)/]]],
+ 'Hair at some life stage, mammary glands that produce milk in females, and three middle-ear bones (malleus, incus and stapes). Other accepted traits include a neocortex and a single dentary bone on each side of the lower jaw.',[
+ ['Hair or fur',/\bhairs?\b|\bfur\b/],['Mammary glands or milk production',/\bmammary\b|\b(?:mammarian|mammery|mamary|mammory|mammari) glands?\b|\blactat(?:e|es|ing|ion)\b|\bmilk\b/],['Neocortex',/\b(?:neo ?cortex|isocortex|six layered cerebral cortex|6 layered cerebral cortex)\b/],['Three middle-ear bones',/(?:three|3).{0,22}(?:ear bones|ossicles|bones.{0,18}ear)|malleus.{0,18}incus.{0,18}stapes/],['Single dentary per side',/single dentary|one dentary|single bone.{0,26}(?:lower jaw|mandible)/]]],
  ['Cephalization','Explain why a planarian benefits from a head in a way a sessile anemone generally does not. Compare symmetry and movement.',4,
  'A planarian has bilateral symmetry and directional movement. Sensory organs and nerve tissue concentrate at the anterior end, which encounters stimuli first. An anemone has radial symmetry and encounters stimuli from several directions.',[
  ['+Bilateral symmetry',/bilateral/],['+Radial symmetry',/\bradial/],['+Anterior sensory concentration',pair('head|anterior|front|leading end','sens|nerve|brain|gangli')],['Directional movement',/directional|one direction|forward|moves? head first|direction of (?:travel|movement)/],['Multiple directions',/(?:many|several|multiple|all|any|different) directions|all sides/]]],
@@ -293,7 +293,7 @@ const decks={gen:phases,bio};
    if(q===phases[2])line=line.replace(/sister chromatids (?:do not|never) (?:separate|split)/g,'sisters remain joined');
    if(q===phases[5])line=line.replace(/not (?:in )?(?:homologous )?pairs/g,'individually');
    if(label.includes('No intervening')||label.includes('stay joined')||label.includes('Individual chromosomes')||label.includes('Planarian'))return true;
-   return !/\b(?:never|not|no|without)\s+(?:any |the )?(?:crossing|synapsis|separation|separate|align|pair|form|haploid|random|cytokinesis|spindle|tetrad|condens|independent|bilateral|radial|movement|split|divide|reform)/.test(line)
+   return !/\b(?:never|not|no|without)\s+(?:any |the )?(?:neo ?cortex|isocortex|mammary|hair|fur|crossing|synapsis|separation|separate|align|pair|form|haploid|random|cytokinesis|spindle|tetrad|condens|independent|bilateral|radial|movement|split|divide|reform)/.test(line)
   }));
   const count=hits.filter(Boolean).length;
   const order=!q[5]||q[4].every((x,i)=>!i||raw.search(q[4][i-1][1])<raw.search(x[1]));
@@ -323,7 +323,7 @@ const decks={gen:phases,bio};
   const el=document.getElementById('response14');el.value=r.answer;el.oninput=()=>r.answer=el.value;
   if(g){
    const f=document.getElementById('grade14');
-   f.innerHTML='<h3>'+(g.ok?'1 / 1 · Correct':'0 / 1 · Review')+' · '+g.count+' / '+q[4].length+' matched</h3>'+(!g.order?'<p>Check the order of the ranks.</p>':'')+q[4].map(([l],j)=>'<div>'+(g.hits[j]?'✓ ':'Missing · ')+l.replace(/^\+/,'')+(l.startsWith('+')?' (required)':'')+'</div>').join('')+'<p><b>Model answer</b></p><p>'+q[3]+'</p>';
+   f.innerHTML='<h3>'+(g.ok?'1 / 1 · Correct':'0 / 1 · Review')+' · '+g.count+' / '+q[4].length+' matched</h3>'+(!g.order?'<p>Check the order of the ranks.</p>':'')+q[4].map(([l],j)=>'<div>'+(g.hits[j]?'✓ ':g.ok?'Also accepted · ':'Missing · ')+l.replace(/^\+/,'')+(l.startsWith('+')?' (required)':'')+'</div>').join('')+(q===bio[2]&&/\b(?:mammarian|mammery|mamary|mammory|mammari) glands?\b/i.test(r.answer)&&g.hits[1]?'<p>Spelling accepted. The standard term is <b>mammary glands</b>.</p>':'')+'<p><b>Model answer</b></p><p>'+q[3]+'</p>';
    f.focus()
   }
  }
